@@ -290,6 +290,35 @@
   .welcome { padding: 0; background: var(--night); }
   .welcome-film { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 16 / 9; background: var(--night); }
   .welcome-film-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* the film's words are live text, timed to the video by 10-welcome.js */
+  .welcome-film { container-type: inline-size; }
+  .welcome-film-text { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .welcome-film-text [data-in] { opacity: 0; transition: opacity .45s ease-out, transform .45s ease-out; }
+  .welcome-film-text .is-on { opacity: 1; }
+  .welcome-film-line { position: absolute; left: 4%; right: 4%; top: 80%; margin: 0; text-align: center; transform: translateY(.35em);
+    font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: clamp(14px, 4cqw, 80px); line-height: 1.1; text-wrap: balance;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--night) 70%, transparent)) drop-shadow(0 4px 14px color-mix(in srgb, var(--night) 90%, transparent)); }
+  .welcome-film-line.is-on { transform: none; }
+  .welcome-film-finale { position: absolute; inset: 0; }
+  .welcome-film-sweep { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .welcome-film-sweep path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset 1.8s ease-out; vector-effect: non-scaling-stroke; }
+  .welcome-film-sweep .sweep-gold { stroke: var(--gold-400); opacity: .75; }
+  .welcome-film-sweep .sweep-blue { stroke: var(--electric-300); opacity: .55; transition-delay: .25s; }
+  .welcome-film-finale.is-on .welcome-film-sweep path { stroke-dashoffset: 0; }
+  .welcome-film-logo { position: absolute; left: 5%; top: 24%; width: 38%; height: auto; }
+  .welcome-film-close { position: absolute; left: 5%; width: 38%; top: 50%; margin: 0; text-align: center;
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(13px, 3.4cqw, 66px); line-height: 1.25; color: var(--chrome-100); }
+  .welcome-film-close span { display: block; transform: translateY(.4em); }
+  .welcome-film-close span.is-on { transform: none; }
+  .welcome-film-close .gold { color: var(--gold-400); }
+  .welcome-film-close .blue { color: var(--electric-300); }
+  .welcome-film-fine { position: absolute; left: 5%; width: 38%; top: 74%; margin: 0; text-align: center;
+    font-family: var(--font-body); font-size: clamp(9px, 1.05cqw, 20px); color: var(--chrome-300); }
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-film-text [data-in], .welcome-film-line, .welcome-film-close span { transition: none; transform: none; }
+    .welcome-film-sweep path { transition: none; }
+  }
   .welcome-film-sound { position: absolute; right: clamp(12px, 2.5vw, 32px); top: clamp(12px, 2.5vw, 32px); z-index: 2;
     display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--gold-400); border-radius: 999px;
     background: color-mix(in srgb, var(--night) 62%, transparent); color: var(--gold-300); font: 600 14px/1 var(--font-body, inherit); letter-spacing: .02em; cursor: pointer;
@@ -580,7 +609,30 @@
 <!-- SECTION 1: WELCOME BANNER -->
 <section class="welcome" id="welcome" aria-label="Bienvenido a StarSI">
   <div class="welcome-film">
-    <video class="welcome-film-video" src="../video/starsi-launch-film.mp4?v=finale-portrait" poster="../images/starsi-launch-film-poster.webp" width="1920" height="1080" autoplay muted playsinline preload="metadata" aria-label="Película de lanzamiento de StarSI.AI"></video>
+    <video class="welcome-film-video" src="../video/starsi-launch-film.mp4?v=html-text" poster="../images/starsi-launch-film-poster.webp" width="1920" height="1080" autoplay muted playsinline preload="metadata" aria-label="Película de lanzamiento de StarSI.AI"></video>
+    <div class="welcome-film-text">
+      <p class="welcome-film-line" data-in="0.6" data-out="4.8">Entre a la próxima generación.</p>
+      <p class="welcome-film-line" data-in="5.3" data-out="8.9">Llene más clases.</p>
+      <p class="welcome-film-line" data-in="9.3" data-out="12.9">Aumente sus ingresos.</p>
+      <p class="welcome-film-line" data-in="13.3" data-out="16.9">Deje que la inteligencia simplifique su día.</p>
+      <p class="welcome-film-line" data-in="17.3" data-out="20.9">Vea su próximo paso.</p>
+      <p class="welcome-film-line" data-in="21.3" data-out="24.9">Responda al instante.</p>
+      <p class="welcome-film-line" data-in="25.3" data-out="29.7">Cause una primera impresión poderosa.</p>
+      <p class="welcome-film-line" data-in="30.6" data-out="35.8">Facilite la inscripción.</p>
+      <p class="welcome-film-line" data-in="36.3" data-out="40.7">Construya una reputación que valga la pena compartir.</p>
+      <p class="welcome-film-line" data-in="41.2" data-out="44.8">Keep Students &amp; Families Connected.</p>
+      <p class="welcome-film-line" data-in="45.2" data-out="49.6">De artista marcial a líder empresarial.</p>
+      <p class="welcome-film-line" data-in="50.2" data-out="54.6">Mucho más que software.</p>
+      <div class="welcome-film-finale" data-in="55.3">
+        <svg class="welcome-film-sweep" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+          <path class="sweep-gold" d="M-20 520 C 260 450 620 450 1020 530"/>
+          <path class="sweep-blue" d="M-20 490 C 300 540 640 420 1020 455"/>
+        </svg>
+        <img class="welcome-film-logo" src="../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
+        <p class="welcome-film-close"><span data-in="56.2">Más estudiantes.</span><span class="gold" data-in="57.1">Más ingresos.</span><span class="blue" data-in="58.0">Más libertad.</span></p>
+        <p class="welcome-film-fine" data-in="58.6">Película conceptual · flujos de trabajo ilustrativos, no son imágenes reales del producto</p>
+      </div>
+    </div>
     <button type="button" class="welcome-film-sound"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Reproducir con sonido</span></button>
   </div>
   <div class="section-break scroll-cue-wrap"><span class="sb-halo" aria-hidden="true"></span><a class="sb-star scroll-cue" href="#sales" aria-label="Desplazarse hacia abajo"></a></div>
@@ -968,6 +1020,37 @@
     if (video.muted) button.hidden = false;
   });
 })();
+
+/* Show the film's words as live text: each element with data-in (and optional data-out) seconds
+   is switched on while the video's time is inside that window. Ends on the finale card. */
+(function () {
+  var video = document.querySelector(".welcome-film-video");
+  if (!video) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".welcome-film-text [data-in]"));
+  if (!items.length) return;
+  var windows = items.map(function (el) {
+    return { el: el, a: parseFloat(el.dataset.in), b: el.dataset.out ? parseFloat(el.dataset.out) : Infinity };
+  });
+  var frame = 0;
+
+  function sync() {
+    var t = video.currentTime;
+    windows.forEach(function (w) { w.el.classList.toggle("is-on", t >= w.a && t < w.b); });
+  }
+  function loop() {
+    sync();
+    frame = video.paused || video.ended ? 0 : requestAnimationFrame(loop);
+  }
+
+  ["play", "playing", "seeked", "timeupdate", "loadedmetadata", "ended"].forEach(function (name) {
+    video.addEventListener(name, function () {
+      sync();
+      if (!frame && !video.paused && !video.ended) frame = requestAnimationFrame(loop);
+    });
+  });
+  sync();
+})();
+
 /* What could success look like: three video boxes across (small, midsize, big school). The language follows the page (English, Español or 한국어).
    To add a video, put the file in the video folder and write its path in VIDEOS below (one per size and language).
    Leave "" to show the "coming soon" box. The words in TEXT are translations to be reviewed by a native speaker. */
