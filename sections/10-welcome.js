@@ -5,66 +5,26 @@
   new IntersectionObserver(function (e) { document.body.classList.toggle("welcome-active", e[0].isIntersecting); }, { threshold: 0.25 }).observe(el);
 })();
 
-/* Run all of the hero's camera and dissolve animations on one shared timeline. */
+/* Launch film: plays muted on arrival; the button restarts it with sound. It does not loop, so it ends on the logo. */
 (function () {
-  var banner = document.querySelector(".welcome-banner[data-welcome-step]");
-  if (!banner) return;
+  var video = document.querySelector(".welcome-film-video");
+  var button = document.querySelector(".welcome-film-sound");
+  if (!video || !button) return;
 
-  var button = banner.querySelector(".welcome-motion-control");
-  var labels = button.querySelectorAll("[data-welcome-control]");
-  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var observer;
-
-  function showControl(state) {
-    labels.forEach(function (label) {
-      label.hidden = label.dataset.welcomeControl !== state;
-    });
-    button.hidden = false;
-  }
-
-  function finish() {
-    banner.dataset.welcomeStep = "classroom";
-    delete banner.dataset.welcomePaused;
-    showControl("replay");
-  }
-
-  function play() {
-    if (observer) observer.disconnect();
-    banner.dataset.welcomeStep = "playing";
-    delete banner.dataset.welcomePaused;
-    showControl("pause");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
   }
 
   button.addEventListener("click", function () {
-    if (banner.dataset.welcomeStep !== "playing") {
-      play();
-    } else if ("welcomePaused" in banner.dataset) {
-      delete banner.dataset.welcomePaused;
-      showControl("pause");
-    } else {
-      banner.dataset.welcomePaused = "";
-      showControl("resume");
-    }
+    video.currentTime = 0;
+    video.muted = false;
+    video.controls = true;
+    video.play();
+    button.hidden = true;
   });
 
-  banner.addEventListener("animationend", function (event) {
-    if (event.animationName === "welcome-title-reveal") finish();
+  video.addEventListener("ended", function () {
+    if (video.muted) button.hidden = false;
   });
-
-  motion.addEventListener("change", function (event) {
-    if (event.matches) finish();
-  });
-
-  if (motion.matches) {
-    finish();
-  } else if (!("IntersectionObserver" in window)) {
-    play();
-  } else {
-    observer = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      if (banner.dataset.welcomeStep === "welcome" && !motion.matches) play();
-      else observer.disconnect();
-    }, { threshold: 0.25 });
-    observer.observe(banner);
-  }
 })();
