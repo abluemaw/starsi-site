@@ -50,7 +50,10 @@ def main(ref):
         with sync_playwright() as p:
             b = p.chromium.launch(args=["--no-sandbox"])
             page = b.new_page(viewport={"width": 1280, "height": 800})
-            page.goto(url, wait_until="networkidle")
+            # the hero film never lets the network go idle: skip videos (the poster shows) and wait for "load"
+            page.route("**/*.mp4*", lambda route: route.abort())
+            page.goto(url, wait_until="load")
+            page.evaluate("document.fonts.ready")
             page.wait_for_timeout(1500)
             page.screenshot(path=png, full_page=True)
             b.close()
