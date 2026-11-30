@@ -28,3 +28,34 @@
     if (video.muted) button.hidden = false;
   });
 })();
+
+/* Show the film's words as live text: each element with data-in (and optional data-out) seconds
+   is switched on while the video's time is inside that window. Ends on the finale card. */
+(function () {
+  var video = document.querySelector(".welcome-film-video");
+  if (!video) return;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".welcome-film-text [data-in]"));
+  if (!items.length) return;
+  var windows = items.map(function (el) {
+    return { el: el, a: parseFloat(el.dataset.in), b: el.dataset.out ? parseFloat(el.dataset.out) : Infinity };
+  });
+  var frame = 0;
+
+  function sync() {
+    var t = video.currentTime;
+    windows.forEach(function (w) { w.el.classList.toggle("is-on", t >= w.a && t < w.b); });
+  }
+  function loop() {
+    sync();
+    frame = video.paused || video.ended ? 0 : requestAnimationFrame(loop);
+  }
+
+  ["play", "playing", "seeked", "timeupdate", "loadedmetadata", "ended"].forEach(function (name) {
+    video.addEventListener(name, function () {
+      sync();
+      if (!frame && !video.paused && !video.ended) frame = requestAnimationFrame(loop);
+    });
+  });
+  sync();
+})();
+
