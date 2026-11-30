@@ -289,195 +289,16 @@
   .lang-list a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 15px; color: var(--page-ink); text-decoration: none; }
   .lang-list a:hover, .lang-list a[aria-current="true"] { background: color-mix(in srgb, var(--electric-500) 22%, transparent); }
   @media (max-width: 600px) { .lang-menu summary span { display: none; } }
-  /* SECTION 1: WELCOME BANNER */
+  /* SECTION 1: WELCOME BANNER (launch film) */
   .welcome { padding: 0; background: var(--night); }
-  .welcome-banner {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    height: max(440px, calc(100vh - var(--header-h, 67px) - 24px));
-    height: max(440px, calc(100svh - var(--header-h, 67px) - 24px));
-    color: var(--ink-on-dark);
-    --welcome-runtime: 10.5s;
-  }
-  .welcome-shot {
-    position: absolute;
-    inset: 0;
-    container-type: size;
-    display: grid;
-    place-items: center;
-    opacity: 0;
-    pointer-events: none;
-  }
-  .welcome-banner[data-welcome-step="welcome"] .welcome-opening,
-  .welcome-banner[data-welcome-step="classroom"] .welcome-classroom { opacity: 1; }
-  .welcome-opening {
-    z-index: 2;
-    background: radial-gradient(ellipse at center, var(--panel) 0%, var(--night) 68%);
-  }
-  .welcome-heading-intro {
-    margin: 0;
-    color: var(--gold-400);
-    font-size: clamp(58px, 12vw, 168px);
-    line-height: 1;
-    text-align: center;
-    text-shadow: 0 0 1em color-mix(in srgb, var(--gold-400) 42%, transparent);
-  }
-  .welcome-master, .welcome-classroom {
-    background: radial-gradient(ellipse at center, var(--panel) 0%, var(--night) 78%);
-  }
-  .welcome-master-frame, .welcome-classroom-frame {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(100cqw, 197cqh);
-    aspect-ratio: 16 / 9;
-    translate: -50% -50%;
-  }
-  .welcome-art {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* The first camera move centers the original display. The reverse move
-     starts inside the next display, so the dissolve happens within the screen. */
-  .welcome-banner[data-welcome-step="playing"] .welcome-opening {
-    animation: welcome-title-reveal var(--welcome-runtime) both;
-  }
-  .welcome-banner[data-welcome-step="playing"] .welcome-master {
-    animation: welcome-master-dissolve var(--welcome-runtime) both;
-  }
-  .welcome-banner[data-welcome-step="playing"] .welcome-master-frame {
-    animation: welcome-camera-push var(--welcome-runtime) both;
-  }
-  .welcome-banner[data-welcome-step="playing"] .welcome-classroom {
-    animation: welcome-classroom-dissolve var(--welcome-runtime) both;
-  }
-  .welcome-banner[data-welcome-step="playing"] .welcome-classroom-frame {
-    animation: welcome-camera-reveal var(--welcome-runtime) both;
-  }
-  .welcome-banner[data-welcome-step="playing"] .welcome-copy {
-    animation: welcome-screen-copy var(--welcome-runtime) both;
-  }
-  .welcome-banner[data-welcome-paused] .welcome-shot,
-  .welcome-banner[data-welcome-paused] :is(.welcome-master-frame, .welcome-classroom-frame, .welcome-copy) {
-    animation-play-state: paused;
-  }
-  @keyframes welcome-title-reveal {
-    0%, 11% { opacity: 1; }
-    21%, 100% { opacity: 0; }
-  }
-  @keyframes welcome-master-dissolve {
-    0%, 9% { opacity: 0; }
-    18%, 63% { opacity: 1; }
-    64%, 100% { opacity: 0; }
-  }
-  @keyframes welcome-camera-push {
-    0%, 16% { transform: scale(1.72) translate(17%, 21%); }
-    33% { transform: scale(1.78) translate(16%, 21%); animation-timing-function: cubic-bezier(.45, .02, .3, 1); }
-    56%, 100% { transform: scale(5.2) translate(-26%, 12%); }
-  }
-  @keyframes welcome-classroom-dissolve {
-    0%, 53% { opacity: 0; }
-    63%, 100% { opacity: 1; }
-  }
-  @keyframes welcome-camera-reveal {
-    0%, 54% { transform: scale(5.5) translate(0, -19.4%); animation-timing-function: cubic-bezier(.4, .02, .22, 1); }
-    72% { transform: scale(1.26) translate(0, -3%); animation-timing-function: ease-out; }
-    91%, 100% { transform: scale(1); }
-  }
-  @keyframes welcome-screen-copy {
-    0%, 69% { opacity: 0; }
-    77%, 100% { opacity: 1; }
-  }
-
-  /* Match the screen opening in welcome-classroom-standard-monitor.webp. */
-  .welcome-classroom-screen {
-    position: absolute;
-    inset: 52.1% 30.4% 13.3% 30.4%;
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: var(--ink-on-dark);
-    text-align: center;
-  }
-  .welcome-classroom-benefits {
-    display: grid;
-    justify-items: center;
-    width: 92%;
-    gap: 1.45cqw;
-  }
-  .welcome-heading-logo { display: block; width: min(37cqw, 240px); height: auto; }
-  .welcome-lead {
-    margin: 0;
-    color: var(--gold-300);
-    font-family: var(--font-display);
-    font-size: clamp(12px, 5cqw, 39px);
-    font-weight: 800;
-    line-height: 1.05;
-  }
-  .welcome-benefits {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .6cqw 2.5cqw;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: clamp(11px, 3.6cqw, 27px);
-    font-weight: 800;
-    line-height: 1.14;
-  }
-  .welcome-benefits li { white-space: nowrap; }
-  .welcome-promise {
-    margin: 1.7cqw 0 0;
-    padding-top: 1.4cqw;
-    border-top: 1px solid color-mix(in srgb, var(--electric-300) 60%, transparent);
-    color: var(--gold-300);
-    font-family: var(--font-display);
-    font-size: clamp(11px, 3.8cqw, 30px);
-    font-weight: 800;
-    line-height: 1.05;
-  }
-  .welcome-motion-control {
-    position: absolute;
-    z-index: 3;
-    inset: auto var(--space-md) var(--space-md) auto;
-    padding: var(--space-xs) var(--space-sm);
-    border: 1px solid var(--electric-300);
-    border-radius: var(--radius-sm);
-    background: var(--night);
-    color: var(--ink-on-dark);
-    font: inherit;
-    font-size: .875rem;
-    cursor: pointer;
-  }
-  .welcome-motion-control:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 3px; }
-  @media (max-width: 920px) {
-    .welcome-banner { height: clamp(365px, 62vw, 540px); }
-    .welcome-classroom-frame { width: min(110cqw, 197cqh); }
-  }
+  .welcome-film { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 16 / 9; background: var(--night); }
+  .welcome-film-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .welcome-film-sound { position: absolute; right: clamp(12px, 3vw, 40px); top: clamp(12px, 3vw, 40px); z-index: 2; }
+  .welcome-film-sound[hidden] { display: none; }
   @media (max-width: 640px) {
-    .welcome-classroom-frame { width: min(125cqw, 197cqh); }
-    .welcome-benefits { column-gap: 3cqw; }
-    .welcome-lead { font-size: clamp(11px, 5.4cqw, 15px); }
-    .welcome-benefits, .welcome-promise { font-size: clamp(9px, 4.4cqw, 12px); }
-    .welcome-motion-control { inset-inline-end: var(--space-sm); }
-  }
-  @media (scripting: none) {
-    .welcome-banner[data-welcome-step="welcome"] .welcome-opening { opacity: 0; }
-    .welcome-banner[data-welcome-step="welcome"] .welcome-classroom { opacity: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .welcome-banner[data-welcome-step="playing"] :is(.welcome-master-frame, .welcome-classroom-frame) {
-      animation: none;
-    }
+    .welcome-film { aspect-ratio: auto; }
+    .welcome-film-video { height: auto; aspect-ratio: 16 / 9; }
+    .welcome-film-sound { position: static; display: block; width: auto; margin: 12px auto 4px; }
   }
 
   .benefit-ribbon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 26px 3%; background: var(--page-alt); color: var(--page-ink); text-align: center; }
@@ -758,37 +579,9 @@
 
 <!-- SECTION 1: WELCOME BANNER -->
 <section class="welcome" id="welcome" aria-label="Welcome to StarSI">
-  <div class="welcome-banner welcome-final-visible" data-welcome-step="welcome">
-    <div class="welcome-shot welcome-opening">
-      <h1 class="welcome-heading-intro">Welcome</h1>
-    </div>
-    <div class="welcome-shot welcome-master">
-      <div class="welcome-master-frame">
-        <img class="welcome-art" src="../../images/dojo-dashboard.webp" alt="Martial arts instructor looking at his computer" width="1672" height="941">
-      </div>
-    </div>
-    <div class="welcome-shot welcome-classroom">
-      <div class="welcome-classroom-frame">
-        <img class="welcome-art" src="../../images/welcome-classroom-standard-monitor.webp" alt="The instructor and his students practicing martial arts while facing forward behind a large computer monitor" width="1536" height="864" fetchpriority="high">
-        <div class="welcome-copy welcome-classroom-screen">
-          <div class="welcome-classroom-benefits">
-            <img class="welcome-heading-logo" src="../../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
-            <p class="welcome-lead">Hire StarSI.AI</p>
-            <ul class="welcome-benefits" role="list">
-              <li>More Students</li>
-              <li>More Revenue</li>
-              <li>A strong Reputations.</li>
-            </ul>
-          </div>
-          <p class="welcome-promise">Maximize AI System</p>
-        </div>
-      </div>
-    </div>
-    <button type="button" class="welcome-motion-control" hidden>
-      <span data-welcome-control="pause">Pause animation</span>
-      <span data-welcome-control="resume" hidden>Resume animation</span>
-      <span data-welcome-control="replay" hidden>Replay animation</span>
-    </button>
+  <div class="welcome-film">
+    <video class="welcome-film-video" src="video/starsi-launch-film.mp4" poster="../../images/starsi-launch-film-poster.webp" width="1920" height="1080" autoplay muted playsinline preload="metadata" aria-label="StarSI.AI launch film"></video>
+    <button type="button" class="btn welcome-film-sound">Play with sound</button>
   </div>
   <div class="section-break scroll-cue-wrap"><span class="sb-halo" aria-hidden="true"></span><a class="sb-star scroll-cue" href="#sales" aria-label="Scroll down"></a></div>
   <div class="benefit-ribbon">
@@ -1151,68 +944,28 @@
   new IntersectionObserver(function (e) { document.body.classList.toggle("welcome-active", e[0].isIntersecting); }, { threshold: 0.25 }).observe(el);
 })();
 
-/* Run all of the hero's camera and dissolve animations on one shared timeline. */
+/* Launch film: plays muted on arrival; the button restarts it with sound. It does not loop, so it ends on the logo. */
 (function () {
-  var banner = document.querySelector(".welcome-banner[data-welcome-step]");
-  if (!banner) return;
+  var video = document.querySelector(".welcome-film-video");
+  var button = document.querySelector(".welcome-film-sound");
+  if (!video || !button) return;
 
-  var button = banner.querySelector(".welcome-motion-control");
-  var labels = button.querySelectorAll("[data-welcome-control]");
-  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var observer;
-
-  function showControl(state) {
-    labels.forEach(function (label) {
-      label.hidden = label.dataset.welcomeControl !== state;
-    });
-    button.hidden = false;
-  }
-
-  function finish() {
-    banner.dataset.welcomeStep = "classroom";
-    delete banner.dataset.welcomePaused;
-    showControl("replay");
-  }
-
-  function play() {
-    if (observer) observer.disconnect();
-    banner.dataset.welcomeStep = "playing";
-    delete banner.dataset.welcomePaused;
-    showControl("pause");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
   }
 
   button.addEventListener("click", function () {
-    if (banner.dataset.welcomeStep !== "playing") {
-      play();
-    } else if ("welcomePaused" in banner.dataset) {
-      delete banner.dataset.welcomePaused;
-      showControl("pause");
-    } else {
-      banner.dataset.welcomePaused = "";
-      showControl("resume");
-    }
+    video.currentTime = 0;
+    video.muted = false;
+    video.controls = true;
+    video.play();
+    button.hidden = true;
   });
 
-  banner.addEventListener("animationend", function (event) {
-    if (event.animationName === "welcome-title-reveal") finish();
+  video.addEventListener("ended", function () {
+    if (video.muted) button.hidden = false;
   });
-
-  motion.addEventListener("change", function (event) {
-    if (event.matches) finish();
-  });
-
-  if (motion.matches) {
-    finish();
-  } else if (!("IntersectionObserver" in window)) {
-    play();
-  } else {
-    observer = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      if (banner.dataset.welcomeStep === "welcome" && !motion.matches) play();
-      else observer.disconnect();
-    }, { threshold: 0.25 });
-    observer.observe(banner);
-  }
 })();
 /* What could success look like: three video boxes across (small, midsize, big school). The language follows the page (English, Español or 한국어).
    To add a video, put the file in the video folder and write its path in VIDEOS below (one per size and language).
