@@ -293,12 +293,17 @@
   .welcome { padding: 0; background: var(--night); }
   .welcome-film { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 16 / 9; background: var(--night); }
   .welcome-film-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .welcome-film-sound { position: absolute; right: clamp(12px, 3vw, 40px); top: clamp(12px, 3vw, 40px); z-index: 2; }
+  .welcome-film-sound { position: absolute; right: clamp(12px, 2.5vw, 32px); top: clamp(12px, 2.5vw, 32px); z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--gold-400); border-radius: 999px;
+    background: color-mix(in srgb, var(--night) 62%, transparent); color: var(--gold-300); font: 600 14px/1 var(--font-body, inherit); letter-spacing: .02em; cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, color .2s; }
+  .welcome-film-sound .ic { width: 18px; height: 18px; flex: none; }
+  .welcome-film-sound:hover { background: var(--gold-400); color: var(--night); }
+  .welcome-film-sound:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 3px; }
   .welcome-film-sound[hidden] { display: none; }
   @media (max-width: 640px) {
-    .welcome-film { aspect-ratio: auto; }
-    .welcome-film-video { height: auto; aspect-ratio: 16 / 9; }
-    .welcome-film-sound { position: static; display: block; width: auto; margin: 12px auto 4px; }
+    .welcome-film-sound { right: 10px; top: 10px; padding: 6px 11px; font-size: 13px; }
+    .welcome-film-sound .ic { width: 15px; height: 15px; }
   }
 
   .benefit-ribbon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 26px 3%; background: var(--page-alt); color: var(--page-ink); text-align: center; }
@@ -581,7 +586,7 @@
 <section class="welcome" id="welcome" aria-label="Welcome to StarSI">
   <div class="welcome-film">
     <video class="welcome-film-video" src="video/starsi-launch-film.mp4" poster="../../images/starsi-launch-film-poster.webp" width="1920" height="1080" autoplay muted playsinline preload="metadata" aria-label="StarSI.AI launch film"></video>
-    <button type="button" class="btn welcome-film-sound">Play with sound</button>
+    <button type="button" class="welcome-film-sound"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Play with sound</span></button>
   </div>
   <div class="section-break scroll-cue-wrap"><span class="sb-halo" aria-hidden="true"></span><a class="sb-star scroll-cue" href="#sales" aria-label="Scroll down"></a></div>
   <div class="benefit-ribbon">
