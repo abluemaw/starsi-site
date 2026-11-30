@@ -321,7 +321,7 @@
     .welcome-film-text [data-in], .welcome-film-line, .welcome-film-close span { transition: none; transform: none; }
     .welcome-film-sweep path { transition: none; }
   }
-  .welcome-film-sound { position: absolute; left: clamp(12px, 2.5vw, 32px); top: clamp(12px, 2.5vw, 32px); z-index: 2;
+  .welcome-film-sound { position: absolute; left: 50%; bottom: clamp(10px, 2vw, 28px); transform: translateX(-50%); z-index: 2;
     display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--gold-400); border-radius: 999px;
     background: color-mix(in srgb, var(--night) 62%, transparent); color: var(--gold-300); font: 600 14px/1 var(--font-body, inherit); letter-spacing: .02em; cursor: pointer;
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, color .2s; }
@@ -334,7 +334,7 @@
     .welcome-film { aspect-ratio: auto; }
     .welcome-film-video { height: auto; aspect-ratio: 16 / 9; }
     .welcome-film-text { bottom: auto; aspect-ratio: 16 / 9; }
-    .welcome-film-sound { position: static; display: flex; width: max-content; margin: 10px auto 32px; padding: 7px 14px; font-size: 14px; }
+    .welcome-film-sound { position: static; transform: none; display: flex; width: max-content; margin: 10px auto 32px; padding: 7px 14px; font-size: 14px; }
     .welcome-film-sound .ic { width: 16px; height: 16px; }
   }
 
