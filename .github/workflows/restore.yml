@@ -30,7 +30,13 @@ jobs:
             echo "Could not find '$VERSION'. Check the spelling against https://github.com/${{ github.repository }}/tags"
             exit 1
           fi
+          KEEP=".github versions tools designs"
           git restore --source="$VERSION" --staged --worktree -- . ':!.github' ':!versions' ':!tools' ':!designs'
+          # Safety net: the exclusions above have deleted these folders before. Put them back exactly as they are on main.
+          git restore --source=HEAD --staged --worktree -- $KEEP
+          for d in $KEEP; do
+            if [ ! -e "$d" ]; then echo "Refusing to continue: $d went missing during the restore."; exit 1; fi
+          done
           if git diff --cached --quiet; then
             echo "The site is already at that version. Nothing to do."
             exit 0
