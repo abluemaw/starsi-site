@@ -1,0 +1,74 @@
+  /* SECTION 1: WELCOME BANNER (launch film) */
+  .welcome { padding: 0; background: var(--night); }
+  .welcome-film { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 16 / 9; background: var(--night); }
+  .welcome-film-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* the film's words are live text, timed to the video by 10-welcome.js */
+  .welcome-film { container-type: inline-size; }
+  .welcome-film-text { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .welcome-film-text [data-in] { opacity: 0; transition: opacity .45s ease-out, transform .45s ease-out; }
+  .welcome-film-text .is-on { opacity: 1; }
+  .welcome-film-line { position: absolute; left: 4%; right: 4%; top: 80%; margin: 0; text-align: center; transform: translateY(.35em);
+    font-family: var(--font-display); font-weight: 700; font-style: italic; font-size: clamp(17px, 4cqw, 80px); line-height: 1.1; text-wrap: balance;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--night) 70%, transparent)) drop-shadow(0 4px 14px color-mix(in srgb, var(--night) 90%, transparent)); }
+  .welcome-film-line.is-on { transform: none; }
+  .welcome-film-finale { position: absolute; inset: 0; }
+  .welcome-film-sweep { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .welcome-film-sweep path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset 1.8s ease-out; vector-effect: non-scaling-stroke; }
+  .welcome-film-sweep .sweep-gold { stroke: var(--gold-400); opacity: .75; }
+  .welcome-film-sweep .sweep-blue { stroke: var(--electric-300); opacity: .55; transition-delay: .25s; }
+  .welcome-film-finale.is-on .welcome-film-sweep path { stroke-dashoffset: 0; }
+  .welcome-film-logo { position: absolute; left: 5%; top: 24%; width: 38%; height: auto; }
+  .welcome-film-close { position: absolute; left: 5%; width: 38%; top: 50%; margin: 0; text-align: center;
+    font-family: var(--font-display); font-weight: 700; font-size: clamp(15px, 3.4cqw, 66px); line-height: 1.25; color: var(--chrome-100); }
+  .welcome-film-close span { display: block; transform: translateY(.4em); }
+  .welcome-film-close span.is-on { transform: none; }
+  .welcome-film-close .gold { color: var(--gold-400); }
+  .welcome-film-close .blue { color: var(--electric-300); }
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-film-text [data-in], .welcome-film-line, .welcome-film-close span { transition: none; transform: none; }
+    .welcome-film-sweep path { transition: none; }
+  }
+  .welcome-film-sound { position: absolute; left: 50%; bottom: clamp(10px, 2vw, 28px); transform: translateX(-50%); z-index: 2;
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--gold-400); border-radius: 999px;
+    background: color-mix(in srgb, var(--night) 62%, transparent); color: var(--gold-300); font: 600 14px/1 var(--font-body, inherit); letter-spacing: .02em; cursor: pointer;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, color .2s; }
+  .welcome-film-sound .ic { width: 18px; height: 18px; flex: none; }
+  .welcome-film-sound:hover { background: var(--gold-400); color: var(--night); }
+  .welcome-film-sound:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 3px; }
+  .welcome-film-sound[hidden] { display: none; }
+  @media (max-width: 640px) {
+    /* on phones the button sits under the film so it never covers a face or a line */
+    .welcome-film { aspect-ratio: auto; }
+    .welcome-film-video { height: auto; aspect-ratio: 16 / 9; }
+    .welcome-film-text { bottom: auto; aspect-ratio: 16 / 9; }
+    .welcome-film-sound { position: static; transform: none; display: flex; width: max-content; margin: 10px auto 32px; padding: 7px 14px; font-size: 14px; }
+    .welcome-film-sound .ic { width: 16px; height: 16px; }
+  }
+
+  .benefit-ribbon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 26px 3%; background: var(--page-alt); color: var(--page-ink); text-align: center; }
+  .benefit-ribbon a { display: block; text-decoration: none; transition: transform .2s; }
+  .benefit-ribbon a:hover { transform: translateY(-3px); }
+  .benefit-ribbon a:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 4px; border-radius: 16px; }
+  /* the icon sits in a gold metal square with a dark line icon */
+  .benefit-ribbon .ic { box-sizing: content-box; display: block; margin: 0 auto 10px; width: 1em; height: 1em; font-size: 30px; padding: 16px; border-radius: 22px; color: var(--on-gold);
+    background: var(--gold-metal); border: 0; box-shadow: var(--bevel-gold); }
+  .benefit-ribbon a:hover .ic { filter: brightness(1.08); }
+  .benefit-ribbon span { font-weight: 700; font-size: clamp(12px, 1.4vw, 18px); line-height: 1.25; display: block; }
+  @media (max-width: 760px) { .benefit-ribbon { grid-template-columns: repeat(3, 1fr); } }
+
+  /* the star on the hero's bottom line is a scroll cue: a dark blue glow keeps it from getting lost in the picture, and it bounces */
+  .scroll-cue-wrap .sb-halo { position: absolute; left: 50%; top: 0; width: 96px; height: 64px; transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(2, 7, 36, .55) 0%, rgba(3, 12, 60, .3) 45%, transparent 72%); }
+  .scroll-cue { pointer-events: auto; cursor: pointer; display: block; text-decoration: none;
+    filter: drop-shadow(0 2px 0 #4d2a05) drop-shadow(0 0 4px rgba(2, 6, 40, .8)); animation: cue-bounce 2.4s infinite; }
+  .scroll-cue:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 6px; border-radius: 50%; }
+  /* a hop: up, back down, a small second hop, then a pause; it never drops below the line */
+  @keyframes cue-bounce {
+    0%   { transform: translate(-50%, -50%); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+    13%  { transform: translate(-50%, calc(-50% - 13px)); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+    26%  { transform: translate(-50%, -50%); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
+    34%  { transform: translate(-50%, calc(-50% - 5px)); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+    42%, 100% { transform: translate(-50%, -50%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
