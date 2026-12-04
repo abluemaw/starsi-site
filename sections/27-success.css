@@ -1,42 +1,39 @@
-  /* SECTION: WHAT COULD SUCCESS LOOK LIKE (bento grid: wide story videos and phone-size short videos) */
-  .success-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; text-align: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
-  .success-head h2 { margin: 0; font-size: clamp(34px, 5.6vw, 76px); line-height: 1.08; text-wrap: balance; }
-  /* six equal columns; a wide tile is 3 columns by 2 rows (16:9) and a phone tile is 1 column by 2 rows (9:16) */
-  .bento-wrap { container-type: inline-size; }
-  .bento { --gap: clamp(10px, 1.6vw, 20px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc((100cqw - 5 * var(--gap)) / 6 * .89); gap: var(--gap); }
-  .success-tile { position: relative; overflow: hidden; border-radius: 22px; background: var(--night); box-shadow: var(--card-shadow); border: 1px solid color-mix(in srgb, var(--chrome-300) 45%, transparent); }
-  .t-land { grid-column: span 3; grid-row: span 2; }
-  .t-phone { grid-column: span 1; grid-row: span 2; }
-  .t-a { grid-column: 4 / span 3; grid-row: 4 / span 2; }
-  .t-phone:nth-of-type(2) { grid-column: 3; grid-row: 4 / span 2; }
-  .t-phone:nth-of-type(3) { grid-column: 6; grid-row: 6 / span 2; }
-  /* the big school's phone video is the feature tile: double size (2 columns by 4 rows), still 9:16; phones on the left, wide videos on the right */
-  .t-phone:nth-of-type(4) { grid-column: 1 / span 2; grid-row: 4 / span 4; }
-  .t-b { grid-column: 3 / span 3; grid-row: 6 / span 2; }
-  .t-c { grid-column: 1 / span 6; grid-row: 1 / span 3; }
-  .t-phone:nth-of-type(4) .success-label { font-size: clamp(16px, 2vw, 26px); }
-  .t-phone:nth-of-type(4) .success-play { width: clamp(52px, 7vw, 92px); }
-  .success-video { position: absolute; inset: 0; background: var(--night); }
-  .success-video video, .success-video .success-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .success-poster { background-size: cover; background-position: center; }
-  .success-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--night) 85%, transparent), color-mix(in srgb, var(--night) 12%, transparent) 55%); }
-  /* the play button sits low, below the speaker's face */
-  .success-play { position: absolute; left: 50%; top: 72%; z-index: 1; width: clamp(34px, 3.6vw, 52px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--gold-metal); box-shadow: var(--bevel-gold), 0 0 24px rgba(255, 198, 26, .45); }
-  .success-play::before { content: ""; position: absolute; left: 53%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--on-gold); }
-  .success-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
-  .success-label { margin: 0; font-size: clamp(14px, 1.7vw, 22px); line-height: 1.15; color: var(--gold-300); text-shadow: 0 2px 10px rgba(0, 0, 0, .8); }
-  .success-chip { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--on-gold); background: var(--gold-metal); }
-  .success-soon { position: absolute; right: 14px; bottom: 14px; z-index: 2; max-width: 46%; text-align: right; font-weight: 700; font-size: clamp(10px, 1.05vw, 13px); line-height: 1.2; color: var(--ink-on-dark); text-shadow: 0 2px 10px rgba(0, 0, 0, .85); }
-  .t-phone .success-soon { display: none; }
-  .t-phone .success-label { font-size: clamp(11px, 1.3vw, 16px); }
-  @media (max-width: 760px) {
-    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .t-land, .t-a, .t-b, .t-c { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
-    .t-phone:nth-of-type(4) .success-label { font-size: 12px; } .t-phone:nth-of-type(4) .success-play { width: clamp(40px, 5vw, 64px); }
-    .t-phone, .t-phone:nth-of-type(2), .t-phone:nth-of-type(3), .t-phone:nth-of-type(4) { grid-column: span 2; grid-row: auto; aspect-ratio: 9 / 16; }
-    .t-c { order: 1; } .t-a { order: 2; } .t-phone:nth-of-type(2) { order: 3; } .t-phone:nth-of-type(3) { order: 4; } .t-phone:nth-of-type(4) { order: 5; } .t-b { order: 6; }
-    .bento { grid-auto-rows: auto; }
-    .success-label { font-size: 16px; } .t-phone .success-label { font-size: 12px; }
-  }
-  /* its own background, different from the DEMO panel above: a soft electric blue spotlight from the top on the page colour */
+  /* SECTION 2: BUILD BELIEF THROUGH REAL SCHOOL OWNERS (three school-size story cards, language switch) */
   #success { background: radial-gradient(ellipse 75% 70% at 50% 0%, color-mix(in srgb, var(--electric-500) 34%, transparent) 0%, color-mix(in srgb, var(--electric-700) 16%, transparent) 45%, transparent 75%), var(--page-bg); }
+  .success-head { max-width: 860px; margin: 0 auto; }
+  .success-head h2 { font-size: clamp(30px, 4.6vw, 54px); text-wrap: balance; margin-bottom: 18px; }
+  .success-head .lead { margin-bottom: 12px; }
+  .sizes { gap: clamp(16px, 2vw, 26px); }
+  .size-card { display: flex; flex-direction: column; }
+  .size-card h3 { font-size: clamp(19px, 1.8vw, 23px); margin: 18px 0 10px; }
+  .size-card p { flex: 1; }
+  .size-card .story-btn { margin-top: 20px; border: 0; cursor: pointer; }
+  /* the story video box sits at the top of the card, full width (16:9) */
+  .success-video { position: relative; overflow: hidden; margin: -26px -26px 0; aspect-ratio: 16 / 9; border-radius: calc(var(--radius-lg) - 3px) calc(var(--radius-lg) - 3px) 0 0; background: var(--night); }
+  .success-video video, .success-video .success-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .success-poster { display: block; }
+  /* soft shade at the bottom of the photo, under the play button (never over faces) */
+  .success-video::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--night) 60%, transparent), transparent 45%); }
+  .success-video:has(video)::after { display: none; }
+  /* the play button sits in the centre of the photo */
+  .success-play { position: absolute; left: 50%; top: 50%; z-index: 2; width: clamp(40px, 4vw, 54px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--gold-metal); box-shadow: var(--bevel-gold), 0 0 24px rgba(255, 198, 26, .45); }
+  .success-play::before { content: ""; position: absolute; left: 53%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--on-gold); }
+  .success-soon { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2; text-align: center; font-weight: 700; font-size: 13px; line-height: 1.2; color: var(--ink-on-dark); text-shadow: 0 2px 10px rgba(0, 0, 0, .85); opacity: 0; transition: opacity .3s; }
+  .success-video.is-asked .success-soon { opacity: 1; }
+  .success-video.is-asked .success-play { display: none; }
+
+  /* language switch: three buttons joined by thin gold dividers */
+  .lang-panel { margin: clamp(56px, 8vw, 96px) auto 0; max-width: 760px; }
+  .lang-title { margin-bottom: 14px; text-wrap: balance; }
+  .lang-panel .lead { margin-bottom: 26px; }
+  .lang-switch { display: inline-flex; flex-wrap: wrap; justify-content: center; border-radius: var(--radius-pill); padding: 5px; background: var(--card-bg); border: 1px solid var(--line-soft); box-shadow: var(--card-shadow); }
+  .lang-switch a { font: inherit; font-weight: 700; font-size: 17px; padding: 10px 26px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--page-ink); cursor: pointer; position: relative; text-decoration: none; }
+  .lang-switch a:not([aria-current="true"]):hover { color: var(--gold-300); }
+  .lang-switch a + a::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: var(--gold-500); opacity: .6; }
+  .lang-switch a[aria-current="true"] { color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .lang-switch a[aria-current="true"]::before, .lang-switch a[aria-current="true"] + a::before { opacity: 0; }
+  .lang-switch a:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 2px; }
+  .lang-hint { margin-top: 16px; color: var(--page-muted); }
+  .success-close { margin-top: clamp(48px, 7vw, 84px); text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.4vw, 52px); line-height: 1.12; text-wrap: balance;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  @media (max-width: 480px) { .lang-switch a { padding: 9px 16px; font-size: 15px; } }

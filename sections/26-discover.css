@@ -1,0 +1,41 @@
+  /* SECTION 1: DISCOVER THE POWER OF STARSI (role cards live in 20-sales; around-the-clock band, demo, five questions) */
+  .alt { background: var(--page-alt); }
+  .discover-title { max-width: 820px; margin: 0 auto; text-wrap: balance; }
+  .roles { gap: clamp(18px, 2.4vw, 30px); }
+  .role { display: flex; flex-direction: column; }
+  .role .card-img { aspect-ratio: 16 / 9; }
+  .role h3 { font-size: clamp(20px, 2.1vw, 25px); margin: 10px 0 14px; }
+  /* the value tag sits under the picture, never over a face */
+  .role-value { align-self: flex-start; padding: 5px 14px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .ticks { list-style: none; display: grid; gap: 10px; }
+  .ticks li { position: relative; padding-left: 32px; color: var(--ink-on-dark); line-height: 1.45; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .1em; width: 20px; height: 20px; border-radius: 50%; background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .ticks li::after { content: ""; position: absolute; left: 7px; top: calc(.1em + 4px); width: 5px; height: 9px; border: solid var(--on-gold); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* Around the clock: always a dark band with a slowly turning gold ring */
+  .clock { color: var(--ink-on-dark); background: var(--night); --photo-tint: var(--navy-900); }
+  #around-the-clock::before { background-image: url("images/hero-owner-practice.webp"); }
+  .clock h2 { color: var(--heading-on-dark); text-wrap: balance; }
+  .clock .lead { color: var(--ink-on-dark-muted); }
+  .clock-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .clock-dial { position: relative; width: clamp(120px, 16vw, 190px); aspect-ratio: 1; }
+  .clock-ring { position: absolute; inset: 0; border-radius: 50%; padding: 6px; background: conic-gradient(from 0deg, var(--gold-300), var(--gold-600), var(--electric-300), var(--gold-500), var(--gold-300));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: clock-turn 14s linear infinite; }
+  /* the gold star (same shape as the section-break star; gold-metal colours, drawn inline so it always shows) */
+  .clock-star { position: absolute; inset: 24%; width: 52%; height: 52%; filter: drop-shadow(0 3px 0 var(--gold-900)) drop-shadow(0 0 18px rgba(255, 198, 26, .5)); }
+  @keyframes clock-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .clock-ring { animation: none; } }
+  @media (max-width: 760px) { .clock-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; } .clock .lead { margin: 0 auto; } }
+
+  /* Demo: words on the left, the video on the right */
+  .demo-split { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(24px, 4vw, 52px); align-items: center; }
+  .demo-copy .btn { margin-top: 24px; max-width: 360px; }
+  .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--night); box-shadow: var(--card-shadow); }
+  @media (max-width: 860px) { .demo-split { grid-template-columns: 1fr; } .demo-copy { text-align: center; } .demo-copy .lead, .demo-copy .btn { margin-left: auto; margin-right: auto; } }
+
+  /* Five questions: three across, the last two centred under them */
+  .qa { display: flex; flex-wrap: wrap; justify-content: center; }
+  .qa-card { flex: 0 1 calc((100% - 40px) / 3); min-width: 0; }
+  .qa-card h3 { font-size: 19px; }
+  @media (max-width: 900px) { .qa-card { flex-basis: calc((100% - 20px) / 2); } }
+  @media (max-width: 600px) { .qa-card { flex-basis: 100%; } }

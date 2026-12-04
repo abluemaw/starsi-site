@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="ko" data-root="../">
+<html lang="ko" data-root="../" data-theme="dark">
 <head>
+<meta name="color-scheme" content="dark">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>StarSI.AI | 수익 잠재력을 모두 끌어내세요</title>
@@ -13,7 +14,7 @@
   - Page title and description: sections/00-head.html. Colours, fonts and spacing variables: sections/00-base.css.
   - Booking link: every "Book My Free Demo" button points to #contact. Replace with the real booking URL when there is one.
 -->
-<script>try{var r=document.documentElement,t=localStorage.getItem("starsi-theme");r.setAttribute("data-theme",t||"dark");var q=new URLSearchParams(location.search).get("design");if(q!==null){if(q&&q!=="live")localStorage.setItem("starsi-look",q);else localStorage.removeItem("starsi-look")}var l=localStorage.getItem("starsi-look");if(l&&/^[a-z0-9_-]+$/i.test(l)){r.setAttribute("data-look",l);var k=document.createElement("link");k.rel="stylesheet";k.id="look-css";k.href="../designs/looks/"+l+".css";document.head.appendChild(k)}}catch(e){}</script>
+<script>try{var r=document.documentElement;r.setAttribute("data-theme","dark");localStorage.removeItem("starsi-theme");var q=new URLSearchParams(location.search).get("design");if(q!==null){if(q&&q!=="live")localStorage.setItem("starsi-look",q);else localStorage.removeItem("starsi-look")}var l=localStorage.getItem("starsi-look");if(l&&/^[a-z0-9_-]+$/i.test(l)){r.setAttribute("data-look",l);var k=document.createElement("link");k.rel="stylesheet";k.id="look-css";k.href="../designs/looks/"+l+".css";document.head.appendChild(k)}}catch(e){}</script>
 <style>";k.href="../designs/looks/"+l+".css";document.head.appendChild(k)}}catch(e){}</script>
 <style>
   @font-face {
@@ -89,9 +90,6 @@
   .reference-actions { display: flex; flex-wrap: nowrap; gap: 16px; max-width: 1100px; margin: 0 auto; padding: 18px 20px; }
   .reference-actions .btn { flex: 1; min-width: 0; font-size: clamp(14px, 2vw, 20px); }
   @media (max-width: 760px) { .reference-actions { flex-direction: column; } .reference-actions .btn { font-size: clamp(14px, 3.9vw, 20px); } }
-  /* lighter photo wash in light mode */
-  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .photo-bg::before { opacity: .3; } }
-  :root[data-theme="light"] .photo-bg::before { opacity: .3; }
   /* two buttons side by side on one row (stacked on phones) */
   .btn-row { display: flex; gap: 14px; max-width: 640px; margin-top: 18px; }
   .page-end .btn-row { margin: 18px auto 0; }
@@ -256,19 +254,13 @@
   .nav .brand { flex-shrink: 0; }
   .nav-logo { display: block; height: auto; }
   .nav-logo.logo-light { display: none; }
-  @media (prefers-color-scheme: light) { :root[data-logo-light]:not([data-theme="dark"]) .logo-dark { display: none; } :root[data-logo-light]:not([data-theme="dark"]) .logo-light { display: block; } }
-  :root[data-logo-light][data-theme="light"] .logo-dark { display: none; }
-  :root[data-logo-light][data-theme="light"] .logo-light { display: block; }
   @media (max-width: 600px) {
     .nav { gap: 10px; }
     .nav-logo { width: clamp(84px, 26vw, 140px); }
     .nav .btn.small { padding: 9px 12px; font-size: 13px; }
   }
   /* Light / dark switch (follows the device until someone clicks it) */
-  .theme-toggle { flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-soft); background: transparent; color: var(--page-ink); font-size: 17px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
-  .theme-toggle:hover { border-color: var(--page-muted); }
-  .theme-toggle:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 3px; }
-  @media (max-width: 600px) { .links { gap: 10px; } .theme-toggle { width: 34px; height: 34px; } }
+  @media (max-width: 600px) { .links { gap: 10px; } }
   /* Look picker (design variants) */
   .look-picker { flex-shrink: 0; max-width: 150px; font: 600 13px var(--font-body); color: var(--page-ink); background: transparent; border: 1px solid var(--line-soft); border-radius: var(--radius-md); padding: 8px 10px; cursor: pointer; }
   .look-picker:hover { border-color: var(--page-muted); }
@@ -378,104 +370,164 @@
   .card p { color: var(--ink-on-dark); opacity: .88; }
   /* Picture at the top of a card (fills the width of the card, text sits below it, never over a face) */
   .card .card-img { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: -26px -26px 18px; border-radius: calc(var(--radius-lg) - 3px) calc(var(--radius-lg) - 3px) 0 0; }
+  /* Metal icon square on a card (DESIGN.md: icons sit on metal; electric blue is the AI colour, gold is for the one thing to notice) */
+  .card-ic { box-sizing: content-box; display: block; width: 1em; height: 1em; font-size: 34px; padding: 14px; border-radius: 18px; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .card-ic.electric { color: var(--ink-on-dark); background: var(--electric-metal); box-shadow: var(--bevel-electric); }
+  /* icon square with the title beside it, the rest full width below */
+  .card:has(> .card-ic) { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; align-content: start; }
+  .card:has(> .card-ic) > .card-ic { grid-column: 1; grid-row: 1; margin: 0 0 16px; }
+  .card:has(> .card-ic) > h3 { grid-column: 2; grid-row: 1; margin: 0 0 16px; }
+  .card:has(> .card-ic) > :not(.card-ic):not(h3) { grid-column: 1 / -1; }
   /* SECTION 2: HOME HERO + GROWTH STRIP */
   .sales { background: var(--hero-bg); }
-  .sales-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; }
+  .sales-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
   .sales h1 { font-size: clamp(38px, 5.4vw, 72px); margin: 14px 0 18px; }
   .accent { color: var(--link-page); }
-  .sales .lead { margin-bottom: 26px; }
+  .sales-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.35; color: var(--heading); text-wrap: pretty; margin-bottom: 16px; }
+  .sales-roles { margin-top: clamp(56px, 7vw, 88px); }
   .small { font-size: 13px; }
   .muted-text { color: var(--page-muted); margin-top: 14px; }
   .hero-visual { position: relative; }
-  .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 1.45; object-fit: cover; border-radius: 22px; border: 1px solid var(--line-soft); box-shadow: var(--card-shadow); }
-  .hero-visual .panel { margin: -26px 18px 0; position: relative; padding: 18px 22px; }
-  .dashrow { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.18); padding: 8px 0; }
-  .dashrow strong { color: var(--gold-300); }
-  .bar { height: 8px; background: linear-gradient(90deg, var(--gold-400), var(--electric-300)); border-radius: 9px; margin: 12px 0; }
+  .hero-photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; border: 1px solid var(--line-soft); box-shadow: var(--card-shadow); }
   .growth-strip { background: var(--navy-900); color: var(--ink-on-dark); padding: 30px 0; }
   .growth-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .growth-grid div { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 32px); font-weight: 700; text-align: center; color: var(--heading-on-dark); }
   .growth-grid small { display: block; font-family: var(--font-body); font-size: 15px; font-weight: 400; color: var(--ink-on-dark); }
   @media (max-width: 760px) { .sales-grid, .growth-grid { grid-template-columns: 1fr; } .growth-grid { gap: 15px; } }
-  /* SECTION: STARSI DEMO */
-  .demo-video {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border: 1px solid var(--line-soft);
-    border-radius: var(--radius-md);
-    background: var(--night);
-  }
-  /* SECTION: WHAT COULD SUCCESS LOOK LIKE (bento grid: wide story videos and phone-size short videos) */
-  .success-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; text-align: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
-  .success-head h2 { margin: 0; font-size: clamp(34px, 5.6vw, 76px); line-height: 1.08; text-wrap: balance; }
-  /* six equal columns; a wide tile is 3 columns by 2 rows (16:9) and a phone tile is 1 column by 2 rows (9:16) */
-  .bento-wrap { container-type: inline-size; }
-  .bento { --gap: clamp(10px, 1.6vw, 20px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: calc((100cqw - 5 * var(--gap)) / 6 * .89); gap: var(--gap); }
-  .success-tile { position: relative; overflow: hidden; border-radius: 22px; background: var(--night); box-shadow: var(--card-shadow); border: 1px solid color-mix(in srgb, var(--chrome-300) 45%, transparent); }
-  .t-land { grid-column: span 3; grid-row: span 2; }
-  .t-phone { grid-column: span 1; grid-row: span 2; }
-  .t-a { grid-column: 4 / span 3; grid-row: 4 / span 2; }
-  .t-phone:nth-of-type(2) { grid-column: 3; grid-row: 4 / span 2; }
-  .t-phone:nth-of-type(3) { grid-column: 6; grid-row: 6 / span 2; }
-  /* the big school's phone video is the feature tile: double size (2 columns by 4 rows), still 9:16; phones on the left, wide videos on the right */
-  .t-phone:nth-of-type(4) { grid-column: 1 / span 2; grid-row: 4 / span 4; }
-  .t-b { grid-column: 3 / span 3; grid-row: 6 / span 2; }
-  .t-c { grid-column: 1 / span 6; grid-row: 1 / span 3; }
-  .t-phone:nth-of-type(4) .success-label { font-size: clamp(16px, 2vw, 26px); }
-  .t-phone:nth-of-type(4) .success-play { width: clamp(52px, 7vw, 92px); }
-  .success-video { position: absolute; inset: 0; background: var(--night); }
-  .success-video video, .success-video .success-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .success-poster { background-size: cover; background-position: center; }
-  .success-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--night) 85%, transparent), color-mix(in srgb, var(--night) 12%, transparent) 55%); }
-  /* the play button sits low, below the speaker's face */
-  .success-play { position: absolute; left: 50%; top: 72%; z-index: 1; width: clamp(34px, 3.6vw, 52px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--gold-metal); box-shadow: var(--bevel-gold), 0 0 24px rgba(255, 198, 26, .45); }
-  .success-play::before { content: ""; position: absolute; left: 53%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--on-gold); }
-  .success-cap { position: absolute; left: 14px; right: 14px; bottom: 12px; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; }
-  .success-label { margin: 0; font-size: clamp(14px, 1.7vw, 22px); line-height: 1.15; color: var(--gold-300); text-shadow: 0 2px 10px rgba(0, 0, 0, .8); }
-  .success-chip { padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--on-gold); background: var(--gold-metal); }
-  .success-soon { position: absolute; right: 14px; bottom: 14px; z-index: 2; max-width: 46%; text-align: right; font-weight: 700; font-size: clamp(10px, 1.05vw, 13px); line-height: 1.2; color: var(--ink-on-dark); text-shadow: 0 2px 10px rgba(0, 0, 0, .85); }
-  .t-phone .success-soon { display: none; }
-  .t-phone .success-label { font-size: clamp(11px, 1.3vw, 16px); }
-  @media (max-width: 760px) {
-    .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .t-land, .t-a, .t-b, .t-c { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
-    .t-phone:nth-of-type(4) .success-label { font-size: 12px; } .t-phone:nth-of-type(4) .success-play { width: clamp(40px, 5vw, 64px); }
-    .t-phone, .t-phone:nth-of-type(2), .t-phone:nth-of-type(3), .t-phone:nth-of-type(4) { grid-column: span 2; grid-row: auto; aspect-ratio: 9 / 16; }
-    .t-c { order: 1; } .t-a { order: 2; } .t-phone:nth-of-type(2) { order: 3; } .t-phone:nth-of-type(3) { order: 4; } .t-phone:nth-of-type(4) { order: 5; } .t-b { order: 6; }
-    .bento { grid-auto-rows: auto; }
-    .success-label { font-size: 16px; } .t-phone .success-label { font-size: 12px; }
-  }
-  /* its own background, different from the DEMO panel above: a soft electric blue spotlight from the top on the page colour */
-  #success { background: radial-gradient(ellipse 75% 70% at 50% 0%, color-mix(in srgb, var(--electric-500) 34%, transparent) 0%, color-mix(in srgb, var(--electric-700) 16%, transparent) 45%, transparent 75%), var(--page-bg); }
-  /* SECTION 3: GROW YOUR PROFITS (also the shared story layout and alternate-section background) */
+  /* SECTION 1: DISCOVER THE POWER OF STARSI (role cards live in 20-sales; around-the-clock band, demo, five questions) */
   .alt { background: var(--page-alt); }
-  .story { display: grid; grid-template-columns: 1.15fr 1fr; gap: 44px; align-items: center; margin: 36px 0; }
-  .story-photo { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 18px; box-shadow: var(--card-shadow); }
-  .story p { font-size: 18px; margin-bottom: 18px; }
-  .story h3 { font-size: clamp(26px, 3vw, 38px); }
-  @media (max-width: 760px) { .story { grid-template-columns: 1fr; gap: 18px; } }
-  #growth::before { background-image: url("../images/bg-growth.webp"); }
-  /* one big gold line; it only wraps (balanced) on narrow screens */
-  .big-title { font-size: clamp(26px, 4.6vw, 60px); line-height: 1.1; text-wrap: balance; color: var(--heading); }
-  /* SECTION 4: INCOME CALCULATOR (form field look is shared with the enrollment form) */
-  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 28px 0 30px; align-items: start; }
+  .discover-title { max-width: 820px; margin: 0 auto; text-wrap: balance; }
+  .roles { gap: clamp(18px, 2.4vw, 30px); }
+  .role { display: flex; flex-direction: column; }
+  .role .card-img { aspect-ratio: 16 / 9; }
+  .role h3 { font-size: clamp(20px, 2.1vw, 25px); margin: 10px 0 14px; }
+  /* the value tag sits under the picture, never over a face */
+  .role-value { align-self: flex-start; padding: 5px 14px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .ticks { list-style: none; display: grid; gap: 10px; }
+  .ticks li { position: relative; padding-left: 32px; color: var(--ink-on-dark); line-height: 1.45; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .1em; width: 20px; height: 20px; border-radius: 50%; background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .ticks li::after { content: ""; position: absolute; left: 7px; top: calc(.1em + 4px); width: 5px; height: 9px; border: solid var(--on-gold); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+  /* Around the clock: always a dark band with a slowly turning gold ring */
+  .clock { color: var(--ink-on-dark); background: var(--night); --photo-tint: var(--navy-900); }
+  #around-the-clock::before { background-image: url("../images/hero-owner-practice.webp"); }
+  .clock h2 { color: var(--heading-on-dark); text-wrap: balance; }
+  .clock .lead { color: var(--ink-on-dark-muted); }
+  .clock-grid { display: grid; grid-template-columns: auto 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .clock-dial { position: relative; width: clamp(120px, 16vw, 190px); aspect-ratio: 1; }
+  .clock-ring { position: absolute; inset: 0; border-radius: 50%; padding: 6px; background: conic-gradient(from 0deg, var(--gold-300), var(--gold-600), var(--electric-300), var(--gold-500), var(--gold-300));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: clock-turn 14s linear infinite; }
+  /* the gold star (same shape as the section-break star; gold-metal colours, drawn inline so it always shows) */
+  .clock-star { position: absolute; inset: 24%; width: 52%; height: 52%; filter: drop-shadow(0 3px 0 var(--gold-900)) drop-shadow(0 0 18px rgba(255, 198, 26, .5)); }
+  @keyframes clock-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .clock-ring { animation: none; } }
+  @media (max-width: 760px) { .clock-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; } .clock .lead { margin: 0 auto; } }
+
+  /* Demo: words on the left, the video on the right */
+  .demo-split { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(24px, 4vw, 52px); align-items: center; }
+  .demo-copy .btn { margin-top: 24px; max-width: 360px; }
+  .demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--night); box-shadow: var(--card-shadow); }
+  @media (max-width: 860px) { .demo-split { grid-template-columns: 1fr; } .demo-copy { text-align: center; } .demo-copy .lead, .demo-copy .btn { margin-left: auto; margin-right: auto; } }
+
+  /* Five questions: three across, the last two centred under them */
+  .qa { display: flex; flex-wrap: wrap; justify-content: center; }
+  .qa-card { flex: 0 1 calc((100% - 40px) / 3); min-width: 0; }
+  .qa-card h3 { font-size: 19px; }
+  @media (max-width: 900px) { .qa-card { flex-basis: calc((100% - 20px) / 2); } }
+  @media (max-width: 600px) { .qa-card { flex-basis: 100%; } }
+  /* SECTION 2: BUILD BELIEF THROUGH REAL SCHOOL OWNERS (three school-size story cards, language switch) */
+  #success { background: radial-gradient(ellipse 75% 70% at 50% 0%, color-mix(in srgb, var(--electric-500) 34%, transparent) 0%, color-mix(in srgb, var(--electric-700) 16%, transparent) 45%, transparent 75%), var(--page-bg); }
+  .success-head { max-width: 860px; margin: 0 auto; }
+  .success-head h2 { font-size: clamp(30px, 4.6vw, 54px); text-wrap: balance; margin-bottom: 18px; }
+  .success-head .lead { margin-bottom: 12px; }
+  .sizes { gap: clamp(16px, 2vw, 26px); }
+  .size-card { display: flex; flex-direction: column; }
+  .size-card h3 { font-size: clamp(19px, 1.8vw, 23px); margin: 18px 0 10px; }
+  .size-card p { flex: 1; }
+  .size-card .story-btn { margin-top: 20px; border: 0; cursor: pointer; }
+  /* the story video box sits at the top of the card, full width (16:9) */
+  .success-video { position: relative; overflow: hidden; margin: -26px -26px 0; aspect-ratio: 16 / 9; border-radius: calc(var(--radius-lg) - 3px) calc(var(--radius-lg) - 3px) 0 0; background: var(--night); }
+  .success-video video, .success-video .success-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .success-poster { display: block; }
+  /* soft shade at the bottom of the photo, under the play button (never over faces) */
+  .success-video::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, color-mix(in srgb, var(--night) 60%, transparent), transparent 45%); }
+  .success-video:has(video)::after { display: none; }
+  /* the play button sits in the centre of the photo */
+  .success-play { position: absolute; left: 50%; top: 50%; z-index: 2; width: clamp(40px, 4vw, 54px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--gold-metal); box-shadow: var(--bevel-gold), 0 0 24px rgba(255, 198, 26, .45); }
+  .success-play::before { content: ""; position: absolute; left: 53%; top: 50%; transform: translate(-50%, -50%); border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent var(--on-gold); }
+  .success-soon { position: absolute; left: 12px; right: 12px; bottom: 10px; z-index: 2; text-align: center; font-weight: 700; font-size: 13px; line-height: 1.2; color: var(--ink-on-dark); text-shadow: 0 2px 10px rgba(0, 0, 0, .85); opacity: 0; transition: opacity .3s; }
+  .success-video.is-asked .success-soon { opacity: 1; }
+  .success-video.is-asked .success-play { display: none; }
+
+  /* language switch: three buttons joined by thin gold dividers */
+  .lang-panel { margin: clamp(56px, 8vw, 96px) auto 0; max-width: 760px; }
+  .lang-title { margin-bottom: 14px; text-wrap: balance; }
+  .lang-panel .lead { margin-bottom: 26px; }
+  .lang-switch { display: inline-flex; flex-wrap: wrap; justify-content: center; border-radius: var(--radius-pill); padding: 5px; background: var(--card-bg); border: 1px solid var(--line-soft); box-shadow: var(--card-shadow); }
+  .lang-switch a { font: inherit; font-weight: 700; font-size: 17px; padding: 10px 26px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--page-ink); cursor: pointer; position: relative; text-decoration: none; }
+  .lang-switch a:not([aria-current="true"]):hover { color: var(--gold-300); }
+  .lang-switch a + a::before { content: ""; position: absolute; left: 0; top: 25%; bottom: 25%; width: 1px; background: var(--gold-500); opacity: .6; }
+  .lang-switch a[aria-current="true"] { color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .lang-switch a[aria-current="true"]::before, .lang-switch a[aria-current="true"] + a::before { opacity: 0; }
+  .lang-switch a:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 2px; }
+  .lang-hint { margin-top: 16px; color: var(--page-muted); }
+  .success-close { margin-top: clamp(48px, 7vw, 84px); text-align: center; font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.4vw, 52px); line-height: 1.12; text-wrap: balance;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  @media (max-width: 480px) { .lang-switch a { padding: 9px 16px; font-size: 15px; } }
+  /* SECTION 3: SPECIAL OFFER (value build-up, crossed-out prices, $195, benefits, call to action) */
+  .offer-sec { background: radial-gradient(ellipse 70% 55% at 50% 42%, color-mix(in srgb, var(--gold-500) 16%, transparent), transparent 70%), var(--page-alt); }
+  .offer-head { max-width: 820px; margin: 0 auto; }
+  .offer-head h2 { font-size: clamp(30px, 4.6vw, 54px); text-wrap: balance; margin-bottom: 18px; }
+  .offer-head h2 { margin-bottom: 0; }
+  /* the cost question and its answer on the left, the "now imagine" turn on the right (gold rim = the better way) */
+  .offer-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 28px); margin-top: clamp(32px, 5vw, 52px); align-items: stretch; }
+  .offer-split .card { display: flex; flex-direction: column; justify-content: center; padding: clamp(24px, 3.2vw, 38px); }
+  .offer-split .card:hover { transform: none; }
+  .offer-split .offer-q { font-size: clamp(17px, 1.6vw, 19px); line-height: 1.55; color: var(--ink-on-dark); margin-bottom: 18px; }
+  .offer-split .offer-thousands { opacity: 1; font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; color: var(--danger-bright); }
+  .offer-now { background: linear-gradient(180deg, var(--panel-light), var(--panel)) padding-box, var(--rim-gold) border-box; }
+  .offer-split .offer-imagine { opacity: 1; font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.35; color: var(--gold-300); text-wrap: pretty; }
+  @media (max-width: 760px) { .offer-split { grid-template-columns: 1fr; } }
+
+  /* the value stack: big value, three crossed-out prices, then the offer */
+  .value-stack { max-width: 720px; margin: clamp(40px, 6vw, 64px) auto 0; text-align: center; padding: clamp(28px, 4vw, 44px) clamp(20px, 4vw, 44px); border-radius: var(--radius-lg); border: 3px solid transparent; color: var(--ink-on-dark); box-shadow: var(--card-shadow);
+    background: linear-gradient(180deg, var(--panel-light), var(--panel)) padding-box, var(--rim-gold) border-box; }
+  .value-top { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2.6vw, 28px); line-height: 1.25; color: var(--ink-on-dark); text-wrap: balance; }
+  .not-list { list-style: none; margin: 22px auto 26px; display: grid; gap: 8px; justify-items: center; }
+  .not-list li { position: relative; font-size: clamp(17px, 2vw, 21px); font-weight: 700; color: var(--ink-on-dark-muted); padding: 0 6px; }
+  /* a red line strikes through each price (drawn left to right as it scrolls in) */
+  .not-list li::after { content: ""; position: absolute; left: 0; right: 0; top: 52%; height: 3px; border-radius: 2px; background: var(--danger-bright); transform: scaleX(1); transform-origin: left center; }
+  html.fx .not-list li.fx-r::after { transform: scaleX(0); transition: transform .6s var(--fx-ease) calc(var(--fx-i, 0) * 90ms + .45s); }
+  html.fx .not-list li.fx-r.in::after { transform: scaleX(1); }
+  .offer-chip { display: inline-block; padding: 6px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .price { margin: 14px 0 6px; font-family: var(--font-display); font-weight: 700; line-height: 1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .3em; }
+  .price-only { font-size: clamp(22px, 3vw, 34px); color: var(--ink-on-dark); }
+  .price-num { font-size: clamp(40px, 11vw, 104px); letter-spacing: -.02em; background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 0 var(--gold-900)); }
+  .price-sub { color: var(--ink-on-dark-muted); font-weight: 700; }
+
+  /* the seven benefits next to the savings line */
+  .offer-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(22px, 4vw, 48px); align-items: center; margin-top: clamp(40px, 6vw, 64px); }
+  .checks { margin: 0; }
+  .offer-save { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.3; color: var(--heading); text-wrap: balance; }
+  @media (max-width: 760px) { .offer-grid { grid-template-columns: 1fr; } .offer-save { text-align: center; } }
+
+  .offer-cta { max-width: 820px; margin: clamp(56px, 8vw, 96px) auto 0; }
+  .offer-cta h2 { font-size: clamp(26px, 4vw, 46px); text-wrap: balance; margin-bottom: 16px; }
+  .offer-cta .btn { max-width: 420px; margin: 26px auto 0; }
+  .offer-next { margin-top: 14px; color: var(--page-muted); }
+  /* form fields (moved here from the old calculator section) */
   label { display: block; font-weight: 700; margin: 14px 0 6px; }
   input, textarea { width: 100%; padding: 12px; border: 2px solid var(--border-strong); border-radius: var(--radius-md); font: inherit; background: var(--surface-soft); color: var(--ink); }
   input:focus-visible, textarea:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 2px; }
   input[type=checkbox] { width: auto; }
-  input[type=range] { padding: 0; accent-color: var(--gold-500); }
-  .calc .panel { padding: 26px 28px; }
-  .calc-label { color: var(--ink-on-dark-muted); }
-  .stat { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 5vw, 62px); line-height: 1.1; margin-bottom: 12px; background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-  @media (max-width: 760px) { .calc { grid-template-columns: 1fr; } }
-  .calc .calc-btn { margin-top: 28px; }
-  /* SECTION 6: FAQ */
-  details { padding: 18px 0; border-bottom: 1px solid var(--line-soft); }
-  summary { cursor: pointer; font-weight: 700; font-size: 18px; }
-  details p { margin-top: 10px; color: var(--page-muted); max-width: 760px; }
-  #faq::before { background-image: url("../images/bg-faq.webp"); }
+  /* the agreement form sits straight under the offer's "Hire StarSI Today" button */
+  .enroll-sec { background: var(--page-alt); padding-top: 0; display: flow-root; }
+  /* the form sits in a blue glass card (DESIGN.md cards); the card's padding also stops the first notice's margin leaking out as a dark bar */
+  .enroll-card { padding: clamp(22px, 4vw, 40px); }
+  .enroll-card:hover { transform: none; }
+  .enroll-card > :first-child, .enroll-card form > :first-child { margin-top: 0; }
+  .enroll-card label { color: var(--ink-on-dark); }
+  #enroll .wrap { max-width: 860px; }
   /* SECTION 7: ENROLL */
   .notice { border-left: 4px solid var(--gold-500); padding: 12px 14px; background: rgba(255, 198, 26, .16); color: var(--page-ink); font-size: 14px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 16px 0; }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
@@ -484,84 +536,12 @@
   #enroll form button.btn { border: 0; font-size: 16px; cursor: pointer; }
   #result { margin-top: 14px; font-weight: 700; }
   @media (max-width: 760px) { .fields { grid-template-columns: 1fr; } }
-  /* SECTIONS 8-11: THE FOUR PAGES (Features, Benefits, Pricing, Success stories) share these */
-  .subhero { background: var(--hero-bg); padding: 64px 0; }
-  .subhero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
-  .subhero-grid:has(> div:only-child) { grid-template-columns: 1fr; }
-  .subhero h1 { font-size: clamp(36px, 5vw, 68px); margin: 12px 0 14px; }
-  .subhero .lead { margin-bottom: 20px; }
-  .subhero img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: var(--card-shadow); }
-  .subhero .btn { margin: 8px 6px 0 0; }
-  .page-end { text-align: center; background: var(--page-alt); }
-  .page-end .btn { margin: 14px 6px 0; }
-  .card h4 { font-size: 18px; margin-bottom: 8px; color: var(--ink-on-dark); }
-  .card strong { display: block; margin-top: 12px; color: var(--gold-300); }
-  .card .eyebrow { color: var(--electric-300); margin-bottom: 8px; }
-  .subhero-grid.flip img { order: -1; }
-  @media (max-width: 760px) { .subhero-grid { grid-template-columns: 1fr; } .subhero-grid.flip img { order: 0; } }
-  /* Full-resolution picture across the whole panel, fading smoothly to the dark panel colour so the text on the right half stays readable. */
-  .half-photo { position: relative; padding: 0; overflow: hidden; }
-  .half-photo::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100%; background: var(--half-photo) left center / auto 100% no-repeat; -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 34%, rgba(0,0,0,.5) 45%, rgba(0,0,0,.16) 55%, rgba(0,0,0,.05) 64%, transparent 70%); mask-image: linear-gradient(90deg, #000 0%, #000 34%, rgba(0,0,0,.5) 45%, rgba(0,0,0,.16) 55%, rgba(0,0,0,.05) 64%, transparent 70%); }
-  .half-photo .subhero-grid, .half-photo .subhero-grid:has(> div:only-child) { position: relative; grid-template-columns: 1fr 1fr; padding-block: 72px; min-height: 420px; align-items: center; }
-  .half-photo .subhero-grid > div { grid-column: 2; }
-  @media (max-width: 760px) {
-    .half-photo::before { position: relative; display: block; width: 100%; height: 260px; background-size: cover; background-position: center; -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent); mask-image: linear-gradient(180deg, #000 80%, transparent); }
-    .half-photo .subhero-grid, .half-photo .subhero-grid:has(> div:only-child) { grid-template-columns: 1fr; padding-block: 24px 48px; min-height: 0; }
-    .half-photo .subhero-grid > div { grid-column: 1; }
-  }
-  #benefits { --half-photo: url("../images/benefits-hero.webp"); }
-  @media (width > 760px) {
-    #benefits.half-photo::before {
-      --benefits-photo-fade: linear-gradient(to right, var(--night) 44%, color-mix(in srgb, var(--night) 35%, transparent) 73%, transparent);
-      width: 68%;
-      background-size: cover;
-      -webkit-mask-image: var(--benefits-photo-fade);
-      mask-image: var(--benefits-photo-fade);
-    }
-  }
-  .half-photo .subhero-grid > div { text-shadow: 0 2px 14px rgba(3, 8, 36, .85); }
-  /* gold metal icon square at the top of a card */
-  .card-ic { box-sizing: content-box; display: block; width: 1em; height: 1em; font-size: 36px; padding: 15px; margin: 0 0 14px; border-radius: 20px; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
-  /* electric blue metal variant of the card icon square (the blue from the SI in the logo) */
-  .card-ic.electric { color: #fff; background: var(--electric-metal); box-shadow: var(--bevel-electric); }
-  /* feature cards: icon square with the title beside it, everything else full width below */
-  .card:has(> .card-ic.electric) { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; align-content: start; }
-  .card:has(> .card-ic.electric) > .card-ic { margin: 0 0 14px; grid-column: 1; grid-row: 1; }
-  .card:has(> .card-ic.electric) > h3 { grid-column: 2; grid-row: 1; margin: 0 0 14px; }
-  .card:has(> .card-ic.electric) > h4, .card:has(> .card-ic.electric) > p, .card:has(> .card-ic.electric) > strong { grid-column: 1 / -1; }
-  /* estimated value: small label, then the amount on its own line, big and gold */
-  .card strong .value { display: block; margin-top: 2px; font-family: var(--font-display); font-size: clamp(24px, 2.3vw, 30px); line-height: 1.1; color: var(--heading); }
-  /* the cards continue straight out of the Features header: same background where the header fades out, and less gap between them */
-  #features + section.alt { background: var(--page-bg); padding-top: 0; }
-  /* and the closing call to action continues the same background, so header, cards and button read as one thought */
-  #features + section.alt + section.page-end { background: var(--page-bg); padding-top: 8px; }
-  h2 .white-line { color: var(--page-ink); }
-  h2 .gold-line { color: var(--heading); }
-  /* the Features picture is taller: it fills the full height of the text beside it (at least 420px) and crops to keep the kick in view */
-  #features .subhero-grid { align-items: stretch; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-  #features .subhero-grid img { height: 100%; min-height: 420px; object-fit: cover; object-position: 38% center; }
-  @media (max-width: 760px) { #features .subhero-grid { grid-template-columns: minmax(0, 1fr); } #features .subhero-grid img { height: auto; min-height: 0; aspect-ratio: 4 / 5; } }
-  /* SECTION 10: PRICING */
-  /* the offer box is always a light panel (white with dark text), in light and dark mode */
-  .offer { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding: 32px; border: 2px solid var(--electric-500); border-radius: 24px; background: var(--surface); color: var(--ink); box-shadow: var(--card-shadow); }
-  .offer h2, .offer h3 { color: var(--ink); background: none; -webkit-text-fill-color: currentColor; }
-  .offer .eyebrow { color: var(--electric-700); }
-  .offer p { color: var(--ink-muted); }
-  .price { font-family: var(--font-display); font-weight: 700; font-size: clamp(64px, 9vw, 120px); line-height: 1.05; margin: 12px 0; color: var(--electric-700);
-    background: linear-gradient(180deg, var(--electric-500) 0%, var(--electric-700) 55%, var(--navy-900) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 0 rgba(6, 13, 58, .22)); }
-  .price small { font-size: 24px; -webkit-text-fill-color: var(--ink-muted); color: var(--ink-muted); }
-  .offer > div:first-child .btn { display: block; width: 100%; text-align: center; margin-top: 18px; }
-  table { width: 100%; border-collapse: collapse; background: var(--card-bg); color: var(--page-ink); margin: 14px 0; }
-  td, th { text-align: left; padding: 12px; border-bottom: 1px solid var(--line-soft); }
-  th { background: color-mix(in srgb, var(--page-ink) 7%, transparent); }
-  .offer table { background: transparent; color: var(--ink); }
-  .offer td, .offer th { border-bottom-color: var(--border); }
-  .offer th { background: var(--surface-soft); }
-  .offer .small { color: var(--ink-muted); }
-  h2.spaced { margin-top: 44px; }
-  @media (max-width: 760px) { .offer { grid-template-columns: 1fr; padding: 22px; gap: 22px; } td, th { padding: 8px; font-size: 13px; } }
-  #specialized::before { background-image: url("../images/bg-class.webp"); }
-  .subhero h1 .gold-line { color: var(--heading); }
+  /* CLOSING SIGN-OFF: always a dark band, slogan, logo, tagline */
+  .signoff { background: radial-gradient(ellipse 60% 80% at 50% 50%, color-mix(in srgb, var(--electric-700) 45%, transparent), transparent 75%), var(--night); color: var(--ink-on-dark); padding: clamp(64px, 9vw, 110px) 0; }
+  .signoff-line { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.6vw, 54px); line-height: 1.12; text-wrap: balance;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .signoff-logo { display: block; width: min(340px, 70%); height: auto; margin: clamp(26px, 4vw, 40px) auto 14px; }
+  .signoff-tag { font-size: clamp(14px, 1.6vw, 18px); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-on-dark-muted); }
   /* FOOTER */
   footer { background: var(--navy-900); color: var(--ink-on-dark-muted); padding: 35px 0 110px; font-size: 15px; text-align: center; }
   footer .small { font-size: 13px; }
@@ -569,10 +549,12 @@
   .to-top { position: fixed; right: 24px; bottom: 24px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
     font-size: 26px; font-weight: 700; line-height: 1; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold), 0 0 24px rgba(255,198,26,.45);
     opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .25s, transform .25s, filter .15s; }
+  /* a big, bold arrow drawn as a shape (the old text arrow was thin) */
+  .to-top-arrow { width: 38px; height: 38px; }
   .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
   .to-top:hover { filter: brightness(1.08); transform: translateY(-3px); }
   .to-top:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 4px; }
-  @media (max-width: 600px) { .to-top { right: 16px; bottom: 16px; width: 50px; height: 50px; } }
+  @media (max-width: 600px) { .to-top { right: 16px; bottom: 16px; width: 50px; height: 50px; } .to-top-arrow { width: 32px; height: 32px; } }
   @media (prefers-reduced-motion: reduce) { .to-top { transition: opacity .2s; } }
   /* STICKY CALL-TO-ACTION BAR */
   .sticky { position: fixed; bottom: 0; left: 0; right: 0; z-index: 25; display: flex; justify-content: center; align-items: center; gap: 25px; padding: 10px 12px; background: var(--nav-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 1px solid var(--line-soft); }
@@ -631,6 +613,7 @@
 </style>
 </head>
 <body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="attendance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="17.5" rx="3"/><path d="M9 4V3.2A1.2 1.2 0 0110.2 2h3.6A1.2 1.2 0 0115 3.2V4"/><path d="M8.6 13.2l2.6 2.6 4.6-5"/><path d="M8.5 18.6h7" stroke-dasharray="2.4 2.8"/></symbol><symbol id="billing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/><path d="M14.5 15h3" stroke-dasharray="0.01 3.4"/></symbol><symbol id="class-time" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.6 2.2"/><path d="M5.4 5.2l-.9.9" stroke-dasharray="0.01 3.4"/></symbol><symbol id="megaphone" viewBox="42.09 37.30 73.17 73.17" fill="currentColor" stroke="none"><g transform="translate(-636 -46)"><g transform="translate(-891 -796)"></g><g transform="translate(0.419 67.396)"><path d="M1109.8,297.719a1.949,1.949,0,0,0-2.756,2.756l3.931,3.931a1.949,1.949,0,1,0,2.756-2.756Z" transform="translate(-370.195 -239.361)" fill="currentColor"/><path d="M1108.423,124.978a1.943,1.943,0,0,0,1.378-.571l3.932-3.931a1.949,1.949,0,0,0-2.756-2.756l-3.931,3.931a1.949,1.949,0,0,0,1.378,3.327Z" transform="translate(-370.195 -82.747)" fill="currentColor"/><path d="M1127.716,222.277h-5.56a1.949,1.949,0,1,0,0,3.9h5.56a1.949,1.949,0,0,0,0-3.9Z" transform="translate(-382.143 -174.217)" fill="currentColor"/><path d="M732.872,22.294a1.949,1.949,0,0,0-1.97.038L708.583,36h-9.908A7.616,7.616,0,0,0,693,38.081a7.862,7.862,0,0,0-1.446,1.847h-4.9a5.656,5.656,0,0,0-5.65,5.65V54.44a5.656,5.656,0,0,0,5.65,5.65h4.894a8.5,8.5,0,0,0,3.41,3.336l-6.79,11.761a1.949,1.949,0,0,0,.734,2.674l8.6,4.824a1.948,1.948,0,0,0,2.641-.725l9.7-16.794L730.924,77.7a1.949,1.949,0,0,0,2.945-1.675V23.994a1.949,1.949,0,0,0-1-1.7Zm-46.222,33.9A1.754,1.754,0,0,1,684.9,54.44V45.578a1.754,1.754,0,0,1,1.752-1.752H690.5c0,.029,0,.058,0,.087V56.105c0,.029,0,.058,0,.087Zm7.748-12.28a4.117,4.117,0,0,1,1.273-2.993,3.755,3.755,0,0,1,2.83-1.024c.039,0,8.682,0,8.682,0V60.533h-8.5a4.53,4.53,0,0,1-4.285-4.428Zm3.326,34.431-5.2-2.917,6.234-10.8a1.957,1.957,0,0,0,.1-.2h6.9ZM729.971,72.6l-18.89-11.226V39.041l18.89-11.568Z" fill="currentColor"/></g></g></symbol><symbol id="report" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 21.5h17"/><rect x="5.5" y="12" width="3.4" height="9" rx=".9"/><rect x="10.3" y="6.5" width="3.4" height="14.5" rx=".9"/><rect x="15.1" y="10" width="3.4" height="11" rx=".9"/></symbol><symbol id="student" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.6"/><path d="M5.5 21.5v-3a6.5 6.5 0 0113 0v3"/><path d="M9 17.8h6" stroke-dasharray="2.4 2.8"/></symbol><symbol id="students" viewBox="0 0 16.2808958 11.5201439" fill="currentColor" stroke="none"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g transform="translate(-13.7586, -273.9129)" fill="currentColor"> <g transform="translate(13.7586, 269.3924)"> <g transform="translate(0, 4.5206)"> <path d="M10.557261,6.38202858 C13.617883,6.38202858 16.2808958,7.72913721 16.2808958,9.40699204 L16.2808958,11.5201439 L12.2604579,11.52 L12.2604579,10.704 L15.4668388,10.7045701 L15.4668388,9.40699204 C15.4668388,8.40804071 13.5358456,7.35967516 11.1235669,7.2146105 C10.7684205,6.90963136 10.3390725,6.63757507 9.84981882,6.40677126 C10.0819603,6.39023351 10.3183998,6.38202858 10.557261,6.38202858 Z M5.72363476,6.38186547 C8.82682004,6.38186547 11.4480836,7.76670989 11.4480836,9.40682892 L11.4480836,11.5199808 L0,11.5199808 L0,9.40682892 C0,7.76670989 2.62126354,6.38186547 5.72363476,6.38186547 Z M5.72363476,7.19743933 C2.95909719,7.19743933 0.814056999,8.38491487 0.814056999,9.40682892 L0.814056999,10.7044069 L10.6340266,10.7044069 L10.6340266,9.40682892 C10.6340266,8.38491487 8.48898638,7.19743933 5.72363476,7.19743933 Z M10.582741,-8.8817842e-16 C12.1564291,-8.8817842e-16 13.4319405,1.27788812 13.4319405,2.85450852 C13.4319405,4.43112891 12.1564291,5.70901703 10.582741,5.70901703 C9.85210009,5.70901703 9.18573452,5.4335539 8.68145789,4.98062352 L8.75618146,4.8733829 C8.88733948,4.67467591 8.99973467,4.46250457 9.0908152,4.23942544 C9.46045371,4.6415331 9.99219711,4.89344317 10.582741,4.89344317 C11.7068378,4.89344317 12.6178835,3.9806999 12.6178835,2.85450852 C12.6178835,1.72831713 11.7068378,0.815573862 10.582741,0.815573862 C9.99219711,0.815573862 9.46045371,1.06748394 9.08871469,1.46991157 C8.98614722,1.21324655 8.85337162,0.971359548 8.69633305,0.747746457 L8.68145789,0.728393513 C9.18573452,0.275463129 9.85210009,-8.8817842e-16 10.582741,-8.8817842e-16 Z M5.69839899,-8.8817842e-16 C7.269529,-8.8817842e-16 8.54759849,1.28045096 8.54759849,2.85450852 C8.54759849,4.42856607 7.269529,5.70901703 5.69839899,5.70901703 C4.12726898,5.70901703 2.8491995,4.42856607 2.8491995,2.85450852 C2.8491995,1.28045096 4.12726898,-8.8817842e-16 5.69839899,-8.8817842e-16 Z M5.69839899,0.815573862 C4.57662845,0.815573862 3.66325649,1.72983216 3.66325649,2.85450852 C3.66325649,3.97918487 4.57662845,4.89344317 5.69839899,4.89344317 C6.82016953,4.89344317 7.73354149,3.97918487 7.73354149,2.85450852 C7.73354149,1.72983216 6.82016953,0.815573862 5.69839899,0.815573862 Z"></path> </g> </g> </g> </g></symbol></svg>
 
 <!-- HEADER (shared on all pages) -->
 <header>
@@ -640,10 +623,9 @@
     <nav class="links">
       <a class="plain" href="#welcome">환영</a>
       <a class="plain" href="#sales">홈</a>
-      <a class="plain" href="#features">기능</a>
-      <a class="plain" href="#benefits">혜택</a>
-      <a class="plain" href="#pricing">가격</a>
-      <a class="plain" href="#stories">성공 사례</a>
+      <a class="plain" href="#discover">기능</a>
+      <a class="plain" href="#success">성공 사례</a>
+      <a class="plain" href="#offer">가격</a>
       <details class="lang-menu">
         <summary class="lang-current" aria-label="언어 선택"><img src="../images/flags/kr.svg" alt="" width="22" height="15"><span>한국어</span></summary>
         <div class="lang-list" role="menu">
@@ -653,7 +635,6 @@
         </div>
       </details>
       <select class="look-picker" id="look-picker" aria-label="디자인 선택" hidden></select>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="밝은 모드와 어두운 모드 전환"></button>
       <a class="btn small" href="#enroll">지금 등록</a>
     </nav>
   </div>
@@ -691,35 +672,51 @@
   </div>
   <div class="section-break scroll-cue-wrap"><span class="sb-halo" aria-hidden="true"></span><a class="sb-star scroll-cue" href="#sales" aria-label="아래로 스크롤"></a></div>
   <div class="benefit-ribbon">
-    <a href="#growth"><svg class="ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#billing"/></svg><span>수입 늘리기</span></a>
-    <a href="#enroll"><svg class="ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#student"/></svg><span>수련생 더 모집하기</span></a>
-    <a href="#features"><svg class="ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#attendance"/></svg><span>일상 업무 자동화</span></a>
+    <a href="#offer"><svg class="ic" aria-hidden="true"><use href="#billing"/></svg><span>수입 늘리기</span></a>
+    <a href="#enroll"><svg class="ic" aria-hidden="true"><use href="#student"/></svg><span>수련생 더 모집하기</span></a>
+    <a href="#discover"><svg class="ic" aria-hidden="true"><use href="#attendance"/></svg><span>일상 업무 자동화</span></a>
   </div>
   <div class="section-break line-only" aria-hidden="true"><span class="sb-star"></span></div>
 </section>
 
-<!-- SECTION 2: HOME HERO -->
+<!-- SECTION 2: HOME HERO (StarSI Makes Your Dream Reality, then the two role cards) -->
 <section class="sales" id="sales">
   <div class="wrap sales-grid">
     <div>
       <div class="eyebrow">Meet Your Super Intelligent Assistant</div>
       <h1>StarSI Makes<br><span class="accent">Your Dream Reality</span></h1>
-      <p class="lead">Meet the super intelligence designed to fill your classes, protect your income and take the business of running your school to an extraordinary new level.</p>
-      <a class="btn" href="#enroll">StarSI에게 맡기기</a>
-      <p class="small muted-text">Powerful Business Intelligence. One Exceptional Monthly Price.</p>
+      <p class="sales-big">도장 문을 들어서는 더 많은 수련생. 사업으로 들어오는 더 많은 수입. 좋아하는 일을 할 더 많은 시간.</p>
+      <p class="lead">무술 도장 운영을 놀라운 새로운 수준으로 끌어올리도록 설계된 슈퍼 인텔리전스를 만나보세요.</p>
     </div>
     <div class="hero-visual">
-      <img class="hero-photo" src="../images/StarSI.AI%20Dojo%20Management%20Showcase.png" alt="Martial arts instructor with StarSI.AI laptop and students training" width="1200" height="800">
-      <div class="card panel">
-        <div class="eyebrow">내 도장, 더 스마트한 앞길.</div>
-        <h3>도장 성장 엔진</h3>
-        <div class="dashrow"><span>수강료 관리</span><strong>간편해짐</strong></div>
-        <div class="dashrow"><span>예비 회원 관리</span><strong>자동화</strong></div>
-        <div class="dashrow"><span>수련생 소통</span><strong>연결됨</strong></div>
-        <div class="dashrow"><span>운영 성과</span><strong>더 명확해짐</strong></div>
-        <div class="bar"></div>
-        <p class="small">기능을 보여 주는 예시 화면이며 실제 제품 화면이 아닙니다.</p>
-      </div>
+      <img class="hero-photo" src="../images/hero-owner-dashboard.webp" alt="등록과 수입 성장을 보여주는 StarSI.AI 대시보드 앞에서 환호하는 관장과 그 뒤의 신난 수련생들" width="1600" height="902">
+    </div>
+  </div>
+  <div class="wrap sales-roles" id="discover">
+    <h2 class="center discover-title">하나의 강력한 플랫폼. 팀 전체의 역량.</h2>
+    <div class="grid g2 roles">
+      <article class="card role">
+        <img class="card-img" src="../images/office-manager-checklist.webp" alt="사무 업무 체크리스트 옆에서 StarSI.AI 노트북을 들고 미소 짓는 사범과 그 뒤에서 지르기를 연습하는 수련생들" width="1600" height="902" loading="lazy">
+        <span class="role-value">월 $5,000 가치</span>
+        <h3>지능형 사무 관리자</h3>
+        <ul class="ticks">
+          <li>일상 운영을 간소화하세요.</li>
+          <li>시간이 많이 드는 사무 업무를 자동화하세요.</li>
+          <li>어렵게 번 수강료를 지키세요.</li>
+          <li>도장을 원활하게 운영하세요.</li>
+        </ul>
+      </article>
+      <article class="card role">
+        <img class="card-img" src="../images/marketing-advisor.webp" alt="StarSI.AI 태블릿을 보며 미소 짓는 관장과 비즈니스 어드바이저, 옆에는 등록과 수입 성장 차트와 마케팅 체크리스트" width="1600" height="901" loading="lazy">
+        <span class="role-value">월 $5,000 가치</span>
+        <h3>전문 마케팅 어시스턴트 겸 비즈니스 어드바이저</h3>
+        <ul class="ticks">
+          <li>더 많은 예비 수련생을 유치하세요.</li>
+          <li>더 많은 문의를 등록으로 전환하세요.</li>
+          <li>수입을 늘릴 새로운 기회를 발견하세요.</li>
+          <li>더 현명하고 수익성 높은 비즈니스 결정을 내리세요.</li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
@@ -733,11 +730,26 @@
 </div>
 
 <div class="section-break line-only" aria-hidden="true"><span class="sb-star"></span></div>
-<!-- SECTION: STARSI DEMO -->
-<section class="alt" id="demo" aria-label="StarSI 동영상 FAQ">
+<!-- SECTION 1 (continued): AROUND THE CLOCK, DEMO, FIVE QUESTIONS (the intro and role cards are in 20-sales) -->
+<section class="clock photo-bg" id="around-the-clock">
+  <div class="wrap clock-grid">
+    <div class="clock-dial" aria-hidden="true"><span class="clock-ring"></span><svg class="clock-star" viewBox="0 0 100 100"><defs><linearGradient id="clock-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".28" stop-color="#ffd23f"/><stop offset=".49" stop-color="#f0a000"/><stop offset=".52" stop-color="#ffc61a"/><stop offset="1" stop-color="#ffe27a"/></linearGradient></defs><polygon points="50.0,6.0 61.2,36.6 93.7,37.8 68.1,57.9 77.0,89.2 50.0,71.0 23.0,89.2 31.9,57.9 6.3,37.8 38.8,36.6" fill="url(#clock-gold)" stroke="url(#clock-gold)" stroke-width="5" stroke-linejoin="round"/></svg></div>
+    <div>
+      <h2>이 모든 힘이 24시간 당신을 위해 일합니다.</h2>
+      <p class="lead">퇴근하지 않고, 쉬지 않고 일하며, 도장을 성장시킬 기회를 찾아주는 지능형 비즈니스 지원을 상상해 보세요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="demo" aria-labelledby="demo-title">
   <div class="wrap demo-split">
+    <div class="demo-copy">
+      <h2 id="demo-title">StarSI가 일하는 모습을 확인하세요</h2>
+      <p class="lead">당신의 도장, 수입, 미래를 바꿀 수 있는 놀라운 역량을 발견하세요.</p>
+      <a class="btn demo-play" href="#demo">StarSI 데모 보기</a>
+    </div>
     <div class="demo-left">
-      <video class="demo-video" controls playsinline preload="none" poster="../images/starsi-video-faq-poster.webp?v=2" aria-label="StarSI 동영상 FAQ">
+      <video class="demo-video" id="demo-video" controls playsinline preload="none" poster="../images/starsi-video-faq-poster.webp?v=2" aria-label="StarSI 동영상 FAQ">
         <source src="../video/starsi-video-faq.mp4?v=2" type="video/mp4">
         <track kind="captions" src="../video/starsi-video-faq-en.vtt?v=2" srclang="en" label="English">
         <track kind="subtitles" src="../video/starsi-video-faq-es.vtt?v=2" srclang="es" label="Español">
@@ -747,157 +759,141 @@
     </div>
   </div>
 </section>
-<!-- SECTION: WHAT COULD SUCCESS LOOK LIKE (three school sizes x three languages, each with a video box and a picture) -->
-<section id="success" aria-labelledby="success-title" lang="en" data-lang="en">
+
+<section class="discover-qa" id="what-starsi-can-do">
   <div class="wrap">
-    <div class="success-head">
-      <h2 id="success-title" data-i18n="title">성공은 어떤 모습일까요?</h2>
+    <h2 class="center">StarSI가 당신을 위해 할 수 있는 일을 알아보세요</h2>
+    <div class="grid qa">
+      <article class="card qa-card">
+        <svg class="ic card-ic electric" aria-hidden="true"><use href="#students"/></svg>
+        <h3>StarSI로 더 많은 수련생을 등록할 수 있나요?</h3>
+        <p>지능형 리드 관리, 자동 후속 연락, 편리한 온라인 등록으로 더 많은 문의를 기회로 바꾸세요.</p>
+      </article>
+      <article class="card qa-card">
+        <svg class="ic card-ic electric" aria-hidden="true"><use href="#billing"/></svg>
+        <h3>StarSI로 수입을 늘릴 수 있나요?</h3>
+        <p>벌어들인 수강료를 지키고, 수익 기회를 찾고, 도장의 재무 성과에 대한 귀중한 인사이트를 얻으세요.</p>
+      </article>
+      <article class="card qa-card">
+        <svg class="ic card-ic electric" aria-hidden="true"><use href="#class-time"/></svg>
+        <h3>StarSI로 사무 업무를 줄일 수 있나요?</h3>
+        <p>반복 업무를 자동화하고, 행정 업무를 간소화하고, 하루의 소중한 시간을 되찾으세요.</p>
+      </article>
+      <article class="card qa-card">
+        <svg class="ic card-ic electric" aria-hidden="true"><use href="#megaphone"/></svg>
+        <h3>StarSI로 도장을 홍보할 수 있나요?</h3>
+        <p>강력한 마케팅 도구, AI 기반 웹사이트, 지능형 커뮤니케이션으로 다음 세대 수련생을 유치하세요.</p>
+      </article>
+      <article class="card qa-card">
+        <svg class="ic card-ic electric" aria-hidden="true"><use href="#report"/></svg>
+        <h3>StarSI로 더 나은 비즈니스 결정을 내릴 수 있나요?</h3>
+        <p>비즈니스 수치를 의미 있는 인사이트로 바꿔 기회를 찾고, 어려움을 극복하고, 더 큰 성공을 추구하세요.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- SECTION 2: BUILD BELIEF THROUGH REAL SCHOOL OWNERS (three school sizes, each with a story video box; the language buttons switch the whole site to English, Spanish or Korean, and the videos follow) -->
+<section id="success" aria-labelledby="success-title">
+  <div class="wrap">
+    <div class="success-head center">
+      <div class="eyebrow">다양한 도장. 더 큰 가능성.</div>
+      <h2 id="success-title">큰 꿈에는 탁월한 비즈니스 솔루션이 필요합니다</h2>
+      <p class="lead">첫 도장을 세우든, 자리 잡은 프로그램을 확장하든, 번창하는 무술 사업을 운영하든, 다음 단계의 성공은 올바른 지원에서 시작됩니다.</p>
+      <p class="lead">무술 도장 관장들에게서 그들의 꿈, 도전, 그리고 StarSI와 함께한 경험을 직접 들어보세요.</p>
     </div>
 
-    <div class="bento-wrap">
-    <div class="bento">
-      <div class="success-tile t-land t-a" data-size="small" data-kind="land">
-        <div class="success-video" data-size="small" data-kind="land" data-poster="../images/success-small-land.webp" role="group" data-i18n-alt="alt-small"></div>
-        <div class="success-cap"><h3 class="success-label" data-i18n="small">소규모 도장</h3></div>
-      </div>
-      <div class="success-tile t-phone" data-size="small" data-kind="phone">
-        <div class="success-video" data-size="small" data-kind="phone" data-poster="../images/success-small-phone.webp" role="group" data-i18n-alt="alt-small"></div>
-        <div class="success-cap"><span class="success-chip" data-i18n="short">숏폼 영상</span><h3 class="success-label" data-i18n="small">소규모 도장</h3></div>
-      </div>
-      <div class="success-tile t-phone" data-size="mid" data-kind="phone">
-        <div class="success-video" data-size="mid" data-kind="phone" data-poster="../images/success-mid-phone.webp" role="group" data-i18n-alt="alt-mid"></div>
-        <div class="success-cap"><span class="success-chip" data-i18n="short">숏폼 영상</span><h3 class="success-label" data-i18n="mid">중간 규모 도장</h3></div>
-      </div>
-      <div class="success-tile t-phone" data-size="big" data-kind="phone">
-        <div class="success-video" data-size="big" data-kind="phone" data-poster="../images/success-big-phone.webp" role="group" data-i18n-alt="alt-big"></div>
-        <div class="success-cap"><span class="success-chip" data-i18n="short">숏폼 영상</span><h3 class="success-label" data-i18n="big">대규모 도장</h3></div>
-      </div>
-      <div class="success-tile t-land t-b" data-size="mid" data-kind="land">
-        <div class="success-video" data-size="mid" data-kind="land" data-poster="../images/success-mid-land.webp" role="group" data-i18n-alt="alt-mid"></div>
-        <div class="success-cap"><h3 class="success-label" data-i18n="mid">중간 규모 도장</h3></div>
-      </div>
-      <div class="success-tile t-land t-c" data-size="big" data-kind="land">
-        <div class="success-video" data-size="big" data-kind="land" data-poster="../images/success-big-land.webp" role="group" data-i18n-alt="alt-big"></div>
-        <div class="success-cap"><h3 class="success-label" data-i18n="big">대규모 도장</h3></div>
-      </div>
+    <div class="grid g3 sizes">
+      <article class="card size-card">
+        <div class="success-video" data-size="small"><img class="success-poster" src="../images/success-small-land.webp" alt="자신의 도장에 있는 소규모 무술 도장 관장" width="1200" height="686" loading="lazy"><span class="success-play" aria-hidden="true"></span></div>
+        <h3>작은 도장. 큰 꿈.</h3>
+        <p>사무 직원을 모두 고용하는 비용 없이 탄력을 얻고, 더 많은 수련생을 유치하고, 더 탄탄한 재정 기반을 마련하세요.</p>
+        <button class="btn story-btn" type="button" data-size="small">이야기 보기</button>
+      </article>
+      <article class="card size-card">
+        <div class="success-video" data-size="mid"><img class="success-poster" src="../images/success-mid-land.webp" alt="수련장에 서 있는 성장하는 무술 도장 관장" width="1200" height="686" loading="lazy"><span class="success-play" aria-hidden="true"></span></div>
+        <h3>성장하는 도장. 더 큰 기회.</h3>
+        <p>등록을 가속화하고, 확장되는 운영을 간소화하고, 수익성 있는 성장 기회를 더 많이 만드세요.</p>
+        <button class="btn story-btn" type="button" data-size="mid">이야기 보기</button>
+      </article>
+      <article class="card size-card">
+        <div class="success-video" data-size="big"><img class="success-poster" src="../images/success-big-land.webp" alt="뒤로 많은 수련생이 있는 번창하는 무술 아카데미 관장" width="1200" height="686" loading="lazy"><span class="success-play" aria-hidden="true"></span></div>
+        <h3>번창하는 도장. 끝없는 꿈.</h3>
+        <p>복잡한 운영을 효율화하고, 비즈니스 잠재력을 극대화하고, 더 큰 성취를 추구할 자유를 얻으세요.</p>
+        <button class="btn story-btn" type="button" data-size="big">이야기 보기</button>
+      </article>
     </div>
-    </div>
-  </div>
-</section>
-<!-- SECTION 3: GROW YOUR PROFITS -->
-<section class="alt photo-bg" id="growth">
-  <div class="wrap">
-    <div class="eyebrow">내 사업에 맞춰 만들었습니다</div>
-    <h2 class="big-title">업무량이 아닌 수익을 키우세요</h2>
-    <div class="story">
-      <img class="story-photo" src="../images/story-highfive.webp" alt="뿌듯해하는 부모님 곁에서 사범님과 하이파이브하는 신입 수련생" width="1280" height="418" loading="lazy">
-      <div>
-        <h3>놓치는 문의는 그만, 수업을 채우세요</h3>
-        <p>관심 있는 모든 가족에게 첫 문의부터 등록까지 분명한 길을 열어 주세요.</p>
-        <a class="btn" href="#enroll">내 도장 키우기 시작</a>
-      </div>
-    </div>
-    <div class="grid g3">
-      <article class="card"><h3>수강료가 끊이지 않게</h3><p>정기 수강료를 관리하고, 미납을 놓치지 않으며, 잔액을 쫓는 시간을 줄이세요.</p></article>
-      <article class="card"><h3>관심을 수입으로</h3><p>문의를 받고, 예비 회원을 정리하고, 지도하는 동안에도 후속 관리가 이어지게 하세요.</p></article>
-      <article class="card"><h3>수련생이 계속 찾아오게</h3><p>출석 분석과 적시의 소통으로 수련생과 계속 이어지세요.</p></article>
-      <article class="card"><h3>업무는 자동으로, 성장은 빠르게</h3><p>정기 알림, 등록, 일상적인 행정 업무를 간소화하세요.</p></article>
-      <article class="card"><h3>숫자를 알면 사업이 자랍니다</h3><p>도장 정보를 한곳에 모아 더 정확한 결정을 내리세요.</p></article>
-      <article class="card"><h3>가입을 쉽게</h3><p>온라인 계약서로 문의에서 등록까지 더 매끄러운 과정을 제공하세요.</p></article>
-    </div>
-  </div>
-</section>
 
-<!-- SECTION 4: INCOME CALCULATOR -->
-<section id="potential">
-  <div class="wrap">
-    <div class="eyebrow">잠재력 확인하기</div>
-    <h2>수련생이 25명 더 늘면 어떨까요?</h2>
-    <div class="calc">
-      <div>
-        <label for="students">추가 활동 수련생 <output id="n">10</output></label>
-        <input id="students" max="100" min="0" type="range" value="10">
-        <label for="tuition">월 평균 수강료 ($)</label>
-        <input id="tuition" max="10000" min="0" type="number" value="150">
-        <a class="btn calc-btn" href="#enroll">다음 단계로 가기</a>
-      </div>
-      <div class="card panel">
-        <div class="calc-label">추가 월 총 수강료</div>
-        <div class="stat" id="month">$1,500</div>
-        <div class="calc-label">연간 환산 총 수강료</div>
-        <div class="stat" id="year">$18,000</div>
-        <p class="small">예시 계산이며 예측이나 보장이 아닙니다. 수련생이 12개월 동안 계속 활동하며 납부한다고 가정합니다. 비용, 수수료, 해지는 포함하지 않습니다.</p>
-      </div>
+    <div class="lang-panel center">
+      <h2 class="lang-title">성공은 모든 언어로 말합니다</h2>
+      <p class="lead">다른 배경. 다른 규모의 도장. 하나의 공통된 꿈: 더 큰 성공.</p>
+      <nav class="lang-switch" aria-describedby="lang-hint">
+        <a href="../#success" hreflang="en" lang="en">English</a>
+        <a href="../es/#success" hreflang="es" lang="es">Español</a>
+        <a href="../ko/#success" aria-current="true" hreflang="ko" lang="ko">한국어</a>
+      </nav>
+      <p class="small lang-hint" id="lang-hint">원하는 언어를 선택해 동료 무술 도장 관장들의 이야기를 들어보세요.</p>
     </div>
+
+    <p class="success-close">당신의 도장. 당신의 꿈. 당신의 다음 단계.</p>
   </div>
 </section>
-
-<!-- SECTION 5: PASSION, NOT PAPERWORK -->
-<section class="alt" id="passion">
+<!-- SECTION 3: SPECIAL OFFER & ONLINE ENROLLMENT (the agreement form follows in 70-enroll) -->
+<section class="offer-sec" id="offer">
   <div class="wrap">
-    <div class="story">
-      <img class="story-photo" src="../images/story-instructors.webp" alt="태블릿을 보며 성과를 기뻐하는 두 명의 사범" width="1280" height="421" loading="lazy">
-      <div>
-        <h2>여러분의 열정은 지도입니다. 서류 작업이 아닙니다.</h2>
-        <p>등록, 수강료, 수련생 관리, 운영 자동화를 한곳에 모으세요. 기술이 업무를 늘리는 대신 여러분의 목표를 뒷받침하게 하세요.</p>
-        <a class="btn" href="#enroll">StarSI 시작하기</a>
+    <div class="offer-head center">
+      <div class="eyebrow">놀라운 성능. 특별한 가격.</div>
+      <h2>인텔리전스를 고용하고, 수익은 지키세요.</h2>
+    </div>
+
+    <div class="offer-split">
+      <div class="card offer-then">
+        <p class="offer-q">사무 관리자, 전문 마케터, 비즈니스 어드바이저의 역량을 한데 모으려면 비용이 얼마나 들까요?</p>
+        <p class="offer-thousands">매달 수천 달러입니다.</p>
+      </div>
+      <div class="card offer-now">
+        <p class="offer-imagine">이제 같은 비즈니스 기능을 지원하도록 설계된 지능형 도구를 훨씬 적은 비용으로 도장에 활용한다고 상상해 보세요.</p>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- SECTION 6: FAQ -->
-<section class="photo-bg" id="faq">
-  <div class="wrap">
-    <h2>확신을 갖고 결정하세요</h2>
-    <details><summary>StarSI 비용은 얼마인가요?</summary><p>계약 전에 공식 구독 가격, 결제 처리 수수료, 설정 비용을 확인하세요. 예정된 특별 혜택은 월 $195이며, 최종 요금과 조건은 확정이 필요합니다.</p></details>
-    <details><summary>지금 쓰는 소프트웨어에서 옮길 수 있나요?</summary><p>전환하기 전에 지원되는 데이터 가져오기, 이전 지원, 청구 전환 방식을 StarSI에 확인하세요.</p></details>
-    <details><summary>어떤 지원을 받을 수 있나요?</summary><p>선택하신 요금제에 포함된 공식 도입 및 지원 조건을 확인하세요.</p></details>
-    <details><summary>온라인으로 등록할 수 있나요?</summary><p>아래에서 시작하세요. 실제 등록에는 승인된 서비스 계약과 안전한 제출 연동이 필요합니다.</p></details>
-  </div>
-</section>
-
-<!-- SECTION 8: FEATURES -->
-<section class="subhero" id="features">
-  <div class="wrap subhero-grid flip">
-    <div>
-      <div class="eyebrow">목표에 힘을 더하세요</div>
-      <h1>도장을 바꾸는 아홉 가지 방법</h1>
-      <p class="lead">무술 도장 운영에 맞춰 설계된 기술을 만나 보세요.</p>
-      <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
+    <div class="value-stack">
+      <p class="value-top">월 최대 $10,000에 상당하는 비즈니스 가치</p>
+      <ul class="not-list">
+        <li>월 $5,000가 아닙니다.</li>
+        <li>월 $3,000도 아닙니다.</li>
+        <li>월 $1,000조차 아닙니다.</li>
+      </ul>
+      <div class="intro-offer">
+        <span class="offer-chip">특별 출시 혜택</span>
+        <p class="price"><span class="price-only">단</span> <span class="price-num">월 $195</span></p>
+        <p class="price-sub">강력한 비즈니스 인텔리전스. 하나의 특별한 월 요금.</p>
+      </div>
     </div>
-    <img src="../images/features-kick.webp" alt="붐비는 도장에서 날아차기를 하는 무술 수련생" width="1000" height="563" loading="lazy">
-  </div>
-</section>
-<section class="alt">
-  <div class="wrap">
-    <h2><span class="gold-line">강력한 도구.</span> <span class="white-line">실용적인 장점.</span></h2>
-    <div class="grid g3">
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#software"></use></svg><h3>StarSI.AI 소프트웨어</h3><h4>도장을 더 똑똑하게 운영하세요</h4><p>일상적인 도장 운영을 한곳에 모아 사업을 키우는 데 더 많은 시간을 쓰세요.</p><strong>예상 가치: <span class="value">월 $1,000</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#website"></use></svg><h3>AI Website</h3><h4>관심을 등록으로</h4><p>더 강한 온라인 브랜드를 만들고 예비 수련생에게 가입으로 가는 분명한 길을 열어 주세요.</p><strong>예상 가치: <span class="value">월 $500</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#tablet-agreement"></use></svg><h3>온라인 계약</h3><h4>가입을 쉽게</h4><p>편리한 온라인 계약으로 등록을 간소화하세요.</p><strong>예상 가치: <span class="value">월 $300</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#billing"></use></svg><h3>신용카드 결제</h3><h4>수강료가 끊이지 않게</h4><p>결제를 편하게 하고 더 안정적인 수입을 뒷받침하세요.</p><strong>예상 가치: <span class="value">월 $300</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#messages"></use></svg><h3>AI Concierge</h3><h4>알맞은 해결책을 더 빨리</h4><p>도장에 맞는 해결책을 찾도록 지능형 도움을 받으세요.</p><strong>예상 가치: <span class="value">월 $300</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#tap"></use></svg><h3>모바일 앱</h3><h4>도장을 하나로 연결하세요</h4><p>도장 공동체와의 유대를 더 단단히 하세요.</p><strong>예상 가치: <span class="value">월 $300</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#lending"></use></svg><h3>U-Bill</h3><h4>청구를 직접 관리하세요</h4><p>적합한 경우 직접 청구를 관리하세요.</p><strong>예상 가치: <span class="value">월 $500</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#business"></use></svg><h3>HQ Function</h3><h4>모든 지점을 자신 있게 이끄세요</h4><p>여러 도장에서 일정한 품질을 유지하세요.</p><strong>예상 가치: <span class="value">월 $500</span></strong></article>
-      <article class="card"><svg class="ic card-ic electric" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#trophy"></use></svg><h3>대회 시스템</h3><h4>다음 대회를 성공으로 이끄세요</h4><p>전문 대회를 홍보하고 운영하세요. 예상 가치는 연 $2,400이며, 요금제에 명시된 별도 서비스 가격은 연 $2,200입니다.</p><strong>예상 가치: <span class="value">월 $200</span></strong></article>
+
+    <div class="offer-grid">
+      <ul class="card checks ticks">
+        <li>더 많은 예비 수련생을 유치하세요.</li>
+        <li>등록을 가속화하세요.</li>
+        <li>어렵게 번 수입을 지키세요.</li>
+        <li>행정 업무 부담을 줄이세요.</li>
+        <li>새로운 수익 기회를 여세요.</li>
+        <li>더 높은 수익성을 추구하세요.</li>
+        <li>좋아하는 일을 할 자유를 더 누리세요.</li>
+      </ul>
+      <p class="offer-save">매달 인건비와 비즈니스 지원 비용을 수천 달러 절약하면서 등록과 수입을 늘릴 새로운 기회를 만들 수 있습니다.</p>
+    </div>
+
+    <div class="offer-cta center">
+      <h2>도장을 운영하는 데 그치지 마세요. 도장의 잠재력을 최대로 끌어올리세요.</h2>
+      <p class="lead">StarSI를 일하게 하고, 놀라운 꿈이 슈퍼 인텔리전스를 만날 때 무엇이 가능해지는지 확인하세요.</p>
+      <a class="btn" href="#enroll">지금 StarSI 고용하기</a>
+      <p class="small offer-next">온라인 계약을 완료하고 다음 단계의 비즈니스 성공을 향한 첫걸음을 내디디세요.</p>
     </div>
   </div>
 </section>
-<section class="page-end">
-  <div class="wrap">
-    <h2>다음 선택을 최고의 선택으로</h2>
-    <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-  </div>
-</section>
-
 <!-- SECTION 7: ENROLL (preview form: nothing is sent anywhere) -->
-<section class="alt" id="enroll">
+<section class="enroll-sec" id="enroll" aria-label="온라인 계약">
   <div class="wrap">
-    <div class="eyebrow">다음 한 걸음</div>
-    <h2 class="big-title">다음 단계가 여기서 시작됩니다</h2>
-    <p class="lead">도장 정보를 입력하여 StarSI 등록을 준비하세요.</p>
+    <div class="card enroll-card">
     <div class="notice"><strong>미리보기 모드:</strong> 예정된 구독 요금은 월 $195입니다. 승인된 서비스 약관과 안전한 계약서 제출 창구는 아직 제공되지 않았습니다. 이 양식은 이 기기에 등록 초안만 만들며, 구속력 있는 계약을 체결하거나 요금을 청구하지 않습니다.</div>
     <form id="form">
       <div class="notice"><strong>선택한 혜택: StarSI.AI · 월 $195</strong><br>출시 예정: 2027년 3월 1일 (미국 및 캐나다). 세금, 수수료, 통화, 계약 조건은 추후 확정됩니다.</div>
@@ -915,117 +911,18 @@
       <button class="btn" type="submit">등록 초안 만들기</button>
       <p id="result" role="status"></p>
     </form>
+    </div>
   </div>
 </section>
 
-<!-- SECTION 9: BENEFITS -->
-<div class="section-break" aria-hidden="true"><span class="sb-star"></span></div>
-<section class="subhero half-photo" id="benefits">
-  <div class="wrap subhero-grid">
-    <div>
-      <div class="eyebrow">원하는 사업을 만드세요</div>
-      <h1>업무량이 아닌 수입을 키우세요</h1>
-      <p class="lead">열정을 다시 사업의 중심에 두세요. StarSI는 효율적으로 운영하며 성장하도록 돕기 위해 설계되었습니다.</p>
-      <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-    </div>
+<!-- CLOSING SIGN-OFF -->
+<section class="signoff" aria-labelledby="signoff-line">
+  <div class="wrap center">
+    <p class="signoff-line" id="signoff-line">더 많은 수련생. 더 많은 수입. 더 많은 자유.</p>
+    <img class="signoff-logo" src="../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219" loading="lazy">
+    <p class="signoff-tag">한계 없는 성공을 위한 초월적 소프트웨어</p>
   </div>
 </section>
-<div class="section-break line-only" aria-hidden="true"><span class="sb-star"></span></div>
-<section class="alt">
-  <div class="wrap">
-    <div class="grid g3">
-      <article class="card"><svg class="ic card-ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#billing"></use></svg><h3>더 많이 벌기</h3><p>편리한 신용카드 결제와 효율적인 도장 운영으로 수입 성장을 뒷받침하세요.</p></article>
-      <article class="card"><svg class="ic card-ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#website"></use></svg><h3>더 많이 등록받기</h3><p>AI 웹사이트로 브랜드를 키우고 온라인 계약으로 가입을 간편하게 하세요.</p></article>
-      <article class="card"><svg class="ic card-ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#attendance"></use></svg><h3>더 적게 일하기</h3><p>일상 운영을 간소화하고 AI Concierge로 알맞은 해결책을 찾으세요.</p></article>
-      <article class="card"><svg class="ic card-ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#messages"></use></svg><h3>계속 연결되세요</h3><p>모바일 앱으로 도장 공동체를 계속 연결하세요.</p></article>
-      <article class="card"><svg class="ic card-ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#settings"></use></svg><h3>직접 관리하세요</h3><p>적합한 경우 U-Bill로 직접 청구를 관리하세요.</p></article>
-      <article class="card"><svg class="ic card-ic" aria-hidden="true"><use href="../icons/sprite.svg?v=b062c847#medal"></use></svg><h3>자신 있게 성장하세요</h3><p>HQ Function으로 여러 지점의 품질을 유지하고, 필요할 때 전문 대회를 운영하세요.</p></article>
-    </div>
-  </div>
-</section>
-<section class="page-end">
-  <div class="wrap">
-    <h2>다음 선택을 최고의 선택으로</h2>
-    <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-  </div>
-</section>
-
-<!-- SECTION 10: PRICING -->
-<section class="subhero" id="pricing">
-  <div class="wrap subhero-grid">
-    <div>
-      <div class="eyebrow">내 도장을 위한 더 큰 가치</div>
-      <h1><span class="gold-line">슈퍼 인텔리전스.</span><br>특별한 가치.</h1>
-      <p class="lead">예정된 StarSI 특별 혜택을 살펴보고 내 도장에 맞는 서비스를 고르세요.</p>
-      <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-    </div>
-  </div>
-</section>
-<section class="alt">
-  <div class="wrap">
-    <div class="offer">
-      <div>
-        <div class="eyebrow">특별 혜택</div>
-        <h2>큰 사업 잠재력. 작은 월 투자.</h2>
-        <div class="price">$195<small>/월</small></div>
-        <p>핵심 기능 여섯 가지, 명시된 예상 합계 가치는 월 $2,700입니다.</p>
-        <a class="btn" href="#enroll">등록 시작하기</a>
-      </div>
-      <div>
-        <h3>핵심 가치 내역</h3>
-        <table><tr><td>StarSI.AI 소프트웨어</td><td>월 $1,000</td></tr><tr><td>AI Website</td><td>월 $500</td></tr><tr><td>온라인 계약</td><td>월 $300</td></tr><tr><td>신용카드 결제</td><td>월 $300</td></tr><tr><td>AI Concierge</td><td>월 $300</td></tr><tr><td>모바일 앱</td><td>월 $300</td></tr><tr><th>예상 총 가치</th><th>월 $2,700</th></tr></table>
-        <p class="small">예시 가치 차이: 월 $2,505. StarSI 기획 문서의 예상 가치이며, 독립적으로 검증된 시장 가격이나 보장된 절감액이 아닙니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="photo-bg" id="specialized">
-  <div class="wrap">
-    <h2>특화 기능</h2>
-    <table><tr><td>U-Bill</td><td>월 $500</td></tr><tr><td>HQ Function</td><td>월 $500</td></tr><tr><td>대회 시스템</td><td>월 $200</td></tr></table>
-    <p>모든 기능을 합친 예상 가치: 월 $3,900. U-Bill 및 HQ의 이용 자격과 요금은 확인이 필요합니다. 대회 시스템은 연 $2,200으로 별도 표기되며, $195 혜택에 포함되어 있다고 가정하지 마세요.</p>
-    <h2 class="spaced">AMS 추가 서비스</h2>
-    <table><tr><th>서비스</th><th>초기 비용</th><th>월</th></tr><tr><td>AI Website Custom</td><td>$10,000</td><td>$2,000</td></tr><tr><td>AI Website</td><td>$1,000</td><td>$500</td></tr><tr><td>AI Enrollment</td><td>$695</td><td>$695</td></tr><tr><td>방과 후 프로그램</td><td>$295</td><td>$95</td></tr><tr><td>US EAGLE (출시 예정)</td><td>$1,995</td><td>$495</td></tr><tr><td>Life-Champion (출시 예정)</td><td>$10,000</td><td>$999</td></tr><tr><td>AMS Billing</td><td colspan="2">가격 미제공</td></tr></table>
-    <p>별도 서비스입니다. 계약 전에 이용 가능 여부, 요금, 통화, 구독 기간, 해지 조건을 확인하세요.</p>
-  </div>
-</section>
-<section class="page-end">
-  <div class="wrap">
-    <h2>다음 선택을 최고의 선택으로</h2>
-    <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-  </div>
-</section>
-
-<!-- SECTION 11: SUCCESS STORIES -->
-<section class="subhero" id="stories">
-  <div class="wrap subhero-grid flip">
-    <div>
-      <div class="eyebrow">실제 도장. 실제 열정.</div>
-      <h1>여러분의 성공이 다음 장입니다</h1>
-      <p class="lead">StarSI가 뒷받침하도록 설계된 기회를 살펴보세요.</p>
-      <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-    </div>
-    <img src="../images/stories-hero.webp" alt="뒤에 동료들이 있는 가운데 집중해서 주먹을 지르는 두 명의 무술인" width="1000" height="563" loading="lazy">
-  </div>
-</section>
-<section class="alt">
-  <div class="wrap">
-    <h2>성공은 어떤 모습일까요?</h2>
-    <p>검증된 고객 사례는 승인 후 추가됩니다. 여기서는 어떤 고객 성과도 주장하지 않습니다.</p>
-    <div class="grid g3">
-      <article class="card"><h3>더 많이 벌기</h3><p>편리한 신용카드 결제와 효율적인 도장 운영으로 수입 성장을 뒷받침하세요.</p></article>
-      <article class="card"><h3>더 많이 등록받기</h3><p>AI 웹사이트로 브랜드를 키우고 온라인 계약으로 가입을 간편하게 하세요.</p></article>
-      <article class="card"><h3>더 적게 일하기</h3><p>일상 운영을 간소화하고 AI Concierge로 알맞은 해결책을 찾으세요.</p></article>
-    </div>
-  </div>
-</section>
-<section class="page-end">
-  <div class="wrap">
-    <h2>다음 선택을 최고의 선택으로</h2>
-    <div class="btn-row"><a class="btn" href="#pricing">$195 혜택 알아보기</a><a class="btn silver" href="#enroll">등록 시작하기</a></div>
-  </div>
-</section>
-
 </main>
 
 <!-- FOOTER -->
@@ -1037,7 +934,7 @@
 </footer>
 
 <!-- BACK TO TOP BUTTON (appears after scrolling down) -->
-<a class="to-top" id="to-top" href="#top" aria-label="맨 위로">&#8593;</a>
+<a class="to-top" id="to-top" href="#top" aria-label="맨 위로"><svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.5V6.5M5 12 12 5l7 7" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <!-- STICKY CALL-TO-ACTION BAR (hidden while the welcome banner is on screen) -->
 <div class="sticky"><span>더 탄탄한 도장을 향해 다음 걸음을 내디디세요.</span><a class="btn small" href="#enroll">지금 시작하기</a></div>
@@ -1105,95 +1002,60 @@
   sync();
 })();
 
-/* What could success look like: three video boxes across (small, midsize, big school). The language follows the page (English, Español or 한국어).
-   To add a video, put the file in the video folder and write its path in VIDEOS below (one per size and language).
-   Leave "" to show the "coming soon" box. The words in TEXT are translations to be reviewed by a native speaker. */
+/* "Watch the StarSI Demo" starts the demo video next to it (the link still jumps to the video if scripts are off). */
+(function () {
+  var btn = document.querySelector(".demo-play"), v = document.getElementById("demo-video");
+  if (!btn || !v) return;
+  btn.addEventListener("click", function (e) {
+    e.preventDefault();
+    v.scrollIntoView({ behavior: "smooth", block: "center" });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  });
+})();
+/* School owners' stories: one video box per school size. The videos play in the page's language
+   (the English / Español / 한국어 buttons switch the whole site). To add a video, put the file in the video folder and write its path in VIDEOS
+   (one per size and language). Leave "" and the box shows the "coming soon" note when someone asks to watch. */
 (function () {
   var root = document.getElementById("success");
   if (!root) return;
 
-  var VIDEOS = {                       // wide story videos
+  var VIDEOS = {
     small: { en: "", es: "", ko: "" },
     mid:   { en: "", es: "", ko: "" },
     big:   { en: "", es: "", ko: "" }
   };
-  var PHONE_VIDEOS = {                 // phone-size (vertical) short videos
-    small: { en: "", es: "", ko: "" },
-    mid:   { en: "", es: "", ko: "" },
-    big:   { en: "", es: "", ko: "" }
-  };
+  var SOON = { en: "Success story video coming soon", es: "Video de historia de éxito próximamente", ko: "성공 사례 영상 준비 중" };
 
-  var TEXT = {
-    en: {
-      title: "What could success look like?",
-      small: "Small school", mid: "Midsize school", big: "Big school",
-      soon: "Success story video coming soon", short: "Short video",
-      "alt-small": "A small martial arts school with students training together",
-      "alt-mid": "A midsize martial arts school with a full class training",
-      "alt-big": "A big martial arts academy with a huge class training in unison"
-    },
-    es: {
-      title: "¿Cómo podría verse el éxito?",
-      small: "Escuela pequeña", mid: "Escuela mediana", big: "Escuela grande",
-      soon: "Video de historia de éxito próximamente", short: "Video corto",
-      "alt-small": "Una escuela pequeña de artes marciales con alumnos entrenando juntos",
-      "alt-mid": "Una escuela mediana de artes marciales con una clase completa entrenando",
-      "alt-big": "Una gran academia de artes marciales con una clase enorme entrenando al unísono"
-    },
-    ko: {
-      title: "성공은 어떤 모습일까요?",
-      small: "소규모 도장", mid: "중간 규모 도장", big: "대규모 도장",
-      soon: "성공 사례 영상 준비 중", short: "숏폼 영상",
-      "alt-small": "수련생들이 함께 훈련하는 소규모 무술 도장",
-      "alt-mid": "한 반 가득 훈련하는 중간 규모 무술 도장",
-      "alt-big": "대규모 수련생이 한 몸처럼 훈련하는 대형 무술 아카데미"
-    }
-  };
-
-  var lang = "en", size = "small";
   var pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (TEXT[pageLang]) lang = pageLang;
+  if (!SOON[pageLang]) pageLang = "en";
+  var lang = pageLang;
 
   function boxes() { return [].slice.call(root.querySelectorAll(".success-video")); }
 
-  function renderVideo(b) {
-    var sz = b.getAttribute("data-size"), kind = b.getAttribute("data-kind");
-    var url = ((kind === "phone" ? PHONE_VIDEOS : VIDEOS)[sz] || {})[lang], pic = b.getAttribute("data-poster") || "";
-    b.textContent = "";
+  // the photo and play button are in the page already; swap in the video when there is one, else add the "coming soon" note
+  function render(b) {
+    var url = (VIDEOS[b.getAttribute("data-size")] || {})[lang];
+    var img = b.querySelector(".success-poster");
     if (url) {
       var v = document.createElement("video");
-      v.controls = true; v.preload = "none"; v.playsInline = true; v.poster = pic; v.src = url;
-      b.appendChild(v);
-    } else {
-      var p = document.createElement("div"); p.className = "success-poster"; p.style.backgroundImage = 'url("' + pic + '")';
-      var play = document.createElement("span"); play.className = "success-play"; play.setAttribute("aria-hidden", "true");
-      var soon = document.createElement("div"); soon.className = "success-soon"; soon.textContent = TEXT[lang].soon;
-      b.appendChild(p); b.appendChild(play); b.appendChild(soon);
+      v.controls = true; v.preload = "none"; v.playsInline = true; v.poster = img ? img.getAttribute("src") : ""; v.src = url; v.lang = lang;
+      b.textContent = ""; b.appendChild(v);
+    } else if (!b.querySelector(".success-soon")) {
+      var soon = document.createElement("div"); soon.className = "success-soon"; soon.setAttribute("role", "status"); soon.textContent = SOON[pageLang];
+      b.appendChild(soon);
     }
   }
 
-  function applyLang() {
-    root.setAttribute("lang", lang); root.setAttribute("data-lang", lang);
-    var t = TEXT[lang];
-    root.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
-    root.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-i18n-alt")]); });
-    boxes().forEach(renderVideo);
-  }
+  root.querySelectorAll(".story-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var b = root.querySelector('.success-video[data-size="' + btn.getAttribute("data-size") + '"]');
+      if (!b) return;
+      var v = b.querySelector("video");
+      if (v) { v.play(); } else { b.classList.add("is-asked"); }
+    });
+  });
 
-  applyLang();
-})();
-/* Income calculator: students x tuition, per month and per year */
-(function () {
-  var s = document.getElementById("students"), t = document.getElementById("tuition");
-  if (!s || !t) return;
-  function fmt(v) { return v.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }); }
-  function calc() {
-    var n = +s.value, p = Math.max(0, +t.value || 0);
-    document.getElementById("n").value = n;
-    document.getElementById("month").textContent = fmt(n * p);
-    document.getElementById("year").textContent = fmt(n * p * 12);
-  }
-  s.addEventListener("input", calc); t.addEventListener("input", calc); calc();
+  boxes().forEach(render);
 })();
 /* Enrollment preview: builds a local draft file in the browser. Nothing is sent anywhere. */
 (function () {
@@ -1233,10 +1095,10 @@
     "main section h2", "main .subhero h1", "main section h1", "main .eyebrow", "main .lead",
     "main .btn-row", "main .calc > div", "main details", "main #specialized table", "main #specialized > .wrap > p", "main .notice",
     "main #form .fields", "main .page-end .btn-row", "main .sales .btn", "main .sales p", "main .hero-visual .panel",
-    "main .demo-left", "main .success-head"
+    "main .demo-left", "main .demo-copy", "main .success-head", "main .sales-big", "main .clock-dial", "main .value-top", "main .intro-offer", "main .offer-save", "main .lang-panel", "main .success-close", "main .signoff .wrap > *", "main #form"
   ].join(",")).filter(outsideHero);
 
-  var groups = [".grid", ".growth-grid", ".bento", ".story > div", ".offer > div"];
+  var groups = [".grid", ".growth-grid", ".bento", ".story > div", ".offer > div", ".not-list", ".offer-split", ".roles .ticks", ".checks"];
   var staggered = [];
   groups.forEach(function (g) {
     all(g).filter(outsideHero).forEach(function (grid) {
@@ -1366,23 +1228,6 @@
       try { if (sel.value) localStorage.setItem("starsi-look", sel.value); else localStorage.removeItem("starsi-look"); } catch (e) {}
     });
   }).catch(function () {});
-})();
-/* Light / dark switch: remembers the choice, starts from the device setting */
-(function () {
-  var btn = document.getElementById("theme-toggle");
-  if (!btn) return;
-  var root = document.documentElement;
-  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
-  function current() { return root.getAttribute("data-theme") || (mq && mq.matches ? "light" : "dark"); }
-  function paint() { var t = current(); btn.textContent = t === "light" ? "\u263E" : "\u2600"; btn.setAttribute("title", t === "light" ? "Switch to dark mode" : "Switch to light mode"); }
-  btn.addEventListener("click", function () {
-    var next = current() === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem("starsi-theme", next); } catch (e) {}
-    paint();
-  });
-  if (mq && mq.addEventListener) mq.addEventListener("change", paint);
-  paint();
 })();
 </script>
 

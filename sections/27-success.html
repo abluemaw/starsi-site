@@ -1,37 +1,45 @@
-<!-- SECTION: WHAT COULD SUCCESS LOOK LIKE (three school sizes x three languages, each with a video box and a picture) -->
-<section id="success" aria-labelledby="success-title" lang="en" data-lang="en">
+<!-- SECTION 2: BUILD BELIEF THROUGH REAL SCHOOL OWNERS (three school sizes, each with a story video box; the language buttons switch the whole site to English, Spanish or Korean, and the videos follow) -->
+<section id="success" aria-labelledby="success-title">
   <div class="wrap">
-    <div class="success-head">
-      <h2 id="success-title" data-i18n="title">What could success look like?</h2>
+    <div class="success-head center">
+      <div class="eyebrow">Different Schools. Bigger Possibilities.</div>
+      <h2 id="success-title">Big Ambitions Deserve Brilliant Business Solutions</h2>
+      <p class="lead">Whether you're building your first school, expanding an established program or managing a thriving martial arts business, your next level of success starts with having the right support.</p>
+      <p class="lead">Hear directly from martial arts school owners about their ambitions, challenges and experiences with StarSI.</p>
     </div>
 
-    <div class="bento-wrap">
-    <div class="bento">
-      <div class="success-tile t-land t-a" data-size="small" data-kind="land">
-        <div class="success-video" data-size="small" data-kind="land" data-poster="images/success-small-land.webp" role="group" data-i18n-alt="alt-small"></div>
-        <div class="success-cap"><h3 class="success-label" data-i18n="small">Small school</h3></div>
-      </div>
-      <div class="success-tile t-phone" data-size="small" data-kind="phone">
-        <div class="success-video" data-size="small" data-kind="phone" data-poster="images/success-small-phone.webp" role="group" data-i18n-alt="alt-small"></div>
-        <div class="success-cap"><span class="success-chip" data-i18n="short">Short video</span><h3 class="success-label" data-i18n="small">Small school</h3></div>
-      </div>
-      <div class="success-tile t-phone" data-size="mid" data-kind="phone">
-        <div class="success-video" data-size="mid" data-kind="phone" data-poster="images/success-mid-phone.webp" role="group" data-i18n-alt="alt-mid"></div>
-        <div class="success-cap"><span class="success-chip" data-i18n="short">Short video</span><h3 class="success-label" data-i18n="mid">Midsize school</h3></div>
-      </div>
-      <div class="success-tile t-phone" data-size="big" data-kind="phone">
-        <div class="success-video" data-size="big" data-kind="phone" data-poster="images/success-big-phone.webp" role="group" data-i18n-alt="alt-big"></div>
-        <div class="success-cap"><span class="success-chip" data-i18n="short">Short video</span><h3 class="success-label" data-i18n="big">Big school</h3></div>
-      </div>
-      <div class="success-tile t-land t-b" data-size="mid" data-kind="land">
-        <div class="success-video" data-size="mid" data-kind="land" data-poster="images/success-mid-land.webp" role="group" data-i18n-alt="alt-mid"></div>
-        <div class="success-cap"><h3 class="success-label" data-i18n="mid">Midsize school</h3></div>
-      </div>
-      <div class="success-tile t-land t-c" data-size="big" data-kind="land">
-        <div class="success-video" data-size="big" data-kind="land" data-poster="images/success-big-land.webp" role="group" data-i18n-alt="alt-big"></div>
-        <div class="success-cap"><h3 class="success-label" data-i18n="big">Big school</h3></div>
-      </div>
+    <div class="grid g3 sizes">
+      <article class="card size-card">
+        <div class="success-video" data-size="small"><img class="success-poster" src="images/success-small-land.webp" alt="Owner of a small martial arts school in her dojo" width="1200" height="686" loading="lazy"><span class="success-play" aria-hidden="true"></span></div>
+        <h3>Small Schools. Big Dreams.</h3>
+        <p>Build momentum, attract more students and establish a stronger financial foundation without the expense of hiring an entire office team.</p>
+        <button class="btn story-btn" type="button" data-size="small">Watch Their Story</button>
+      </article>
+      <article class="card size-card">
+        <div class="success-video" data-size="mid"><img class="success-poster" src="images/success-mid-land.webp" alt="Owner of a growing martial arts school on the training floor" width="1200" height="686" loading="lazy"><span class="success-play" aria-hidden="true"></span></div>
+        <h3>Growing Schools. Greater Opportunities.</h3>
+        <p>Accelerate enrollment, simplify expanding operations and create more opportunities for profitable growth.</p>
+        <button class="btn story-btn" type="button" data-size="mid">Watch Their Story</button>
+      </article>
+      <article class="card size-card">
+        <div class="success-video" data-size="big"><img class="success-poster" src="images/success-big-land.webp" alt="Owner of a thriving martial arts academy with a large class behind him" width="1200" height="686" loading="lazy"><span class="success-play" aria-hidden="true"></span></div>
+        <h3>Thriving Schools. Limitless Ambitions.</h3>
+        <p>Streamline complex operations, maximize business potential and gain the freedom to pursue even greater accomplishments.</p>
+        <button class="btn story-btn" type="button" data-size="big">Watch Their Story</button>
+      </article>
     </div>
+
+    <div class="lang-panel center">
+      <h2 class="lang-title">Success Speaks Every Language</h2>
+      <p class="lead">Different backgrounds. Different school sizes. One shared ambition: greater success.</p>
+      <nav class="lang-switch" aria-describedby="lang-hint">
+        <a href="{{ROOT}}#success"{{CUR_EN}} hreflang="en" lang="en">English</a>
+        <a href="{{ROOT}}es/#success"{{CUR_ES}} hreflang="es" lang="es">Español</a>
+        <a href="{{ROOT}}ko/#success"{{CUR_KO}} hreflang="ko" lang="ko">한국어</a>
+      </nav>
+      <p class="small lang-hint" id="lang-hint">Select your preferred language to hear from fellow martial arts school owners.</p>
     </div>
+
+    <p class="success-close">Your School. Your Ambition. Your Next Level.</p>
   </div>
 </section>

@@ -74,6 +74,22 @@ def build():
             out = out.replace('<html lang="en">', '<html lang="en" data-logo-light>', 1)
     except Exception:
         pass
+    # copy only the icons this page uses into the page itself (no extra download; works even when the page is opened from disk)
+    try:
+        sp = os.path.join(HERE, "icons", "sprite.svg")
+        if os.path.exists(sp):
+            sheet = open(sp, encoding="utf-8").read()
+            used = sorted(set(re.findall(r'icons/sprite\.svg#([A-Za-z0-9_-]+)', out)))
+            symbols = []
+            for name in used:
+                m = re.search(r'<symbol id="%s"[\s\S]*?</symbol>' % re.escape(name), sheet)
+                if m:
+                    symbols.append(m.group(0))
+                    out = out.replace("icons/sprite.svg#%s\"" % name, "#%s\"" % name)
+            if symbols:
+                out = out.replace('<body id="top">', '<body id="top">\n<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">' + "".join(symbols) + "</svg>", 1)
+    except Exception:
+        pass
     # version the icon sheet's address so a changed sheet is never served from an old cache
     try:
         import hashlib

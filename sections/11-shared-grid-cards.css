@@ -12,3 +12,11 @@
   .card p { color: var(--ink-on-dark); opacity: .88; }
   /* Picture at the top of a card (fills the width of the card, text sits below it, never over a face) */
   .card .card-img { display: block; width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: -26px -26px 18px; border-radius: calc(var(--radius-lg) - 3px) calc(var(--radius-lg) - 3px) 0 0; }
+  /* Metal icon square on a card (DESIGN.md: icons sit on metal; electric blue is the AI colour, gold is for the one thing to notice) */
+  .card-ic { box-sizing: content-box; display: block; width: 1em; height: 1em; font-size: 34px; padding: 14px; border-radius: 18px; color: var(--on-gold); background: var(--gold-metal); box-shadow: var(--bevel-gold); }
+  .card-ic.electric { color: var(--ink-on-dark); background: var(--electric-metal); box-shadow: var(--bevel-electric); }
+  /* icon square with the title beside it, the rest full width below */
+  .card:has(> .card-ic) { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; align-content: start; }
+  .card:has(> .card-ic) > .card-ic { grid-column: 1; grid-row: 1; margin: 0 0 16px; }
+  .card:has(> .card-ic) > h3 { grid-column: 2; grid-row: 1; margin: 0 0 16px; }
+  .card:has(> .card-ic) > :not(.card-ic):not(h3) { grid-column: 1 / -1; }

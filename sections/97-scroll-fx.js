@@ -14,10 +14,10 @@
     "main section h2", "main .subhero h1", "main section h1", "main .eyebrow", "main .lead",
     "main .btn-row", "main .calc > div", "main details", "main #specialized table", "main #specialized > .wrap > p", "main .notice",
     "main #form .fields", "main .page-end .btn-row", "main .sales .btn", "main .sales p", "main .hero-visual .panel",
-    "main .demo-left", "main .success-head"
+    "main .demo-left", "main .demo-copy", "main .success-head", "main .sales-big", "main .clock-dial", "main .value-top", "main .intro-offer", "main .offer-save", "main .lang-panel", "main .success-close", "main .signoff .wrap > *", "main #form"
   ].join(",")).filter(outsideHero);
 
-  var groups = [".grid", ".growth-grid", ".bento", ".story > div", ".offer > div"];
+  var groups = [".grid", ".growth-grid", ".bento", ".story > div", ".offer > div", ".not-list", ".offer-split", ".roles .ticks", ".checks"];
   var staggered = [];
   groups.forEach(function (g) {
     all(g).filter(outsideHero).forEach(function (grid) {

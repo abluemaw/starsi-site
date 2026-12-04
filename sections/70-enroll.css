@@ -1,3 +1,16 @@
+  /* form fields (moved here from the old calculator section) */
+  label { display: block; font-weight: 700; margin: 14px 0 6px; }
+  input, textarea { width: 100%; padding: 12px; border: 2px solid var(--border-strong); border-radius: var(--radius-md); font: inherit; background: var(--surface-soft); color: var(--ink); }
+  input:focus-visible, textarea:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 2px; }
+  input[type=checkbox] { width: auto; }
+  /* the agreement form sits straight under the offer's "Hire StarSI Today" button */
+  .enroll-sec { background: var(--page-alt); padding-top: 0; display: flow-root; }
+  /* the form sits in a blue glass card (DESIGN.md cards); the card's padding also stops the first notice's margin leaking out as a dark bar */
+  .enroll-card { padding: clamp(22px, 4vw, 40px); }
+  .enroll-card:hover { transform: none; }
+  .enroll-card > :first-child, .enroll-card form > :first-child { margin-top: 0; }
+  .enroll-card label { color: var(--ink-on-dark); }
+  #enroll .wrap { max-width: 860px; }
   /* SECTION 7: ENROLL */
   .notice { border-left: 4px solid var(--gold-500); padding: 12px 14px; background: rgba(255, 198, 26, .16); color: var(--page-ink); font-size: 14px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 16px 0; }
   .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }

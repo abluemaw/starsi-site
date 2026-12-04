@@ -1,77 +1,45 @@
-/* What could success look like: three video boxes across (small, midsize, big school). The language follows the page (English, Español or 한국어).
-   To add a video, put the file in the video folder and write its path in VIDEOS below (one per size and language).
-   Leave "" to show the "coming soon" box. The words in TEXT are translations to be reviewed by a native speaker. */
+/* School owners' stories: one video box per school size. The videos play in the page's language
+   (the English / Español / 한국어 buttons switch the whole site). To add a video, put the file in the video folder and write its path in VIDEOS
+   (one per size and language). Leave "" and the box shows the "coming soon" note when someone asks to watch. */
 (function () {
   var root = document.getElementById("success");
   if (!root) return;
 
-  var VIDEOS = {                       // wide story videos
+  var VIDEOS = {
     small: { en: "", es: "", ko: "" },
     mid:   { en: "", es: "", ko: "" },
     big:   { en: "", es: "", ko: "" }
   };
-  var PHONE_VIDEOS = {                 // phone-size (vertical) short videos
-    small: { en: "", es: "", ko: "" },
-    mid:   { en: "", es: "", ko: "" },
-    big:   { en: "", es: "", ko: "" }
-  };
+  var SOON = { en: "Success story video coming soon", es: "Video de historia de éxito próximamente", ko: "성공 사례 영상 준비 중" };
 
-  var TEXT = {
-    en: {
-      title: "What could success look like?",
-      small: "Small school", mid: "Midsize school", big: "Big school",
-      soon: "Success story video coming soon", short: "Short video",
-      "alt-small": "A small martial arts school with students training together",
-      "alt-mid": "A midsize martial arts school with a full class training",
-      "alt-big": "A big martial arts academy with a huge class training in unison"
-    },
-    es: {
-      title: "¿Cómo podría verse el éxito?",
-      small: "Escuela pequeña", mid: "Escuela mediana", big: "Escuela grande",
-      soon: "Video de historia de éxito próximamente", short: "Video corto",
-      "alt-small": "Una escuela pequeña de artes marciales con alumnos entrenando juntos",
-      "alt-mid": "Una escuela mediana de artes marciales con una clase completa entrenando",
-      "alt-big": "Una gran academia de artes marciales con una clase enorme entrenando al unísono"
-    },
-    ko: {
-      title: "성공은 어떤 모습일까요?",
-      small: "소규모 도장", mid: "중간 규모 도장", big: "대규모 도장",
-      soon: "성공 사례 영상 준비 중", short: "숏폼 영상",
-      "alt-small": "수련생들이 함께 훈련하는 소규모 무술 도장",
-      "alt-mid": "한 반 가득 훈련하는 중간 규모 무술 도장",
-      "alt-big": "대규모 수련생이 한 몸처럼 훈련하는 대형 무술 아카데미"
-    }
-  };
-
-  var lang = "en", size = "small";
   var pageLang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2);
-  if (TEXT[pageLang]) lang = pageLang;
+  if (!SOON[pageLang]) pageLang = "en";
+  var lang = pageLang;
 
   function boxes() { return [].slice.call(root.querySelectorAll(".success-video")); }
 
-  function renderVideo(b) {
-    var sz = b.getAttribute("data-size"), kind = b.getAttribute("data-kind");
-    var url = ((kind === "phone" ? PHONE_VIDEOS : VIDEOS)[sz] || {})[lang], pic = b.getAttribute("data-poster") || "";
-    b.textContent = "";
+  // the photo and play button are in the page already; swap in the video when there is one, else add the "coming soon" note
+  function render(b) {
+    var url = (VIDEOS[b.getAttribute("data-size")] || {})[lang];
+    var img = b.querySelector(".success-poster");
     if (url) {
       var v = document.createElement("video");
-      v.controls = true; v.preload = "none"; v.playsInline = true; v.poster = pic; v.src = url;
-      b.appendChild(v);
-    } else {
-      var p = document.createElement("div"); p.className = "success-poster"; p.style.backgroundImage = 'url("' + pic + '")';
-      var play = document.createElement("span"); play.className = "success-play"; play.setAttribute("aria-hidden", "true");
-      var soon = document.createElement("div"); soon.className = "success-soon"; soon.textContent = TEXT[lang].soon;
-      b.appendChild(p); b.appendChild(play); b.appendChild(soon);
+      v.controls = true; v.preload = "none"; v.playsInline = true; v.poster = img ? img.getAttribute("src") : ""; v.src = url; v.lang = lang;
+      b.textContent = ""; b.appendChild(v);
+    } else if (!b.querySelector(".success-soon")) {
+      var soon = document.createElement("div"); soon.className = "success-soon"; soon.setAttribute("role", "status"); soon.textContent = SOON[pageLang];
+      b.appendChild(soon);
     }
   }
 
-  function applyLang() {
-    root.setAttribute("lang", lang); root.setAttribute("data-lang", lang);
-    var t = TEXT[lang];
-    root.querySelectorAll("[data-i18n]").forEach(function (el) { el.textContent = t[el.getAttribute("data-i18n")]; });
-    root.querySelectorAll("[data-i18n-alt]").forEach(function (el) { el.setAttribute("aria-label", t[el.getAttribute("data-i18n-alt")]); });
-    boxes().forEach(renderVideo);
-  }
+  root.querySelectorAll(".story-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var b = root.querySelector('.success-video[data-size="' + btn.getAttribute("data-size") + '"]');
+      if (!b) return;
+      var v = b.querySelector("video");
+      if (v) { v.play(); } else { b.classList.add("is-asked"); }
+    });
+  });
 
-  applyLang();
+  boxes().forEach(render);
 })();
