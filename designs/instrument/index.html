@@ -355,14 +355,49 @@
     filter: drop-shadow(0 2px 0 color-mix(in srgb, var(--night) 70%, transparent)) drop-shadow(0 4px 14px color-mix(in srgb, var(--night) 90%, transparent)); }
   .welcome-film-line.is-on { transform: none; }
   .welcome-film-finale { position: absolute; inset: 0; }
-  .welcome-film-sweep { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .welcome-film-finale::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 12% 76%, color-mix(in srgb, var(--electric-700) 32%, transparent), transparent 45%),
+      linear-gradient(90deg, color-mix(in srgb, var(--night) 86%, transparent), color-mix(in srgb, var(--night) 32%, transparent) 45%, transparent 60%);
+  }
+  .welcome-film-sweep { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden;
+    mask-image: linear-gradient(90deg, var(--night), transparent 62%); }
   .welcome-film-sweep path { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1200; stroke-dashoffset: 1200; transition: stroke-dashoffset 1.8s ease-out; vector-effect: non-scaling-stroke; }
   .welcome-film-sweep .sweep-gold { stroke: var(--gold-400); opacity: .75; }
   .welcome-film-sweep .sweep-blue { stroke: var(--electric-300); opacity: .55; transition-delay: .25s; }
   .welcome-film-finale.is-on .welcome-film-sweep path { stroke-dashoffset: 0; }
-  .welcome-film-logo { position: absolute; left: 5%; top: 24%; width: 38%; height: auto; }
-  .welcome-film-close { position: absolute; left: 5%; width: 38%; top: 50%; margin: 0; text-align: center;
-    font-family: var(--font-display); font-weight: 700; font-size: clamp(15px, 3.4cqw, 66px); line-height: 1.25; color: var(--chrome-100); }
+  .welcome-film-lockup {
+    position: absolute;
+    inset: 9% auto 17% 6.5%;
+    width: 41%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(6px, 1.65cqw, 28px);
+  }
+  .welcome-film-logo {
+    display: block;
+    width: 95%;
+    height: auto;
+    filter: drop-shadow(0 0 1.1cqw color-mix(in srgb, var(--electric-500) 48%, transparent));
+  }
+  .welcome-film-close {
+    width: 100%;
+    margin: 0;
+    padding: .12em 0 .18em .55em;
+    border-inline-start: 2px solid var(--gold-400);
+    text-align: start;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(12px, 3.35cqw, 64px);
+    line-height: 1.17;
+    color: var(--ink-on-dark);
+    text-shadow: 0 .04em .28em var(--night);
+  }
   .welcome-film-close span { display: block; transform: translateY(.4em); }
   .welcome-film-close span.is-on { transform: none; }
   .welcome-film-close .gold { color: var(--gold-400); }
@@ -733,7 +768,7 @@
 
 <!-- SECTION 0: OPENING HERO (photo, logo and copy; "Watch Starsi Demo" swaps them for the launch film, playing here with sound) -->
 <section class="intro" id="intro" aria-labelledby="intro-title">
-  <img class="intro-bg" src="../../images/hero-full-dojo.webp" alt="" width="1671" height="941" fetchpriority="high">
+  <img class="intro-bg" src="../../images/hero-full-dojo-uniform-fix.webp" alt="" width="1671" height="941" fetchpriority="high">
   <div class="wrap intro-inner">
     <div class="intro-copy">
       <img class="intro-logo" src="../../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
@@ -762,8 +797,10 @@
           <path class="sweep-gold" d="M-20 520 C 260 450 620 450 1020 530"/>
           <path class="sweep-blue" d="M-20 490 C 300 540 640 420 1020 455"/>
         </svg>
-        <img class="welcome-film-logo" src="../../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
-        <p class="welcome-film-close"><span data-in="56.2">More Students</span><span class="gold" data-in="57.1">More Income</span><span class="blue" data-in="58.0">More Freedom</span></p>
+        <div class="welcome-film-lockup">
+          <img class="welcome-film-logo" src="../../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
+          <p class="welcome-film-close"><span data-in="56.2">More Students</span><span class="gold" data-in="57.1">More Income</span><span class="blue" data-in="58.0">More Freedom</span></p>
+        </div>
       </div>
     </div>
     <button type="button" class="welcome-film-sound"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Play with sound</span></button>
