@@ -285,10 +285,14 @@
   /* SECTION 0: OPENING HERO. Full-width photo with the logo, headline, line and button centred on it.
      Up to 1100px wide the photo sits on top and the centred words go under it. */
   .intro { position: relative; isolation: isolate; overflow: hidden; padding: 0; min-height: clamp(560px, 40vw, 760px); display: flex; align-items: center; background: var(--night); color: var(--ink-on-dark); }
-  /* The class frames a dark central space for the centred words. */
-  .intro-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  /* Full dojo class photo (owner's pick, Dec 4); the dark wash in the middle keeps the centred words readable. */
+  .intro-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  /* a deep dark shadow down the middle (where the words sit) that fades out toward the people on the sides */
   .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse 60% 75% at 50% 50%, color-mix(in srgb, var(--night) 80%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 60%, color-mix(in srgb, var(--night) 35%, transparent) 100%); }
+    background:
+      radial-gradient(ellipse 38% 62% at 50% 50%, color-mix(in srgb, var(--night) 92%, transparent) 0%, color-mix(in srgb, var(--night) 70%, transparent) 55%, transparent 100%),
+      linear-gradient(90deg, transparent 12%, color-mix(in srgb, var(--night) 55%, transparent) 32%, color-mix(in srgb, var(--night) 70%, transparent) 50%, color-mix(in srgb, var(--night) 55%, transparent) 68%, transparent 88%),
+      linear-gradient(180deg, color-mix(in srgb, var(--night) 35%, transparent), transparent 30%, transparent 70%, color-mix(in srgb, var(--night) 45%, transparent)); }
   .intro-inner { width: 100%; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
   .intro-copy { max-width: 1040px; margin: 0 auto; text-align: center; }
   .intro-logo { display: block; width: min(620px, 90%); height: auto; margin: 0 auto clamp(14px, 2vw, 24px); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45)); }
@@ -328,7 +332,7 @@
     .intro .intro-play { margin-left: auto; margin-right: auto; }
   }
   /* Keep both groups visible on phones rather than cropping to one side. */
-  @media (max-width: 600px) { .intro-bg { aspect-ratio: 1672 / 941; object-fit: contain; } }
+  @media (max-width: 600px) { .intro-bg { aspect-ratio: 1671 / 941; object-fit: contain; } }
   /* playing: the photo and words step aside and the launch film fills the hero at its own 16:9 size */
   .intro .welcome-film[hidden] { display: none; }
   .intro.is-playing { display: block; min-height: 0; }
@@ -727,7 +731,7 @@
 
 <!-- SECTION 0: OPENING HERO (photo, logo and copy; "Watch Starsi Demo" swaps them for the launch film, playing here with sound) -->
 <section class="intro" id="intro" aria-labelledby="intro-title">
-  <img class="intro-bg" src="images/hero-large-class.webp" alt="" width="1672" height="941" fetchpriority="high">
+  <img class="intro-bg" src="images/hero-full-dojo.webp" alt="" width="1671" height="941" fetchpriority="high">
   <div class="wrap intro-inner">
     <div class="intro-copy">
       <img class="intro-logo" src="images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
