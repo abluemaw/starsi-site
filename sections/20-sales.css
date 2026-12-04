@@ -14,3 +14,32 @@
   .growth-grid div { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 32px); font-weight: 700; text-align: center; color: var(--heading-on-dark); }
   .growth-grid small { display: block; font-family: var(--font-body); font-size: 15px; font-weight: 400; color: var(--ink-on-dark); }
   @media (max-width: 760px) { .sales-grid, .growth-grid { grid-template-columns: 1fr; } .growth-grid { gap: 15px; } }
+
+  /* Expanded post-hero presentation: keep images unobstructed and make the role values easy to scan. */
+  .sales { padding: clamp(50px, 6vw, 94px) 0 clamp(48px, 6vw, 86px); }
+  .sales .sales-grid, .sales .sales-roles { max-width: 1320px; padding-inline: clamp(20px, 4.5vw, 54px); }
+  .sales .sales-grid { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(26px, 4vw, 64px); }
+  .sales h1 { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.05; text-wrap: balance; }
+  .sales .eyebrow { color: var(--kicker); }
+  .sales .sales-big { font-size: clamp(20px, 2vw, 27px); line-height: 1.35; }
+  .sales .lead { font-size: clamp(17px, 1.5vw, 20px); }
+  .sales .hero-photo { aspect-ratio: auto; border-radius: var(--radius-lg); object-fit: contain; box-shadow: var(--card-shadow); border: 1px solid var(--gold-500); }
+  .sales .sales-caption { font-size: 13px; line-height: 1.45; margin: 8px 0 0; color: var(--page-muted); text-align: right; }
+  .sales .sales-roles { margin-top: clamp(48px, 7vw, 94px); }
+  .sales .discover-title { font-size: clamp(28px, 3.4vw, 46px); }
+  .sales .roles { gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
+  .sales .role { overflow: hidden; padding: 26px; border: 1px solid var(--line-soft); color: var(--page-ink); background: var(--card-bg); box-shadow: var(--card-shadow); }
+  .sales .role:hover { border-color: var(--gold-400); background: var(--card-bg); }
+  .sales .role .card-img { width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: auto; object-fit: contain; margin: -26px -26px 20px; border-radius: 0; }
+  .sales .role .sales-caption { margin: 14px 0 0; text-align: left; color: var(--page-muted); }
+  .sales .role h3 { font-size: clamp(23px, 2.4vw, 31px); color: var(--page-ink); line-height: 1.16; margin: 14px 0 20px; text-wrap: balance; }
+  .sales .role .role-value { font-size: 15px; letter-spacing: .025em; padding: 7px 15px; }
+  .sales .role .ticks { gap: 12px; }
+  .sales .role .ticks li { font-size: 17px; color: var(--page-ink); }
+  @media (max-width: 850px) {
+    .sales .sales-grid { grid-template-columns: 1fr; }
+    .sales .sales-grid > div:first-child { text-align: center; }
+    .sales .lead { margin-inline: auto; }
+    .sales .sales-caption { text-align: center; }
+    .sales .roles { grid-template-columns: 1fr; }
+  }
