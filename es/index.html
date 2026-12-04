@@ -282,8 +282,7 @@
   /* SECTION 0: OPENING HERO. Full-width photo with the logo, headline, line and button centred on it.
      Up to 1100px wide the photo sits on top and the centred words go under it. */
   .intro { position: relative; isolation: isolate; overflow: hidden; padding: 0; min-height: clamp(560px, 40vw, 760px); display: flex; align-items: center; background: var(--night); color: var(--ink-on-dark); }
-  /* the photo fills the whole hero, edge to edge; a dark wash in the middle keeps the centred words readable
-     (for now the words cross the people in this photo; a full empty-dojo photo will replace it) */
+  /* The class frames a dark central space for the centred words. */
   .intro-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
   .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background: radial-gradient(ellipse 60% 75% at 50% 50%, color-mix(in srgb, var(--night) 80%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 60%, color-mix(in srgb, var(--night) 35%, transparent) 100%); }
@@ -318,14 +317,15 @@
   @media (max-width: 1100px) {
     .intro { display: block; min-height: 0; }
     .intro::before { display: none; }
-    .intro-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-position: 70% 30%; -webkit-mask-image: none; mask-image: none; }
+    .intro-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-position: center; -webkit-mask-image: none; mask-image: none; }
     .intro-title { font-size: clamp(32px, 6vw, 54px); }
     .intro-inner { padding-top: 28px; padding-bottom: 44px; }
     .intro-copy { max-width: none; text-align: center; }
     .intro-logo { margin: 0 auto 14px; width: min(460px, 86%); }
     .intro .intro-play { margin-left: auto; margin-right: auto; }
   }
-  @media (max-width: 600px) { .intro-bg { aspect-ratio: 4 / 3; object-position: 78% 30%; } }
+  /* Keep both groups visible on phones rather than cropping to one side. */
+  @media (max-width: 600px) { .intro-bg { aspect-ratio: 1672 / 941; object-fit: contain; } }
   /* playing: the photo and words step aside and the launch film fills the hero at its own 16:9 size */
   .intro .welcome-film[hidden] { display: none; }
   .intro.is-playing { display: block; min-height: 0; }
@@ -724,7 +724,7 @@
 
 <!-- SECTION 0: OPENING HERO (photo, logo and copy; "Watch Starsi Demo" swaps them for the launch film, playing here with sound) -->
 <section class="intro" id="intro" aria-labelledby="intro-title">
-  <img class="intro-bg" src="../images/welcome-class.webp" alt="" width="1672" height="941" fetchpriority="high">
+  <img class="intro-bg" src="../images/hero-large-class.webp" alt="" width="1672" height="941" fetchpriority="high">
   <div class="wrap intro-inner">
     <div class="intro-copy">
       <img class="intro-logo" src="../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
