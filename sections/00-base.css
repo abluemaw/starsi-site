@@ -85,6 +85,7 @@
   .section-break::after { left: calc(50% + 34px); right: 0; }
   .section-break.star-only::before, .section-break.star-only::after, .section-break.line-only .sb-star { display: none; }
   .section-break.line-only::before { right: 0; } .section-break.line-only::after { display: none; }
+  /* the star shape is written into the stylesheet (same shape as images/section-break-star.svg) so it shows even when the page is opened from disk */
   .sb-star { position: absolute; left: 50%; top: 0; width: 40px; height: 40px; transform: translate(-50%, -50%); background: var(--gold-metal);
-    -webkit-mask: url("images/section-break-star.svg") center / contain no-repeat; mask: url("images/section-break-star.svg") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50.0,6.0 61.2,36.6 93.7,37.8 68.1,57.9 77.0,89.2 50.0,71.0 23.0,89.2 31.9,57.9 6.3,37.8 38.8,36.6' fill='%23000' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50.0,6.0 61.2,36.6 93.7,37.8 68.1,57.9 77.0,89.2 50.0,71.0 23.0,89.2 31.9,57.9 6.3,37.8 38.8,36.6' fill='%23000' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     filter: drop-shadow(0 2px 0 #4d2a05) drop-shadow(0 0 8px rgba(255, 198, 26, .5)); }

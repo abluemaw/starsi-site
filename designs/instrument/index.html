@@ -103,8 +103,9 @@
   .section-break::after { left: calc(50% + 34px); right: 0; }
   .section-break.star-only::before, .section-break.star-only::after, .section-break.line-only .sb-star { display: none; }
   .section-break.line-only::before { right: 0; } .section-break.line-only::after { display: none; }
+  /* the star shape is written into the stylesheet (same shape as images/section-break-star.svg) so it shows even when the page is opened from disk */
   .sb-star { position: absolute; left: 50%; top: 0; width: 40px; height: 40px; transform: translate(-50%, -50%); background: var(--gold-metal);
-    -webkit-mask: url("../../images/section-break-star.svg") center / contain no-repeat; mask: url("../../images/section-break-star.svg") center / contain no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50.0,6.0 61.2,36.6 93.7,37.8 68.1,57.9 77.0,89.2 50.0,71.0 23.0,89.2 31.9,57.9 6.3,37.8 38.8,36.6' fill='%23000' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50.0,6.0 61.2,36.6 93.7,37.8 68.1,57.9 77.0,89.2 50.0,71.0 23.0,89.2 31.9,57.9 6.3,37.8 38.8,36.6' fill='%23000' stroke='%23000' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
     filter: drop-shadow(0 2px 0 #4d2a05) drop-shadow(0 0 8px rgba(255, 198, 26, .5)); }
 /* GENERATED from DESIGN.md. Edit DESIGN.md, or edit a value here: the sync copies it back to DESIGN.md. */
 :root {
@@ -281,6 +282,60 @@
   .lang-list a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; font-weight: 600; font-size: 15px; color: var(--page-ink); text-decoration: none; }
   .lang-list a:hover, .lang-list a[aria-current="true"] { background: color-mix(in srgb, var(--electric-500) 22%, transparent); }
   @media (max-width: 600px) { .lang-menu summary span { display: none; } }
+  /* SECTION 0: OPENING HERO. Full-width photo with the logo, headline, line and button centred on it.
+     Up to 1100px wide the photo sits on top and the centred words go under it. */
+  .intro { position: relative; isolation: isolate; overflow: hidden; padding: 0; min-height: clamp(560px, 40vw, 760px); display: flex; align-items: center; background: var(--night); color: var(--ink-on-dark); }
+  /* the photo fills the whole hero, edge to edge; a dark wash in the middle keeps the centred words readable
+     (for now the words cross the people in this photo; a full empty-dojo photo will replace it) */
+  .intro-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 60% 75% at 50% 50%, color-mix(in srgb, var(--night) 80%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 60%, color-mix(in srgb, var(--night) 35%, transparent) 100%); }
+  .intro-inner { width: 100%; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .intro-copy { max-width: 1040px; margin: 0 auto; text-align: center; }
+  .intro-logo { display: block; width: min(620px, 90%); height: auto; margin: 0 auto clamp(14px, 2vw, 24px); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45)); }
+  .intro-title { font-size: clamp(34px, 4.6vw, 62px); line-height: 1.08; text-wrap: balance; color: var(--ink-on-dark); text-shadow: 0 3px 18px rgba(3, 8, 36, .6); }
+  /* "300 New Students" on its own line, bigger, bold, in a clean bright gold (the banded metal gradient looked muddy at this size) */
+  .intro-gold { text-shadow: none; display: inline-block; white-space: nowrap; font-weight: 800; font-size: min(1.4em, 8.4vw); line-height: 1.02; padding: .04em 0;
+    background: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-500) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(3, 8, 36, .55)) drop-shadow(0 0 22px rgba(255, 198, 26, .35)); }
+  /* the "300" in a bright version of the SI blue from the logo (the banded blue metal looked dark at this size) */
+  /* tabular digits so the number does not wobble while it rolls; min width holds the line steady */
+  .intro-num { text-shadow: none; display: inline-block; font-variant-numeric: tabular-nums; min-width: 3ch; font-weight: 800; font-size: min(2.6em, 30vw); line-height: .95; letter-spacing: -.02em;
+    filter: drop-shadow(0 3px 3px rgba(3, 8, 36, .55)) drop-shadow(0 0 28px rgba(31, 92, 255, .45)); }
+  .intro-blue { background: linear-gradient(180deg, var(--electric-300) 0%, #1ec4fb 45%, var(--electric-500) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  /* at 300: turns gold, bounces once and a bright light sweeps across it */
+  .intro-num.is-done {
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%) 160% 0 / 250% 100% no-repeat,
+                linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-500) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 3px rgba(3, 8, 36, .55)) drop-shadow(0 0 30px rgba(255, 198, 26, .55));
+    animation: num-bounce .8s cubic-bezier(.3, 1.6, .5, 1) both, num-shine 1.3s ease-out .25s both; }
+  @keyframes num-bounce { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 60% { transform: scale(.94); } 80% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @keyframes num-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .intro-num.is-done { animation: none; } }
+  .intro-sub { margin-top: 16px; font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 2vw, 26px); line-height: 1.3;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .intro .intro-play { margin: clamp(22px, 3vw, 34px) auto 0; max-width: 380px; gap: 10px; }
+  .intro-play-ic { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+  /* up to 1100px wide the photo goes on top, whole, and the words sit under it */
+  @media (max-width: 1100px) {
+    .intro { display: block; min-height: 0; }
+    .intro::before { display: none; }
+    .intro-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-position: 70% 30%; -webkit-mask-image: none; mask-image: none; }
+    .intro-title { font-size: clamp(32px, 6vw, 54px); }
+    .intro-inner { padding-top: 28px; padding-bottom: 44px; }
+    .intro-copy { max-width: none; text-align: center; }
+    .intro-logo { margin: 0 auto 14px; width: min(460px, 86%); }
+    .intro .intro-play { margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 600px) { .intro-bg { aspect-ratio: 4 / 3; object-position: 78% 30%; } }
+  /* playing: the photo and words step aside and the launch film fills the hero at its own 16:9 size */
+  .intro .welcome-film[hidden] { display: none; }
+  .intro.is-playing { display: block; min-height: 0; }
+  .intro.is-playing::before, .intro.is-playing .intro-bg, .intro.is-playing .intro-inner { display: none; }
+  .intro.is-playing .welcome-film { animation: intro-film-in .5s ease both; }
+  @keyframes intro-film-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .intro.is-playing .welcome-film { animation: none; } }
   /* SECTION 1: WELCOME BANNER (launch film) */
   .welcome { padding: 0; background: var(--night); }
   .welcome-film { position: relative; width: 100%; max-width: 1920px; margin: 0 auto; aspect-ratio: 16 / 9; background: var(--night); }
@@ -380,7 +435,7 @@
   /* SECTION 2: HOME HERO + GROWTH STRIP */
   .sales { background: var(--hero-bg); }
   .sales-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
-  .sales h1 { font-size: clamp(38px, 5.4vw, 72px); margin: 14px 0 18px; }
+  .sales .sales-title { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.15; letter-spacing: -.02em; color: var(--page-ink); margin: 14px 0 18px; }
   .accent { color: var(--link-page); }
   .sales-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.35; color: var(--heading); text-wrap: pretty; margin-bottom: 16px; }
   .sales-roles { margin-top: clamp(56px, 7vw, 88px); }
@@ -398,7 +453,7 @@
   .sales { padding: clamp(50px, 6vw, 94px) 0 clamp(48px, 6vw, 86px); }
   .sales .sales-grid, .sales .sales-roles { max-width: 1320px; padding-inline: clamp(20px, 4.5vw, 54px); }
   .sales .sales-grid { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(26px, 4vw, 64px); }
-  .sales h1 { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.05; text-wrap: balance; }
+  .sales .sales-title { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.05; text-wrap: balance; }
   .sales .eyebrow { color: var(--kicker); }
   .sales .sales-big { font-size: clamp(20px, 2vw, 27px); line-height: 1.35; }
   .sales .lead { font-size: clamp(17px, 1.5vw, 20px); }
@@ -651,7 +706,7 @@
     <a class="brand" href="#top" aria-label="StarSI AI home"><img class="nav-logo logo-dark" src="../../images/starsi-logo-on-dark.svg" alt="StarSI AI" width="650" height="219">
       <img class="nav-logo logo-light" src="../../images/starsi-logo-on-light.svg" alt="StarSI AI"></a>
     <nav class="links">
-      <a class="plain" href="#welcome">Welcome</a>
+      <a class="plain" href="#intro">Welcome</a>
       <a class="plain" href="#sales">Home</a>
       <a class="plain" href="#discover">Features</a>
       <a class="plain" href="#success">Success Stories</a>
@@ -672,10 +727,19 @@
 
 <main>
 
-<!-- SECTION 1: WELCOME BANNER -->
-<section class="welcome" id="welcome" aria-label="Welcome to StarSI">
-  <div class="welcome-film">
-    <video class="welcome-film-video" src="video/starsi-launch-film.mp4?v=logo-steady1" poster="../../images/starsi-launch-film-poster.webp" width="1920" height="1080" autoplay muted playsinline preload="metadata" aria-label="StarSI.AI launch film"></video>
+<!-- SECTION 0: OPENING HERO (photo, logo and copy; "Watch Starsi Demo" swaps them for the launch film, playing here with sound) -->
+<section class="intro" id="intro" aria-labelledby="intro-title">
+  <img class="intro-bg" src="../../images/welcome-class.webp" alt="" width="1672" height="941" fetchpriority="high">
+  <div class="wrap intro-inner">
+    <div class="intro-copy">
+      <img class="intro-logo" src="../../images/starsi-navbar-star-logo.webp" alt="StarSI.AI" width="650" height="219">
+      <h1 id="intro-title" class="intro-title"><span class="intro-blue intro-num">300</span><br><span class="intro-gold">New Students</span><br>in Your classroom!</h1>
+      <p class="intro-sub">Beyond software - beyond expectations</p>
+      <a class="btn intro-play" href="#intro-film"><svg class="intro-play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch Starsi Demo</a>
+    </div>
+  </div>
+  <div class="welcome-film" id="intro-film" hidden>
+    <video class="welcome-film-video" src="video/starsi-launch-film.mp4?v=logo-steady1" poster="../../images/starsi-launch-film-poster.webp" width="1920" height="1080" muted playsinline preload="metadata" aria-label="StarSI.AI launch film"></video>
     <div class="welcome-film-text">
       <p class="welcome-film-line" data-in="0.6" data-out="4.8">Welcome to StarSI</p>
       <p class="welcome-film-line" data-in="5.3" data-out="8.9">Fill More Classes</p>
@@ -700,6 +764,9 @@
     </div>
     <button type="button" class="welcome-film-sound"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Play with sound</span></button>
   </div>
+</section>
+<!-- SECTION 1: WELCOME STRIP (scroll cue and the three benefit links; the launch film now plays inside the opening hero, 10-intro) -->
+<section class="welcome" id="welcome" aria-label="Welcome to StarSI">
   <div class="section-break scroll-cue-wrap"><span class="sb-halo" aria-hidden="true"></span><a class="sb-star scroll-cue" href="#sales" aria-label="Scroll down"></a></div>
   <div class="benefit-ribbon">
     <a href="#offer"><svg class="ic" aria-hidden="true"><use href="#billing"/></svg><span>Increase Your Income</span></a>
@@ -714,7 +781,7 @@
   <div class="wrap sales-grid">
     <div>
       <div class="eyebrow">Meet Your Super Intelligent Assistant</div>
-      <h1>StarSI Makes<br><span class="accent">Your Dream Reality</span></h1>
+      <h2 class="sales-title">StarSI Makes<br><span class="accent">Your Dream Reality</span></h2>
       <p class="sales-big">More students walking through your doors. More income flowing into your business. More time to do what you love.</p>
       <p class="lead">Meet the super intelligence designed to take the business of running your martial arts school to an extraordinary new level.</p>
     </div>
@@ -972,30 +1039,113 @@
 <div class="sticky"><span>Make your next move toward a stronger school.</span><a class="btn small" href="#enroll">Get Started Today</a></div>
 
 <script>
-/* Hide the sticky call-to-action bar while the welcome banner is on screen */
+/* Opening hero: the blue 300 rolls up from 0 and lands on 300 (about 2 seconds, slowing at the end),
+   then turns gold with a bounce and a light sweep (class "is-done", styled in 10-intro.css).
+   The page's own text is "300", so it reads right without scripts; reduced-motion visitors just see 300.
+   It rolls again when the hero comes back after the film (the header logo). */
 (function () {
-  var el = document.getElementById("welcome");
-  if (!el || !("IntersectionObserver" in window)) return;
-  new IntersectionObserver(function (e) { document.body.classList.toggle("welcome-active", e[0].isIntersecting); }, { threshold: 0.25 }).observe(el);
+  var el = document.querySelector(".intro-num");
+  var hero = document.getElementById("intro");
+  if (!el || !hero) return;
+  var target = parseInt(el.textContent, 10) || 300;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.classList.add("is-done"); return; }
+
+  var raf = 0;
+  function roll() {
+    cancelAnimationFrame(raf);
+    var start = null, dur = 2000;
+    el.classList.remove("is-done");
+    el.textContent = "0";
+    function step(t) {
+      if (start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (p < 1) raf = requestAnimationFrame(step);
+      else { void el.offsetWidth; el.classList.add("is-done"); }
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  // start once the hero is on screen (it is, on arrival)
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); roll(); }
+    }, { threshold: 0.3 });
+    io.observe(hero);
+  } else {
+    roll();
+  }
+
+  // roll again when the photo and words come back after the film
+  if ("MutationObserver" in window) {
+    var playing = hero.classList.contains("is-playing");
+    new MutationObserver(function () {
+      var now = hero.classList.contains("is-playing");
+      if (playing && !now) roll();
+      playing = now;
+    }).observe(hero, { attributes: true, attributeFilter: ["class"] });
+  }
+})();
+/* Hide the sticky call-to-action bar while the opening hero or the welcome banner is on screen */
+(function () {
+  var els = [document.getElementById("intro"), document.getElementById("welcome")].filter(Boolean);
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  var seen = new Map();
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+    var any = false; seen.forEach(function (v) { if (v) any = true; });
+    document.body.classList.toggle("welcome-active", any);
+  }, { threshold: 0.25 });
+  els.forEach(function (el) { io.observe(el); });
 })();
 
-/* Launch film: plays muted on arrival; the button restarts it with sound. It does not loop, so it ends on the logo. */
+/* Launch film: lives inside the opening hero and stays hidden until "Watch Starsi Demo" is pressed. Then the photo and
+   words step aside and the film plays there from the beginning, with sound and controls. It does not loop, so it ends on the logo. */
 (function () {
   var video = document.querySelector(".welcome-film-video");
   var button = document.querySelector(".welcome-film-sound");
   if (!video || !button) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hero = document.getElementById("intro"), film = document.getElementById("intro-film");
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.removeAttribute("autoplay");
-    video.pause();
-  }
-
-  button.addEventListener("click", function () {
+  function playWithSound() {
     video.currentTime = 0;
     video.muted = false;
     video.controls = true;
-    video.play();
+    var p = video.play(); if (p && p.catch) p.catch(function () {});
     button.hidden = true;
+  }
+  button.addEventListener("click", playWithSound);
+
+  var heroBtn = document.querySelector(".intro-play");
+  if (heroBtn && hero && film) heroBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    film.hidden = false;
+    hero.classList.add("is-playing");
+    playWithSound();
+    var top = hero.getBoundingClientRect().top;
+    if (top < 0) hero.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    video.focus({ preventScroll: true });
+  });
+
+  // the header logo takes the visitor back to the start: film stopped and hidden, photo and words back, top of the page
+  function backToStart() {
+    if (!hero || !film) return;
+    video.pause();
+    video.muted = true;
+    video.controls = false;
+    try { video.currentTime = 0; } catch (err) {}
+    film.hidden = true;
+    hero.classList.remove("is-playing");
+    button.hidden = false;
+  }
+  var logo = document.querySelector("header .brand");
+  if (logo) logo.addEventListener("click", function (e) {
+    e.preventDefault();
+    backToStart();
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
   });
 
   video.addEventListener("ended", function () {

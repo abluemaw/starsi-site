@@ -1,7 +1,7 @@
   /* SECTION 2: HOME HERO + GROWTH STRIP */
   .sales { background: var(--hero-bg); }
   .sales-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
-  .sales h1 { font-size: clamp(38px, 5.4vw, 72px); margin: 14px 0 18px; }
+  .sales .sales-title { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.15; letter-spacing: -.02em; color: var(--page-ink); margin: 14px 0 18px; }
   .accent { color: var(--link-page); }
   .sales-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.35; color: var(--heading); text-wrap: pretty; margin-bottom: 16px; }
   .sales-roles { margin-top: clamp(56px, 7vw, 88px); }
@@ -19,7 +19,7 @@
   .sales { padding: clamp(50px, 6vw, 94px) 0 clamp(48px, 6vw, 86px); }
   .sales .sales-grid, .sales .sales-roles { max-width: 1320px; padding-inline: clamp(20px, 4.5vw, 54px); }
   .sales .sales-grid { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(26px, 4vw, 64px); }
-  .sales h1 { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.05; text-wrap: balance; }
+  .sales .sales-title { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.05; text-wrap: balance; }
   .sales .eyebrow { color: var(--kicker); }
   .sales .sales-big { font-size: clamp(20px, 2vw, 27px); line-height: 1.35; }
   .sales .lead { font-size: clamp(17px, 1.5vw, 20px); }

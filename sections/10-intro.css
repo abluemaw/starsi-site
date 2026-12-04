@@ -1,0 +1,54 @@
+  /* SECTION 0: OPENING HERO. Full-width photo with the logo, headline, line and button centred on it.
+     Up to 1100px wide the photo sits on top and the centred words go under it. */
+  .intro { position: relative; isolation: isolate; overflow: hidden; padding: 0; min-height: clamp(560px, 40vw, 760px); display: flex; align-items: center; background: var(--night); color: var(--ink-on-dark); }
+  /* the photo fills the whole hero, edge to edge; a dark wash in the middle keeps the centred words readable
+     (for now the words cross the people in this photo; a full empty-dojo photo will replace it) */
+  .intro-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .intro::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 60% 75% at 50% 50%, color-mix(in srgb, var(--night) 80%, transparent) 0%, color-mix(in srgb, var(--night) 55%, transparent) 60%, color-mix(in srgb, var(--night) 35%, transparent) 100%); }
+  .intro-inner { width: 100%; padding-top: clamp(48px, 7vw, 96px); padding-bottom: clamp(48px, 7vw, 96px); }
+  .intro-copy { max-width: 1040px; margin: 0 auto; text-align: center; }
+  .intro-logo { display: block; width: min(620px, 90%); height: auto; margin: 0 auto clamp(14px, 2vw, 24px); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45)); }
+  .intro-title { font-size: clamp(34px, 4.6vw, 62px); line-height: 1.08; text-wrap: balance; color: var(--ink-on-dark); text-shadow: 0 3px 18px rgba(3, 8, 36, .6); }
+  /* "300 New Students" on its own line, bigger, bold, in a clean bright gold (the banded metal gradient looked muddy at this size) */
+  .intro-gold { text-shadow: none; display: inline-block; white-space: nowrap; font-weight: 800; font-size: min(1.4em, 8.4vw); line-height: 1.02; padding: .04em 0;
+    background: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-500) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 2px rgba(3, 8, 36, .55)) drop-shadow(0 0 22px rgba(255, 198, 26, .35)); }
+  /* the "300" in a bright version of the SI blue from the logo (the banded blue metal looked dark at this size) */
+  /* tabular digits so the number does not wobble while it rolls; min width holds the line steady */
+  .intro-num { text-shadow: none; display: inline-block; font-variant-numeric: tabular-nums; min-width: 3ch; font-weight: 800; font-size: min(2.6em, 30vw); line-height: .95; letter-spacing: -.02em;
+    filter: drop-shadow(0 3px 3px rgba(3, 8, 36, .55)) drop-shadow(0 0 28px rgba(31, 92, 255, .45)); }
+  .intro-blue { background: linear-gradient(180deg, var(--electric-300) 0%, #1ec4fb 45%, var(--electric-500) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  /* at 300: turns gold, bounces once and a bright light sweeps across it */
+  .intro-num.is-done {
+    background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .95) 50%, transparent 62%) 160% 0 / 250% 100% no-repeat,
+                linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-500) 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 3px rgba(3, 8, 36, .55)) drop-shadow(0 0 30px rgba(255, 198, 26, .55));
+    animation: num-bounce .8s cubic-bezier(.3, 1.6, .5, 1) both, num-shine 1.3s ease-out .25s both; }
+  @keyframes num-bounce { 0% { transform: scale(1); } 35% { transform: scale(1.18); } 60% { transform: scale(.94); } 80% { transform: scale(1.04); } 100% { transform: scale(1); } }
+  @keyframes num-shine { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
+  @media (prefers-reduced-motion: reduce) { .intro-num.is-done { animation: none; } }
+  .intro-sub { margin-top: 16px; font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 2vw, 26px); line-height: 1.3;
+    background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+  .intro .intro-play { margin: clamp(22px, 3vw, 34px) auto 0; max-width: 380px; gap: 10px; }
+  .intro-play-ic { width: 1.2em; height: 1.2em; flex-shrink: 0; }
+  /* up to 1100px wide the photo goes on top, whole, and the words sit under it */
+  @media (max-width: 1100px) {
+    .intro { display: block; min-height: 0; }
+    .intro::before { display: none; }
+    .intro-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-position: 70% 30%; -webkit-mask-image: none; mask-image: none; }
+    .intro-title { font-size: clamp(32px, 6vw, 54px); }
+    .intro-inner { padding-top: 28px; padding-bottom: 44px; }
+    .intro-copy { max-width: none; text-align: center; }
+    .intro-logo { margin: 0 auto 14px; width: min(460px, 86%); }
+    .intro .intro-play { margin-left: auto; margin-right: auto; }
+  }
+  @media (max-width: 600px) { .intro-bg { aspect-ratio: 4 / 3; object-position: 78% 30%; } }
+  /* playing: the photo and words step aside and the launch film fills the hero at its own 16:9 size */
+  .intro .welcome-film[hidden] { display: none; }
+  .intro.is-playing { display: block; min-height: 0; }
+  .intro.is-playing::before, .intro.is-playing .intro-bg, .intro.is-playing .intro-inner { display: none; }
+  .intro.is-playing .welcome-film { animation: intro-film-in .5s ease both; }
+  @keyframes intro-film-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .intro.is-playing .welcome-film { animation: none; } }
