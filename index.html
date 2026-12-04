@@ -393,6 +393,35 @@
   .growth-grid div { font-family: var(--font-display); font-size: clamp(20px, 2.4vw, 32px); font-weight: 700; text-align: center; color: var(--heading-on-dark); }
   .growth-grid small { display: block; font-family: var(--font-body); font-size: 15px; font-weight: 400; color: var(--ink-on-dark); }
   @media (max-width: 760px) { .sales-grid, .growth-grid { grid-template-columns: 1fr; } .growth-grid { gap: 15px; } }
+
+  /* Expanded post-hero presentation: keep images unobstructed and make the role values easy to scan. */
+  .sales { padding: clamp(50px, 6vw, 94px) 0 clamp(48px, 6vw, 86px); }
+  .sales .sales-grid, .sales .sales-roles { max-width: 1320px; padding-inline: clamp(20px, 4.5vw, 54px); }
+  .sales .sales-grid { grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: clamp(26px, 4vw, 64px); }
+  .sales h1 { font-size: clamp(40px, 4.3vw, 72px); line-height: 1.05; text-wrap: balance; }
+  .sales .eyebrow { color: var(--kicker); }
+  .sales .sales-big { font-size: clamp(20px, 2vw, 27px); line-height: 1.35; }
+  .sales .lead { font-size: clamp(17px, 1.5vw, 20px); }
+  .sales .hero-photo { aspect-ratio: auto; border-radius: var(--radius-lg); object-fit: contain; box-shadow: var(--card-shadow); border: 1px solid var(--gold-500); }
+  .sales .sales-caption { font-size: 13px; line-height: 1.45; margin: 8px 0 0; color: var(--page-muted); text-align: right; }
+  .sales .sales-roles { margin-top: clamp(48px, 7vw, 94px); }
+  .sales .discover-title { font-size: clamp(28px, 3.4vw, 46px); }
+  .sales .roles { gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
+  .sales .role { overflow: hidden; padding: 26px; border: 1px solid var(--line-soft); color: var(--page-ink); background: var(--card-bg); box-shadow: var(--card-shadow); }
+  .sales .role:hover { border-color: var(--gold-400); background: var(--card-bg); }
+  .sales .role .card-img { width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: auto; object-fit: contain; margin: -26px -26px 20px; border-radius: 0; }
+  .sales .role .sales-caption { margin: 14px 0 0; text-align: left; color: var(--page-muted); }
+  .sales .role h3 { font-size: clamp(23px, 2.4vw, 31px); color: var(--page-ink); line-height: 1.16; margin: 14px 0 20px; text-wrap: balance; }
+  .sales .role .role-value { font-size: 15px; letter-spacing: .025em; padding: 7px 15px; }
+  .sales .role .ticks { gap: 12px; }
+  .sales .role .ticks li { font-size: 17px; color: var(--page-ink); }
+  @media (max-width: 850px) {
+    .sales .sales-grid { grid-template-columns: 1fr; }
+    .sales .sales-grid > div:first-child { text-align: center; }
+    .sales .lead { margin-inline: auto; }
+    .sales .sales-caption { text-align: center; }
+    .sales .roles { grid-template-columns: 1fr; }
+  }
   /* SECTION 1: DISCOVER THE POWER OF STARSI (role cards live in 20-sales; around-the-clock band, demo, five questions) */
   .alt { background: var(--page-alt); }
   .discover-title { max-width: 820px; margin: 0 auto; text-wrap: balance; }
@@ -687,15 +716,16 @@
       <p class="sales-big">More students walking through your doors. More income flowing into your business. More time to do what you love.</p>
       <p class="lead">Meet the super intelligence designed to take the business of running your martial arts school to an extraordinary new level.</p>
     </div>
-    <div class="hero-visual">
-      <img class="hero-photo" src="images/hero-owner-dashboard.webp" alt="Smiling school owner cheering in front of the StarSI.AI dashboard showing enrollment and income growth, with excited students behind him" width="1600" height="902">
-    </div>
+    <figure class="hero-visual">
+      <img class="hero-photo" src="images/starsi-assistant-dashboard-dec4.webp" alt="Martial arts school owner and advisor reviewing an illustrative StarSI.AI growth dashboard" width="1672" height="941" decoding="async">
+      <figcaption class="sales-caption">Illustrative dashboard. Results vary.</figcaption>
+    </figure>
   </div>
   <div class="wrap sales-roles" id="discover">
     <h2 class="center discover-title">One Powerful Platform. The Capabilities of an Entire Team.</h2>
     <div class="grid g2 roles">
       <article class="card role">
-        <img class="card-img" src="images/office-manager-checklist.webp" alt="Smiling instructor holding a StarSI.AI laptop beside a checklist of office tasks, with students practicing punches behind her" width="1600" height="902" loading="lazy">
+        <img class="card-img" src="images/starsi-office-manager-dec4.webp" alt="Smiling instructor holding a StarSI.AI laptop beside a checklist of office tasks, with students practicing punches behind her" width="1670" height="941" loading="lazy" decoding="async">
         <span class="role-value">$5,000 Monthly Value</span>
         <h3>Your Intelligent Office Manager</h3>
         <ul class="ticks">
@@ -706,7 +736,7 @@
         </ul>
       </article>
       <article class="card role">
-        <img class="card-img" src="images/marketing-advisor.webp" alt="School owner and a business advisor smiling over a StarSI.AI tablet, with enrollment and income growth charts and a marketing checklist beside them" width="1600" height="901" loading="lazy">
+        <img class="card-img" src="images/starsi-marketing-advisor-dec4.webp" alt="School owner and business advisor reviewing marketing strategies and illustrative growth charts on a StarSI.AI tablet" width="1671" height="941" loading="lazy" decoding="async">
         <span class="role-value">$5,000 Monthly Value</span>
         <h3>Your Professional Marketing Assistant &amp; Business Advisor</h3>
         <ul class="ticks">
@@ -715,6 +745,7 @@
           <li>Discover new opportunities to increase income.</li>
           <li>Make smarter, more profitable business decisions.</li>
         </ul>
+        <p class="sales-caption">Illustrative dashboard. Results vary.</p>
       </article>
     </div>
   </div>
