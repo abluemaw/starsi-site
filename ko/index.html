@@ -527,9 +527,14 @@
   .sales .role:hover { border-color: var(--gold-400); background: var(--card-bg); }
   .sales .role .card-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; margin: 0; border-radius: var(--radius-md); }
   .sales .role-copy { min-width: 0; }
+  @media (min-width: 851px) {
+    .sales .role-reversed { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+    .sales .role-reversed .card-img { grid-column: 1; grid-row: 1; }
+    .sales .role-reversed .role-copy { grid-column: 2; grid-row: 1; }
+  }
   .sales .role .sales-caption { margin: 14px 0 0; text-align: left; color: var(--page-muted); }
   .sales .role h3 { font-size: clamp(23px, 2.4vw, 31px); color: var(--page-ink); line-height: 1.16; margin: 14px 0 20px; text-wrap: balance; }
-  .sales .role .role-value { font-size: 15px; letter-spacing: .025em; padding: 7px 15px; }
+  .sales .role .role-value { display: inline-block; margin-top: 22px; font-size: 15px; letter-spacing: .025em; padding: 7px 15px; }
   .sales .role .ticks { gap: 12px; }
   .sales .role .ticks li { font-size: 17px; color: var(--page-ink); }
   @media (max-width: 850px) {
@@ -862,7 +867,6 @@
     <div class="grid roles">
       <article class="card role">
         <div class="role-copy">
-          <span class="role-value">월 $5,000 가치</span>
           <h3>지능형 사무 관리자</h3>
           <ul class="ticks">
             <li>일상 운영을 간소화하세요.</li>
@@ -870,12 +874,12 @@
             <li>어렵게 번 수강료를 지키세요.</li>
             <li>도장을 원활하게 운영하세요.</li>
           </ul>
+          <span class="role-value">월 $5,000 가치</span>
         </div>
         <img class="card-img" src="../images/starsi-office-manager-dec4.webp" alt="사무 업무 체크리스트 옆에서 StarSI.AI 노트북을 들고 미소 짓는 사범과 그 뒤에서 지르기를 연습하는 수련생들" width="1670" height="941" loading="lazy" decoding="async">
       </article>
-      <article class="card role">
+      <article class="card role role-reversed">
         <div class="role-copy">
-          <span class="role-value">월 $5,000 가치</span>
           <h3>전문 마케팅 어시스턴트 겸 비즈니스 어드바이저</h3>
           <ul class="ticks">
             <li>더 많은 예비 수련생을 유치하세요.</li>
@@ -884,6 +888,7 @@
             <li>더 현명하고 수익성 높은 비즈니스 결정을 내리세요.</li>
           </ul>
           <p class="sales-caption">예시 대시보드입니다. 실제 결과는 다를 수 있습니다.</p>
+          <span class="role-value">월 $5,000 가치</span>
         </div>
         <img class="card-img" src="../images/starsi-marketing-advisor-dec4.webp" alt="StarSI.AI 태블릿에서 마케팅 전략과 예시 성장 차트를 검토하는 관장과 비즈니스 어드바이저" width="1671" height="941" loading="lazy" decoding="async">
       </article>
