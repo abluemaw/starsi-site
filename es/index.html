@@ -518,10 +518,11 @@
   .sales .sales-roles { margin-top: 0; }
   .sales .sales-grid { margin-top: clamp(48px, 7vw, 94px); }
   .sales .discover-title { font-size: clamp(28px, 3.4vw, 46px); }
-  .sales .roles { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
-  .sales .role { overflow: hidden; padding: 26px; border: 1px solid var(--line-soft); color: var(--page-ink); background: var(--card-bg); box-shadow: var(--card-shadow); }
+  .sales .roles { grid-template-columns: minmax(0, 1fr); max-width: 1212px; margin-inline: auto; gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
+  .sales .role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 3vw, 40px); overflow: hidden; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line-soft); color: var(--page-ink); background: var(--card-bg); box-shadow: var(--card-shadow); }
   .sales .role:hover { border-color: var(--gold-400); background: var(--card-bg); }
-  .sales .role .card-img { width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: auto; object-fit: contain; margin: -26px -26px 20px; border-radius: 0; }
+  .sales .role .card-img { display: block; width: 100%; max-width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; margin: 0; border-radius: var(--radius-md); }
+  .sales .role-copy { min-width: 0; }
   .sales .role .sales-caption { margin: 14px 0 0; text-align: left; color: var(--page-muted); }
   .sales .role h3 { font-size: clamp(23px, 2.4vw, 31px); color: var(--page-ink); line-height: 1.16; margin: 14px 0 20px; text-wrap: balance; }
   .sales .role .role-value { font-size: 15px; letter-spacing: .025em; padding: 7px 15px; }
@@ -533,6 +534,7 @@
     .sales .lead { margin-inline: auto; }
     .sales .sales-caption { text-align: center; }
     .sales .roles { grid-template-columns: 1fr; }
+    .sales .role { grid-template-columns: minmax(0, 1fr); }
   }
   /* SECTION 1: DISCOVER THE POWER OF STARSI (role cards live in 20-sales; around-the-clock band, demo, five questions) */
   .alt { background: var(--page-alt); }
@@ -855,27 +857,31 @@
     <h2 class="center discover-title">Una plataforma poderosa<br>El rendimiento de todo un equipo</h2>
     <div class="grid roles">
       <article class="card role">
+        <div class="role-copy">
+          <span class="role-value">Valor mensual de $5,000</span>
+          <h3>Su gerente de oficina inteligente</h3>
+          <ul class="ticks">
+            <li>Simplifique sus operaciones diarias.</li>
+            <li>Automatice las tareas de oficina que consumen tiempo.</li>
+            <li>Proteja las mensualidades que tanto le cuesta ganar.</li>
+            <li>Mantenga su escuela funcionando sin contratiempos.</li>
+          </ul>
+        </div>
         <img class="card-img" src="../images/starsi-office-manager-dec4.webp" alt="Instructora sonriente con una laptop de StarSI.AI junto a una lista de tareas de oficina, con alumnos practicando golpes detrás de ella" width="1670" height="941" loading="lazy" decoding="async">
-        <span class="role-value">Valor mensual de $5,000</span>
-        <h3>Su gerente de oficina inteligente</h3>
-        <ul class="ticks">
-          <li>Simplifique sus operaciones diarias.</li>
-          <li>Automatice las tareas de oficina que consumen tiempo.</li>
-          <li>Proteja las mensualidades que tanto le cuesta ganar.</li>
-          <li>Mantenga su escuela funcionando sin contratiempos.</li>
-        </ul>
       </article>
       <article class="card role">
+        <div class="role-copy">
+          <span class="role-value">Valor mensual de $5,000</span>
+          <h3>Su asistente de marketing profesional y asesor de negocios</h3>
+          <ul class="ticks">
+            <li>Atraiga a más alumnos potenciales.</li>
+            <li>Convierta más consultas en inscripciones.</li>
+            <li>Descubra nuevas oportunidades para aumentar sus ingresos.</li>
+            <li>Tome decisiones de negocio más inteligentes y rentables.</li>
+          </ul>
+          <p class="sales-caption">Panel ilustrativo. Los resultados varían.</p>
+        </div>
         <img class="card-img" src="../images/starsi-marketing-advisor-dec4.webp" alt="Dueño de escuela y asesora de negocios revisando estrategias de marketing y gráficos ilustrativos de crecimiento en una tableta StarSI.AI" width="1671" height="941" loading="lazy" decoding="async">
-        <span class="role-value">Valor mensual de $5,000</span>
-        <h3>Su asistente de marketing profesional y asesor de negocios</h3>
-        <ul class="ticks">
-          <li>Atraiga a más alumnos potenciales.</li>
-          <li>Convierta más consultas en inscripciones.</li>
-          <li>Descubra nuevas oportunidades para aumentar sus ingresos.</li>
-          <li>Tome decisiones de negocio más inteligentes y rentables.</li>
-        </ul>
-        <p class="sales-caption">Panel ilustrativo. Los resultados varían.</p>
       </article>
     </div>
   </div>
