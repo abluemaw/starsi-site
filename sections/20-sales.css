@@ -4,7 +4,7 @@
   .sales .sales-title { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.15; letter-spacing: -.02em; color: var(--page-ink); margin: 14px 0 18px; }
   .accent { color: var(--link-page); }
   .sales-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(18px, 1.9vw, 24px); line-height: 1.35; color: var(--heading); text-wrap: pretty; margin-bottom: 16px; }
-  .sales-roles { margin-top: clamp(56px, 7vw, 88px); }
+  .sales-roles { margin-top: 0; }
   .small { font-size: 13px; }
   .muted-text { color: var(--page-muted); margin-top: 14px; }
   .hero-visual { position: relative; }
@@ -25,9 +25,10 @@
   .sales .lead { font-size: clamp(17px, 1.5vw, 20px); }
   .sales .hero-photo { aspect-ratio: auto; border-radius: var(--radius-lg); object-fit: contain; box-shadow: var(--card-shadow); border: 1px solid var(--gold-500); }
   .sales .sales-caption { font-size: 13px; line-height: 1.45; margin: 8px 0 0; color: var(--page-muted); text-align: right; }
-  .sales .sales-roles { margin-top: clamp(48px, 7vw, 94px); }
+  .sales .sales-roles { margin-top: 0; }
+  .sales .sales-grid { margin-top: clamp(48px, 7vw, 94px); }
   .sales .discover-title { font-size: clamp(28px, 3.4vw, 46px); }
-  .sales .roles { gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
+  .sales .roles { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
   .sales .role { overflow: hidden; padding: 26px; border: 1px solid var(--line-soft); color: var(--page-ink); background: var(--card-bg); box-shadow: var(--card-shadow); }
   .sales .role:hover { border-color: var(--gold-400); background: var(--card-bg); }
   .sales .role .card-img { width: calc(100% + 52px); max-width: none; height: auto; aspect-ratio: auto; object-fit: contain; margin: -26px -26px 20px; border-radius: 0; }
