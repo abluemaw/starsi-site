@@ -18,7 +18,7 @@
     background: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-500) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 2px 2px rgba(3, 8, 36, .55)) drop-shadow(0 0 22px rgba(255, 198, 26, .35)); }
   /* the "300" in a bright version of the SI blue from the logo (the banded blue metal looked dark at this size) */
-  /* tabular digits so the number does not wobble while it rolls; min width holds the line steady */
+  /* Tabular digits and a stable line for the enlarged number. */
   .intro-num { text-shadow: none; display: inline-block; font-variant-numeric: tabular-nums; min-width: 3ch; font-weight: 800; font-size: min(2.85em, 34vw); line-height: .95; letter-spacing: -.02em;
     filter: drop-shadow(0 3px 3px rgba(3, 8, 36, .55)) drop-shadow(0 0 28px rgba(31, 92, 255, .45)); }
   .intro-blue { background: linear-gradient(180deg, var(--electric-300) 0%, #1ec4fb 45%, var(--electric-500) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
@@ -49,14 +49,14 @@
 
   /* Opening hero: six staggered arrivals from right to left. */
   .intro-students, .intro-classroom { display: block; }
-  .intro-demo { position: relative; display: inline-block; max-width: 100%; }
-  .intro-demo-arrow { position: absolute; top: calc(50% + clamp(11px, 1.5vw, 17px)); left: calc(100% + 10px); width: clamp(42px, 6vw, 78px); height: auto; margin-top: -18px; color: var(--gold-400); pointer-events: none; filter: drop-shadow(0 2px 8px var(--night)); }
+  .intro-demo { position: relative; display: inline-block; width: min(380px, 100%); }
+  .intro-demo-arrow { position: absolute; top: calc(50% + clamp(11px, 1.5vw, 17px)); left: calc(100% + 10px); width: clamp(42px, 6vw, 78px); height: auto; translate: 0 -50%; color: var(--gold-400); pointer-events: none; filter: drop-shadow(0 2px 8px var(--night)); }
   .intro.is-sequenced .intro-logo,
   .intro.is-sequenced .intro-students,
   .intro.is-sequenced .intro-classroom,
   .intro.is-sequenced .intro-sub,
   .intro.is-sequenced .intro-play,
-  .intro.is-sequenced .intro-demo-arrow { animation: intro-fly-in .7s cubic-bezier(.17,.75,.25,1) both; }
+  .intro.is-sequenced .intro-demo-arrow { animation: intro-fly-in .7s cubic-bezier(.17,.75,.25,1) backwards; }
   .intro.is-sequenced .intro-logo { animation-delay: .1s; }
   .intro.is-sequenced .intro-students { animation-delay: .85s; }
   .intro.is-sequenced .intro-classroom { animation-delay: 1.6s; }
@@ -66,8 +66,13 @@
   @keyframes intro-fly-in { from { opacity: 0; transform: translateX( min(55vw, 650px)); } to { opacity: 1; transform: translateX(0); } }
   @media (max-width: 600px) {
     .intro-demo { padding-bottom: 36px; }
-    .intro-demo-arrow { top: auto; bottom: 0; left: calc(50% - 21px); width: 42px; margin: 0; rotate: 90deg; }
+    .intro-demo-arrow { top: auto; bottom: 0; left: calc(50% - 21px); width: 42px; margin: 0; translate: none; rotate: 90deg; }
   }
   @media (prefers-reduced-motion: reduce) {
     .intro.is-sequenced .intro-copy :is(.intro-logo, .intro-students, .intro-classroom, .intro-sub, .intro-play, .intro-demo-arrow) { animation: none; }
   }
+
+  /* Keep the number's established gold finish after it arrives. */
+  .intro.is-sequenced .intro-num { animation: intro-number-gold .6s steps(1, end) 1s forwards; }
+  @keyframes intro-number-gold { to { background-image: linear-gradient(180deg, var(--gold-300) 0%, var(--gold-400) 60%, var(--gold-500) 100%); } }
+  @media (prefers-reduced-motion: reduce) { .intro.is-sequenced .intro-num { animation: none; } }
