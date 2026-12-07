@@ -94,3 +94,52 @@
   sync();
 })();
 
+/* Rotate the benefit links one position at a time without duplicated links. */
+(function () {
+  var ribbon = document.querySelector(".benefit-ribbon");
+  if (!ribbon) return;
+  var track = ribbon.querySelector(".benefit-track"), controls = ribbon.querySelector(".benefit-controls");
+  var pause = ribbon.querySelector(".benefit-pause"), next = ribbon.querySelector(".benefit-next");
+  if (!track || !controls || !pause || !next) return;
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var paused = motion.matches, hovering = false, sliding = false, timer = 0;
+  function sync() {
+    Array.prototype.forEach.call(track.children, function (link, i) {
+      link.tabIndex = i < 3 ? 0 : -1;
+      if (i < 3) link.removeAttribute("aria-hidden");
+      else link.setAttribute("aria-hidden", "true");
+    });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !hovering && !ribbon.contains(document.activeElement) && !document.hidden) timer = setTimeout(advance, 3200);
+  }
+  function finish() {
+    if (!sliding) return;
+    track.classList.remove("is-sliding");
+    track.appendChild(track.firstElementChild);
+    sliding = false;
+    sync();
+    schedule();
+  }
+  function advance() {
+    if (sliding) return;
+    clearTimeout(timer);
+    sliding = true;
+    if (motion.matches) { finish(); return; }
+    track.classList.add("is-sliding");
+    setTimeout(finish, 700);
+  }
+  ribbon.classList.add("is-cycling");
+  controls.hidden = false;
+  pause.setAttribute("aria-pressed", String(paused));
+  sync();
+  pause.addEventListener("click", function () { paused = !paused; pause.setAttribute("aria-pressed", String(paused)); schedule(); });
+  next.addEventListener("click", advance);
+  ribbon.addEventListener("mouseenter", function () { hovering = true; clearTimeout(timer); });
+  ribbon.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+  ribbon.addEventListener("focusin", function () { clearTimeout(timer); });
+  ribbon.addEventListener("focusout", function () { setTimeout(schedule, 0); });
+  document.addEventListener("visibilitychange", schedule);
+  schedule();
+})();
