@@ -66,3 +66,7 @@
   .sales .role-copy .text-fly-visible { animation: sales-text-fly .55s cubic-bezier(.18,.75,.28,1) var(--fly-delay,0s) both; }
   @keyframes sales-text-fly { from { opacity: 0; transform: translateX(var(--fly-from)); } to { opacity: 1; transform: translateX(0); } }
   @media (prefers-reduced-motion: reduce) { .sales .role-copy .text-fly-pending, .sales .role-copy .text-fly-visible { opacity: 1; transform: none; animation: none; } }
+
+  /* Separate the dream section from the platform cards with a continuous gold rule. */
+  .sales .sales-divider { margin-top: clamp(32px, 5vw, 64px); }
+  .sales .sales-divider + .sales-roles { margin-top: clamp(32px, 5vw, 64px); }
