@@ -443,32 +443,24 @@
     .welcome-film-sound .ic { width: 16px; height: 16px; }
   }
 
-  .benefit-ribbon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 26px 3%; background: var(--page-alt); color: var(--page-ink); text-align: center; }
-  .benefit-ribbon a { display: block; text-decoration: none; transition: transform .2s; }
-  .benefit-ribbon a:hover { transform: translateY(-3px); }
-  .benefit-ribbon a:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 4px; border-radius: 16px; }
-  /* the icon sits in a gold metal square with a dark line icon */
-  .benefit-ribbon .ic { box-sizing: content-box; display: block; margin: 0 auto 10px; width: 1em; height: 1em; font-size: 30px; padding: 16px; border-radius: 22px; color: var(--on-gold);
-    background: var(--gold-metal); border: 0; box-shadow: var(--bevel-gold); }
+  /* Three benefits at a time, with a seamless right-to-left rotation. */
+  .benefit-ribbon { position: relative; padding: 26px 3% 30px; background: var(--page-alt); color: var(--page-ink); text-align: center; }
+  .benefit-viewport { overflow-x: auto; scrollbar-width: thin; scroll-snap-type: x mandatory; }
+  .benefit-ribbon.is-cycling .benefit-viewport { overflow: hidden; scroll-snap-type: none; }
+  .benefit-track { display: flex; align-items: flex-start; width: 100%; }
+  .benefit-track.is-sliding { transform: translateX(calc(-100% / 3)); transition: transform .65s cubic-bezier(.22,.7,.25,1); }
+  .benefit-ribbon a { flex: 0 0 calc(100% / 3); min-width: 0; display: block; padding: 5px clamp(3px, 1vw, 14px); text-decoration: none; scroll-snap-align: start; }
+  .benefit-ribbon a:focus-visible { outline: 3px solid var(--electric-300); outline-offset: -3px; border-radius: 16px; }
+  .benefit-ribbon .ic { box-sizing: content-box; display: block; margin: 0 auto 10px; width: 1em; height: 1em; font-size: clamp(23px, 3vw, 30px); padding: clamp(10px, 1.6vw, 16px); border-radius: 22px; color: var(--on-gold); background: var(--gold-metal); border: 0; box-shadow: var(--bevel-gold); }
   .benefit-ribbon a:hover .ic { filter: brightness(1.08); }
-  .benefit-ribbon span { font-weight: 700; font-size: clamp(12px, 1.4vw, 18px); line-height: 1.25; display: block; }
-  @media (max-width: 760px) { .benefit-ribbon { grid-template-columns: repeat(3, 1fr); } }
-
-  /* the star on the hero's bottom line is a scroll cue: a dark blue glow keeps it from getting lost in the picture, and it bounces */
-  .scroll-cue-wrap .sb-halo { position: absolute; left: 50%; top: 0; width: 96px; height: 64px; transform: translate(-50%, -50%); z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(2, 7, 36, .55) 0%, rgba(3, 12, 60, .3) 45%, transparent 72%); }
-  .scroll-cue { pointer-events: auto; cursor: pointer; display: block; text-decoration: none;
-    filter: drop-shadow(0 2px 0 #4d2a05) drop-shadow(0 0 4px rgba(2, 6, 40, .8)); animation: cue-bounce 2.4s infinite; }
-  .scroll-cue:focus-visible { outline: 3px solid var(--electric-300); outline-offset: 6px; border-radius: 50%; }
-  /* a hop: up, back down, a small second hop, then a pause; it never drops below the line */
-  @keyframes cue-bounce {
-    0%   { transform: translate(-50%, -50%); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-    13%  { transform: translate(-50%, calc(-50% - 13px)); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-    26%  { transform: translate(-50%, -50%); animation-timing-function: cubic-bezier(.2, .7, .3, 1); }
-    34%  { transform: translate(-50%, calc(-50% - 5px)); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
-    42%, 100% { transform: translate(-50%, -50%); }
-  }
-  @media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+  .benefit-ribbon a span { font-weight: 700; font-size: clamp(12px, 1.4vw, 18px); line-height: 1.25; display: block; overflow-wrap: anywhere; }
+  .benefit-controls { position: absolute; bottom: 4px; right: 3%; display: flex; gap: 5px; }
+  .benefit-controls[hidden] { display: none; }
+  .benefit-controls button { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line-soft); border-radius: 50%; background: var(--card-bg); color: var(--link-page); cursor: pointer; }
+  .benefit-controls button:focus-visible { outline: 2px solid var(--link-page); outline-offset: 2px; }
+  .benefit-controls svg { width: 13px; height: 13px; }
+  .benefit-pause[aria-pressed="true"] svg { opacity: .45; }
+  @media (prefers-reduced-motion: reduce) { .benefit-track.is-sliding { transition: none; } }
   .grid { display: grid; gap: 20px; margin-top: 40px; }
   .g2 { grid-template-columns: repeat(2, 1fr); }
   .g3 { grid-template-columns: repeat(3, 1fr); }
@@ -781,7 +773,7 @@
 <style>.look-picker{display:none!important}.look-badge{position:fixed;left:16px;bottom:16px;z-index:40;font:600 13px var(--font-body);color:var(--page-ink);background:var(--card-bg);border:1px solid var(--line-soft);border-radius:var(--radius-md);padding:8px 12px;box-shadow:var(--card-shadow)}.look-badge:hover{border-color:var(--page-muted)}</style>
 </head>
 <body id="top">
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="attendance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="17.5" rx="3"/><path d="M9 4V3.2A1.2 1.2 0 0110.2 2h3.6A1.2 1.2 0 0115 3.2V4"/><path d="M8.6 13.2l2.6 2.6 4.6-5"/><path d="M8.5 18.6h7" stroke-dasharray="2.4 2.8"/></symbol><symbol id="billing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/><path d="M14.5 15h3" stroke-dasharray="0.01 3.4"/></symbol><symbol id="student" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.6"/><path d="M5.5 21.5v-3a6.5 6.5 0 0113 0v3"/><path d="M9 17.8h6" stroke-dasharray="2.4 2.8"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><symbol id="attendance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="17.5" rx="3"/><path d="M9 4V3.2A1.2 1.2 0 0110.2 2h3.6A1.2 1.2 0 0115 3.2V4"/><path d="M8.6 13.2l2.6 2.6 4.6-5"/><path d="M8.5 18.6h7" stroke-dasharray="2.4 2.8"/></symbol><symbol id="billing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3.5"/><path d="M2.5 10h19"/><path d="M6.5 15h4"/><path d="M14.5 15h3" stroke-dasharray="0.01 3.4"/></symbol><symbol id="family" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="6.5" r="2.7"/><circle cx="16.5" cy="6.5" r="2.7"/><circle cx="12" cy="13" r="2.2"/><path d="M2.5 20.5V19a4.2 4.2 0 014.2-4.2h1.6M21.5 20.5V19a4.2 4.2 0 00-4.2-4.2h-1.6"/><path d="M8.6 21.5v-.6a3.4 3.4 0 016.8 0v.6"/></symbol><symbol id="messages" viewBox="0 0 16 16" fill="currentColor" stroke="none"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g transform="translate(-215, -11)"> <g transform="translate(188, 2)"> <g transform="translate(27, 9)"> <path d="M14.094,0 C15.145,0 16,0.869 16,1.938 L16,10.104 C16,11.173 15.145,12.042 14.094,12.042 L7.067,12.042 L3.632,15.729 C3.418,15.917 3.195,16 2.965,16 C2.824,16 2.688,15.97 2.56,15.911 C2.219,15.752 2,15.407 2,15.031 L2,12.042 L1.906,12.042 C0.855,12.042 0,11.172 0,10.104 L0,1.938 C0,0.869 0.855,0 1.906,0 L14.094,0 Z M14.094,1 L1.906,1 C1.406,1 1,1.421 1,1.938 L1,10.104 C1,10.621 1.406,11.042 1.906,11.042 L2.5,11.042 C2.776,11.042 3,11.265 3,11.542 L3,14.939 L6.484,11.202 C6.579,11.1 6.711,11.042 6.85,11.042 L14.094,11.042 C14.593,11.042 15,10.622 15,10.104 L15,1.938 C15,1.421 14.593,1 14.094,1 Z M8.4998,7 C8.7758,7 8.9998,7.224 8.9998,7.5 C8.9998,7.776 8.7758,8 8.4998,8 L4.4998,8 C4.2238,8 3.9998,7.776 3.9998,7.5 C3.9998,7.224 4.2238,7 4.4998,7 L8.4998,7 Z M11.4998,4 C11.7758,4 11.9998,4.224 11.9998,4.5 C11.9998,4.776 11.7758,5 11.4998,5 L4.4998,5 C4.2238,5 3.9998,4.776 3.9998,4.5 C3.9998,4.224 4.2238,4 4.4998,4 L11.4998,4 Z" fill="currentColor"></path> <g transform="translate(8, 2)"></g> </g> </g> </g> </g></symbol><symbol id="students" viewBox="0 0 16.2808958 11.5201439" fill="currentColor" stroke="none"><g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"> <g transform="translate(-13.7586, -273.9129)" fill="currentColor"> <g transform="translate(13.7586, 269.3924)"> <g transform="translate(0, 4.5206)"> <path d="M10.557261,6.38202858 C13.617883,6.38202858 16.2808958,7.72913721 16.2808958,9.40699204 L16.2808958,11.5201439 L12.2604579,11.52 L12.2604579,10.704 L15.4668388,10.7045701 L15.4668388,9.40699204 C15.4668388,8.40804071 13.5358456,7.35967516 11.1235669,7.2146105 C10.7684205,6.90963136 10.3390725,6.63757507 9.84981882,6.40677126 C10.0819603,6.39023351 10.3183998,6.38202858 10.557261,6.38202858 Z M5.72363476,6.38186547 C8.82682004,6.38186547 11.4480836,7.76670989 11.4480836,9.40682892 L11.4480836,11.5199808 L0,11.5199808 L0,9.40682892 C0,7.76670989 2.62126354,6.38186547 5.72363476,6.38186547 Z M5.72363476,7.19743933 C2.95909719,7.19743933 0.814056999,8.38491487 0.814056999,9.40682892 L0.814056999,10.7044069 L10.6340266,10.7044069 L10.6340266,9.40682892 C10.6340266,8.38491487 8.48898638,7.19743933 5.72363476,7.19743933 Z M10.582741,-8.8817842e-16 C12.1564291,-8.8817842e-16 13.4319405,1.27788812 13.4319405,2.85450852 C13.4319405,4.43112891 12.1564291,5.70901703 10.582741,5.70901703 C9.85210009,5.70901703 9.18573452,5.4335539 8.68145789,4.98062352 L8.75618146,4.8733829 C8.88733948,4.67467591 8.99973467,4.46250457 9.0908152,4.23942544 C9.46045371,4.6415331 9.99219711,4.89344317 10.582741,4.89344317 C11.7068378,4.89344317 12.6178835,3.9806999 12.6178835,2.85450852 C12.6178835,1.72831713 11.7068378,0.815573862 10.582741,0.815573862 C9.99219711,0.815573862 9.46045371,1.06748394 9.08871469,1.46991157 C8.98614722,1.21324655 8.85337162,0.971359548 8.69633305,0.747746457 L8.68145789,0.728393513 C9.18573452,0.275463129 9.85210009,-8.8817842e-16 10.582741,-8.8817842e-16 Z M5.69839899,-8.8817842e-16 C7.269529,-8.8817842e-16 8.54759849,1.28045096 8.54759849,2.85450852 C8.54759849,4.42856607 7.269529,5.70901703 5.69839899,5.70901703 C4.12726898,5.70901703 2.8491995,4.42856607 2.8491995,2.85450852 C2.8491995,1.28045096 4.12726898,-8.8817842e-16 5.69839899,-8.8817842e-16 Z M5.69839899,0.815573862 C4.57662845,0.815573862 3.66325649,1.72983216 3.66325649,2.85450852 C3.66325649,3.97918487 4.57662845,4.89344317 5.69839899,4.89344317 C6.82016953,4.89344317 7.73354149,3.97918487 7.73354149,2.85450852 C7.73354149,1.72983216 6.82016953,0.815573862 5.69839899,0.815573862 Z"></path> </g> </g> </g> </g></symbol><symbol id="trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10v5.6a5 5 0 01-10 0z"/><path d="M7 5.5H3.8v2.6A3.4 3.4 0 007 11.4M17 5.5h3.2v2.6a3.4 3.4 0 01-3.2 3.3"/><path d="M12 14.2V18M8.5 21.2h7M9.4 18h5.2"/></symbol></svg>
 
 <!-- HEADER (shared on all pages) -->
 <header>
@@ -852,11 +844,22 @@
 </section>
 <!-- SECTION 1: WELCOME STRIP (scroll cue and the three benefit links; the launch film now plays inside the opening hero, 10-intro) -->
 <section class="welcome" id="welcome" aria-label="Welcome to StarSI">
-  <div class="section-break scroll-cue-wrap"><span class="sb-halo" aria-hidden="true"></span><a class="sb-star scroll-cue" href="#sales" aria-label="Scroll down"></a></div>
+  <div class="section-break line-only" aria-hidden="true"></div>
   <div class="benefit-ribbon">
-    <a href="#offer"><svg class="ic" aria-hidden="true"><use href="#billing"/></svg><span>Increase Your Income</span></a>
-    <a href="#enroll"><svg class="ic" aria-hidden="true"><use href="#student"/></svg><span>Enroll More Students</span></a>
-    <a href="#discover"><svg class="ic" aria-hidden="true"><use href="#attendance"/></svg><span>Automate Daily Tasks</span></a>
+    <div class="benefit-viewport">
+      <div class="benefit-track">
+        <a href="#offer"><svg class="ic" aria-hidden="true"><use href="#billing"/></svg><span>Increase Your Income</span></a>
+        <a href="#discover"><svg class="ic" aria-hidden="true"><use href="#attendance"/></svg><span>Automate Daily Tasks</span></a>
+        <a href="#enroll"><svg class="ic" aria-hidden="true"><use href="#students"/></svg><span>Double Your Enrollment</span></a>
+        <a href="#what-starsi-can-do"><svg class="ic" aria-hidden="true"><use href="#trophy"/></svg><span>Build Your Reputation</span></a>
+        <a href="#discover"><svg class="ic" aria-hidden="true"><use href="#family"/></svg><span>Gain Better Retention</span></a>
+        <a href="#discover"><svg class="ic" aria-hidden="true"><use href="#messages"/></svg><span>Improve School Communication</span></a>
+      </div>
+    </div>
+    <div class="benefit-controls" hidden>
+      <button type="button" class="benefit-pause" aria-label="Pause benefit rotation" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
+      <button type="button" class="benefit-next" aria-label="Next benefit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
   </div>
   <div class="section-break line-only" aria-hidden="true"><span class="sb-star"></span></div>
 </section>
@@ -1235,6 +1238,55 @@
   sync();
 })();
 
+/* Rotate the benefit links one position at a time without duplicated links. */
+(function () {
+  var ribbon = document.querySelector(".benefit-ribbon");
+  if (!ribbon) return;
+  var track = ribbon.querySelector(".benefit-track"), controls = ribbon.querySelector(".benefit-controls");
+  var pause = ribbon.querySelector(".benefit-pause"), next = ribbon.querySelector(".benefit-next");
+  if (!track || !controls || !pause || !next) return;
+  var motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var paused = motion.matches, hovering = false, sliding = false, timer = 0;
+  function sync() {
+    Array.prototype.forEach.call(track.children, function (link, i) {
+      link.tabIndex = i < 3 ? 0 : -1;
+      if (i < 3) link.removeAttribute("aria-hidden");
+      else link.setAttribute("aria-hidden", "true");
+    });
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !hovering && !ribbon.contains(document.activeElement) && !document.hidden) timer = setTimeout(advance, 3200);
+  }
+  function finish() {
+    if (!sliding) return;
+    track.classList.remove("is-sliding");
+    track.appendChild(track.firstElementChild);
+    sliding = false;
+    sync();
+    schedule();
+  }
+  function advance() {
+    if (sliding) return;
+    clearTimeout(timer);
+    sliding = true;
+    if (motion.matches) { finish(); return; }
+    track.classList.add("is-sliding");
+    setTimeout(finish, 700);
+  }
+  ribbon.classList.add("is-cycling");
+  controls.hidden = false;
+  pause.setAttribute("aria-pressed", String(paused));
+  sync();
+  pause.addEventListener("click", function () { paused = !paused; pause.setAttribute("aria-pressed", String(paused)); schedule(); });
+  next.addEventListener("click", advance);
+  ribbon.addEventListener("mouseenter", function () { hovering = true; clearTimeout(timer); });
+  ribbon.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+  ribbon.addEventListener("focusin", function () { clearTimeout(timer); });
+  ribbon.addEventListener("focusout", function () { setTimeout(schedule, 0); });
+  document.addEventListener("visibilitychange", schedule);
+  schedule();
+})();
 /* "Watch the StarSI Demo" starts the demo video next to it (the link still jumps to the video if scripts are off). */
 (function () {
   var btn = document.querySelector(".demo-play"), v = document.getElementById("demo-video");
