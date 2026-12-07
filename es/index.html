@@ -554,6 +554,10 @@
   .sales .role-copy .text-fly-visible { animation: sales-text-fly .55s cubic-bezier(.18,.75,.28,1) var(--fly-delay,0s) both; }
   @keyframes sales-text-fly { from { opacity: 0; transform: translateX(var(--fly-from)); } to { opacity: 1; transform: translateX(0); } }
   @media (prefers-reduced-motion: reduce) { .sales .role-copy .text-fly-pending, .sales .role-copy .text-fly-visible { opacity: 1; transform: none; animation: none; } }
+
+  /* Separate the dream section from the platform cards with a continuous gold rule. */
+  .sales .sales-divider { margin-top: clamp(32px, 5vw, 64px); }
+  .sales .sales-divider + .sales-roles { margin-top: clamp(32px, 5vw, 64px); }
   /* SECTION 1: DISCOVER THE POWER OF STARSI (role cards live in 20-sales; around-the-clock band, demo, five questions) */
   .alt { background: var(--page-alt); }
   .discover-title { max-width: 820px; margin: 0 auto; text-wrap: balance; }
@@ -889,6 +893,7 @@
       <img class="hero-photo" src="../images/starsi-proud-owner-laptop-dec7.webp" alt="Proud smiling Asian martial arts school owner giving a thumbs-up and displaying the StarSI.AI logo on an open laptop" width="1600" height="900" decoding="async">
     </figure>
   </div>
+  <div class="sales-divider section-break line-only" aria-hidden="true"></div>
   <div class="wrap sales-roles" id="discover">
     <h2 class="center discover-title">Una plataforma poderosa<br>El rendimiento de todo un equipo</h2>
     <div class="grid roles">
@@ -914,7 +919,6 @@
             <li>Descubra nuevas oportunidades para aumentar sus ingresos.</li>
             <li>Tome decisiones de negocio más inteligentes y rentables.</li>
           </ul>
-          <p class="sales-caption">Panel ilustrativo. Los resultados varían.</p>
           <span class="role-value">Valor mensual de $5,000</span>
         </div>
         <img class="card-img" src="../images/starsi-marketing-advisor-dec4.webp" alt="Dueño de escuela y asesora de negocios revisando estrategias de marketing y gráficos ilustrativos de crecimiento en una tableta StarSI.AI" width="1671" height="941" loading="lazy" decoding="async">
