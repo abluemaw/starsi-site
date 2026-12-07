@@ -25,8 +25,8 @@
   .sales .lead { font-size: clamp(17px, 1.5vw, 20px); }
   .sales .hero-photo { aspect-ratio: auto; border-radius: var(--radius-lg); object-fit: contain; box-shadow: var(--card-shadow); border: 1px solid var(--gold-500); }
   .sales .sales-caption { font-size: 13px; line-height: 1.45; margin: 8px 0 0; color: var(--page-muted); text-align: right; }
-  .sales .sales-roles { margin-top: 0; }
-  .sales .sales-grid { margin-top: clamp(48px, 7vw, 94px); }
+  .sales .sales-roles { margin-top: clamp(48px, 7vw, 94px); }
+  .sales .sales-grid { margin-top: 0; }
   .sales .discover-title { font-size: clamp(28px, 3.4vw, 46px); }
   .sales .roles { grid-template-columns: minmax(0, 1fr); max-width: 1212px; margin-inline: auto; gap: clamp(22px, 3vw, 40px); margin-top: 28px; align-items: stretch; }
   .sales .role { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; gap: clamp(20px, 3vw, 40px); overflow: hidden; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line-soft); color: var(--page-ink); background: var(--card-bg); box-shadow: var(--card-shadow); }
@@ -51,3 +51,9 @@
     .sales .roles { grid-template-columns: 1fr; }
     .sales .role { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* A one-time pop into place as each image enters the viewport. */
+  .sales .image-pop-pending { opacity: 0; transform: scale(.86); }
+  .sales .image-pop-visible { animation: sales-image-pop .65s cubic-bezier(.2,.8,.25,1) both; }
+  @keyframes sales-image-pop { 0% { opacity: 0; transform: scale(.86); } 72% { opacity: 1; transform: scale(1.02); } 100% { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .sales .image-pop-pending, .sales .image-pop-visible { opacity: 1; transform: none; animation: none; } }
