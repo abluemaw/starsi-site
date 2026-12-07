@@ -83,3 +83,8 @@
   .intro.is-sequenced .intro-demo-arrow { animation: intro-fly-in .7s cubic-bezier(.17,.75,.25,1) 3.85s backwards, intro-arrow-flash 1.15s ease-in-out 4.55s infinite; }
   @keyframes intro-arrow-flash { 0%, 100% { opacity: 1; } 50% { opacity: .34; } }
   @media (prefers-reduced-motion: reduce) { .intro.is-sequenced .intro-demo-arrow { animation: none; } }
+
+  /* Keep 300 and New Students together on one line at every screen width. */
+  .intro-students { display: flex; align-items: baseline; justify-content: center; gap: .18em; white-space: nowrap; }
+  .intro-students .intro-num { min-width: 0; font-size: min(2em, 12vw); }
+  .intro-students .intro-gold { font-size: min(1.4em, 6.1vw); }

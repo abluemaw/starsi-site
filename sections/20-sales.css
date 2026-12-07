@@ -57,3 +57,12 @@
   .sales .image-pop-visible { animation: sales-image-pop .65s cubic-bezier(.2,.8,.25,1) both; }
   @keyframes sales-image-pop { 0% { opacity: 0; transform: scale(.86); } 72% { opacity: 1; transform: scale(1.02); } 100% { opacity: 1; transform: scale(1); } }
   @media (prefers-reduced-motion: reduce) { .sales .image-pop-pending, .sales .image-pop-visible { opacity: 1; transform: none; animation: none; } }
+
+  /* White body copy on the dark background; keep contrast on the light theme. */
+  .sales .sales-grid .sales-big, .sales .sales-grid .lead { color: var(--page-ink); }
+  .sales .role-copy { --fly-from: -90px; }
+  .sales .role-reversed .role-copy { --fly-from: 90px; }
+  .sales .role-copy .text-fly-pending { opacity: 0; transform: translateX(var(--fly-from)); }
+  .sales .role-copy .text-fly-visible { animation: sales-text-fly .55s cubic-bezier(.18,.75,.28,1) var(--fly-delay,0s) both; }
+  @keyframes sales-text-fly { from { opacity: 0; transform: translateX(var(--fly-from)); } to { opacity: 1; transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .sales .role-copy .text-fly-pending, .sales .role-copy .text-fly-visible { opacity: 1; transform: none; animation: none; } }
