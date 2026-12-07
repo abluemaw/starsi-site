@@ -1,5 +1,12 @@
 [
  {
+  "sha": "db0b69b08462cd5c2e6418d421dde97b3964399e",
+  "short": "db0b69b",
+  "date": "2026-12-07T13:08:26Z",
+  "author": "github-actions[bot]",
+  "message": "Sync design and rebuild index.html"
+ },
+ {
   "sha": "b967f56e0de4175906445fa995ea669bfc1f3bb2",
   "short": "b967f56",
   "date": "2026-12-07T12:45:12Z",
@@ -549,13 +556,6 @@
   "sha": "c3d720acb9771f3d57ba0cfc04cf5786b009a044",
   "short": "c3d720a",
   "date": "2026-11-24T20:31:59Z",
-  "author": "github-actions[bot]",
-  "message": "Sync design and rebuild index.html"
- },
- {
-  "sha": "3dd34e34062a2a60b8b2d53fd3d69af2ce0ad999",
-  "short": "3dd34e3",
-  "date": "2026-11-24T20:29:29Z",
   "author": "github-actions[bot]",
   "message": "Sync design and rebuild index.html"
  }
