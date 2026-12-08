@@ -69,4 +69,4 @@
 
   /* Separate the dream section from the platform cards with a continuous gold rule. */
   .sales .sales-divider { margin-top: clamp(32px, 5vw, 64px); }
-  .sales .sales-divider + .sales-roles { margin-top: clamp(32px, 5vw, 64px); }
+  .sales .sales-divider + .sales-roles { margin-top: 0; padding-top: clamp(32px, 5vw, 64px); }
